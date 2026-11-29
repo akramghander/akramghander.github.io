@@ -744,9 +744,14 @@ html[dir="rtl"] blockquote.quote { border-radius: 16px 0 0 16px; }
 html[dir="rtl"] .btop-brand-card::before {
   background: linear-gradient(to left, var(--btop-blue-deep), var(--btop-blue-light) 60%, var(--btop-gold));
 }
-.btop-brand-card .kicker {
+.btop-brand-card .btop-label {
   color: var(--btop-blue);
-  margin-top: 0.35rem;
+  -webkit-text-fill-color: var(--btop-blue);
+  background: none;
+  animation: none;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  margin: 0.35rem 0 0.4rem;
 }
 .btop-brand-card h2 {
   margin: 0.15rem 0 0.55rem;

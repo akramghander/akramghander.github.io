@@ -1021,7 +1021,7 @@ def work_page(lang: str) -> str:
     <section class="section"><div class="wrap">
       <div class="work-grid">
         <article class="btop-brand-card">
-          <p class="kicker">B.Top</p>
+          <p class="btop-label">B.Top</p>
           <h2>B.Top</h2>
           <p>تحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.</p>
           <p class="btn-row">
@@ -1045,7 +1045,7 @@ def work_page(lang: str) -> str:
     <section class="section"><div class="wrap">
       <div class="work-grid">
         <article class="btop-brand-card">
-          <p class="kicker">B.Top</p>
+          <p class="btop-label">B.Top</p>
           <h2>B.Top</h2>
           <p>Marketing analytics and digital setup for small businesses.</p>
           <p class="btn-row">
