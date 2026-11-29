@@ -764,3 +764,8 @@ html[dir="rtl"] .btop-brand-card::before {
   background: var(--btop-blue-deep);
   color: #fff;
 }
+
+
+@media (max-width: 860px) {
+  .work-grid { grid-template-columns: 1fr; }
+}

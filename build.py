@@ -241,7 +241,7 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
   <footer class="site-footer">
     <div class="wrap">
       <div class="who">مهندس الوعي — Akram Ghander</div>
-      <div class="tag">“You don't need magic — you need a system”</div>
+      <div class="tag" lang="en" dir="ltr">“You don't need magic — you need a system”</div>
       <div class="fnav">
         <a href="{brand_href}">{home_l}</a>
         <a href="{'/ar/videos/' if lang=='ar' else '/videos/'}">مهندس الوعي</a>
