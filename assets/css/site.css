@@ -480,7 +480,7 @@ nav.main a:hover, nav.main a[aria-current="page"] {
 .site-footer small { color: #9aa1ab; }
 
 @media (max-width: 860px) {
-  .hero-grid, .book-grid, .paths { grid-template-columns: 1fr; }
+  .hero-grid, .book-grid, .paths, .work-grid { grid-template-columns: 1fr; }
   .hero { padding-top: 1.8rem; }
   .portrait { max-width: 22rem; }
   html[dir="rtl"] .portrait, html[dir="ltr"] .portrait { margin-inline: auto; }
@@ -695,4 +695,72 @@ html[dir="rtl"] blockquote.quote { border-radius: 16px 0 0 16px; }
   margin: 0.55rem 0 0;
   font-size: 0.85rem;
   color: var(--grey-deep);
+}
+
+
+/* Work & studies */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.work-placeholder h2 { margin: 0.4rem 0 0.5rem; font-size: 1.2rem; }
+
+/* B.Top brand colors from https://btop-ads-coder.github.io/assets/css/site.css (:root). */
+.btop-brand-card {
+  --btop-navy: #14213d;
+  --btop-blue: #1e4fa8;
+  --btop-blue-mid: #2b6cb0;
+  --btop-blue-deep: #0e3a7a;
+  --btop-blue-light: #3d7fd6;
+  --btop-orange: #c4843c;
+  --btop-gold: #f6b24a;
+  --btop-bg: #faf8f3;
+  --btop-bg-soft: #f3f0e8;
+  --btop-bg-tint: #eaf1fb;
+  --btop-text: #14213d;
+  --btop-muted: #55607a;
+  --btop-line: #e6e1d6;
+  --btop-line-strong: #d4cdbc;
+  --btop-shadow: 0 1px 2px rgba(20, 33, 61, .05), 0 14px 34px rgba(20, 33, 61, .07);
+  position: relative;
+  overflow: hidden;
+  background: var(--btop-bg);
+  color: var(--btop-text);
+  border: 1px solid var(--btop-line);
+  border-radius: 18px;
+  padding: 1.4rem 1.35rem 1.3rem;
+  box-shadow: var(--btop-shadow);
+}
+.btop-brand-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--btop-blue-deep), var(--btop-blue-light) 60%, var(--btop-gold));
+}
+html[dir="rtl"] .btop-brand-card::before {
+  background: linear-gradient(to left, var(--btop-blue-deep), var(--btop-blue-light) 60%, var(--btop-gold));
+}
+.btop-brand-card .kicker {
+  color: var(--btop-blue);
+  margin-top: 0.35rem;
+}
+.btop-brand-card h2 {
+  margin: 0.15rem 0 0.55rem;
+  color: var(--btop-navy);
+}
+.btop-brand-card p {
+  color: var(--btop-muted);
+}
+.btop-brand-card .btn-btop {
+  background: var(--btop-blue);
+  color: #fff;
+  text-decoration: none;
+}
+.btop-brand-card .btn-btop:hover {
+  background: var(--btop-blue-deep);
+  color: #fff;
 }

@@ -1,27 +1,186 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://akramghander.github.io/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/books/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/books/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/books/between-science-and-magic/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/books/between-science-and-magic/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/books/anomaly-files/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/books/anomaly-files/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/books/from-matrix-to-faith/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/books/from-matrix-to-faith/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/research/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/research/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/media/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/media/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/videos/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/videos/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/articles/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/articles/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/prompt-engineering/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/prompt-engineering/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/self-development/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/self-development/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/links/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://akramghander.github.io/ar/links/</loc><changefreq>weekly</changefreq></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://akramghander.github.io/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/books/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/books/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/books/between-science-and-magic/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/between-science-and-magic/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/books/between-science-and-magic/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/between-science-and-magic/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/books/anomaly-files/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/anomaly-files/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/anomaly-files/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/anomaly-files/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/books/anomaly-files/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/anomaly-files/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/anomaly-files/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/anomaly-files/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/books/from-matrix-to-faith/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/from-matrix-to-faith/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/from-matrix-to-faith/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/from-matrix-to-faith/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/books/from-matrix-to-faith/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/from-matrix-to-faith/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/from-matrix-to-faith/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/from-matrix-to-faith/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/research/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/research/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/research/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/research/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/research/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/research/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/work/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/work/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/work/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/work/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/media/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/media/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/media/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/media/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/media/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/media/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/videos/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/videos/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/videos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/videos/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/videos/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/videos/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/videos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/videos/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/articles/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/articles/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/articles/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/articles/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/articles/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/articles/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/prompt-engineering/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/prompt-engineering/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/prompt-engineering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/prompt-engineering/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/prompt-engineering/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/prompt-engineering/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/prompt-engineering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/prompt-engineering/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/self-development/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/self-development/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/self-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/self-development/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/self-development/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/self-development/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/self-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/self-development/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/links/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/links/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/links/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/links/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/links/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/links/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/links/"/>
+  </url>
 </urlset>

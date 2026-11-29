@@ -32,10 +32,11 @@ If `/workspace/anchor-article/schema.json` exists, the builder embeds that file 
 | `/videos/` · `/ar/videos/` | مهندس الوعي — videos, each by title with a direct link |
 | `/books/` · `/ar/books/` | Books and buying, plus a placeholder page viewer |
 | `/books/between-science-and-magic/` · `/ar/books/…` | Science and Magic (buy links + related videos) |
-| `/books/anomaly-files/` · `/ar/books/…` | Anomaly Files (coming soon; sample files 017 and 020) |
+| `/books/anomaly-files/` · `/ar/books/…` | Anomaly Files (coming soon; draft cover only, no interior pages) |
 | `/books/from-matrix-to-faith/` · `/ar/books/…` | From the Matrix to Faith (coming soon, December 2026) |
 | `/articles/` · `/ar/articles/` | Articles, each by title with a direct link |
 | `/research/` · `/ar/research/` | Deep research & research (articles and books; Zenodo + ORCID + OSF) |
+| `/work/` · `/ar/work/` | Work & studies — B.Top card and a coming-soon placeholder for case studies |
 | `/prompt-engineering/` · `/ar/prompt-engineering/` | Prompt engineering, tied to the book and «خريطتي الذهبية» |
 | `/self-development/` · `/ar/self-development/` | Self-development as behavior modification (question form, no backend) |
 | `/links/` · `/ar/links/` | Official links (LinkedIn is not a visible button) |

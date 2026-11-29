@@ -41,6 +41,7 @@ DOI_SPACE = "https://doi.org/10.5281/zenodo.24474058"
 DOI_CR = "https://doi.org/10.5281/zenodo.22141871"
 OSF = "https://osf.io/gjxq2"
 BTOP = "https://btop-ads-coder.github.io/"
+BTOP_AR = "https://btop-ads-coder.github.io/ar/"  # confirmed HTTP 200
 
 SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
@@ -92,6 +93,7 @@ NAV = {
         ("/ar/books/", "الكتب"),
         ("/ar/articles/", "المقالات"),
         ("/ar/research/", "البحث العميق"),
+        ("/ar/work/", "أعمال ودراسات"),
         ("/ar/prompt-engineering/", "هندسة الأوامر"),
         ("/ar/self-development/", "تطوير الذات"),
     ],
@@ -101,6 +103,7 @@ NAV = {
         ("/books/", "Books"),
         ("/articles/", "Articles"),
         ("/research/", "Deep research"),
+        ("/work/", "Work & studies"),
         ("/prompt-engineering/", "Prompt engineering"),
         ("/self-development/", "Self-development"),
     ],
@@ -114,6 +117,7 @@ PAIRS = {
     "book3": ("/ar/books/from-matrix-to-faith/", "/books/from-matrix-to-faith/"),
     "ask": ("/ar/ask-and-solve/", "/ask-and-solve/"),
     "research": ("/ar/research/", "/research/"),
+    "work": ("/ar/work/", "/work/"),
     "media": ("/ar/media/", "/media/"),
     "videos": ("/ar/videos/", "/videos/"),
     "articles": ("/ar/articles/", "/articles/"),
@@ -200,6 +204,7 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canon)}">
@@ -228,7 +233,6 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
       <label class="nav-burger" for="nav-toggle" aria-label="{nav_label}"><span></span></label>
       <nav class="main" aria-label="{nav_label}">{''.join(nav_items)}</nav>
       {lang_toggle}
-      <a class="btop-link" href="{BTOP}" target="_blank" rel="noopener noreferrer">B.Top</a>
     </div>
   </header>
   <main id="main">
@@ -277,6 +281,7 @@ def path_cards(lang: str) -> str:
             ("خدمة", "تطوير الذات كتعديل سلوكي", "ابعت سؤالًا وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.", "ابعت سؤال", "/ar/self-development/", False),
             ("الكتاب", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع «خريطتي الذهبية».", "ادخل المسار", "/ar/prompt-engineering/", False),
             ("بحث", "مساحة البحث العميق والأبحاث", "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.", "ادخل المساحة", "/ar/research/", False),
+            ("أعمال", "أعمال ودراسات", "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة. دراسات الحالة قريبًا.", "ادخل المساحة", "/ar/work/", False),
         ]
     else:
         cards = [
@@ -286,6 +291,7 @@ def path_cards(lang: str) -> str:
             ("A service", "Self-development as behavior modification", "Send a question and get in touch by message. Not therapy, and not a treatment claim.", "Send a question", "/self-development/", False),
             ("The book", "Prompt engineering", "Tied to Science and Magic, and to «خريطتي الذهبية».", "Enter this path", "/prompt-engineering/", False),
             ("Research", "Deep research & research", "Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.", "Enter this space", "/research/", False),
+            ("Work", "Work & studies", "The project and business side: B.Top, and marketing analytics and digital setup for small businesses. Case studies coming soon.", "Enter this space", "/work/", False),
         ]
     out = []
     for tag, title, blurb, go, href, ext in cards:
@@ -1002,6 +1008,60 @@ def self_page(lang: str) -> str:
     """
 
 
+
+def work_page(lang: str) -> str:
+    """Project/business side of the hub — not a marketing landing page."""
+    if lang == "ar":
+        return f"""
+    <section class="page-hero"><div class="wrap">
+      <p class="kicker">جانب المشاريع والأعمال</p>
+      <h1>أعمال ودراسات</h1>
+      <p class="lede">أكرم غندر باحث أكاديمي وكاتب وصاحب مشاريع وأعمال. الصفحة دي بتعرض الجانب ده من شغله، من غير ما تحوّل الموقع لصفحة تسويق.</p>
+    </div></section>
+    <section class="section"><div class="wrap">
+      <div class="work-grid">
+        <article class="btop-brand-card">
+          <p class="kicker">B.Top</p>
+          <h2>B.Top</h2>
+          <p>تحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.</p>
+          <p class="btn-row">
+            <a class="btn btn-btop" href="{esc(BTOP_AR)}" target="_blank" rel="noopener noreferrer">موقع B.Top</a>
+          </p>
+        </article>
+        <aside class="card soon-card work-placeholder">
+          <span class="badge soon">قريبًا</span>
+          <h2>دراسات حالة ومشاريع — قريبًا</h2>
+          <p>المساحة دي هتتجمع فيها دراسات حالة ومشاريع لاحقًا. مفيش مدخلات معروضة الآن.</p>
+        </aside>
+      </div>
+    </div></section>
+        """
+    return f"""
+    <section class="page-hero"><div class="wrap">
+      <p class="kicker">The project and business side</p>
+      <h1>Work &amp; studies</h1>
+      <p class="lede">Akram Ghander is an academic researcher, an author, and a project and business man. This page shows that side of his work, without turning this site into a marketing page.</p>
+    </div></section>
+    <section class="section"><div class="wrap">
+      <div class="work-grid">
+        <article class="btop-brand-card">
+          <p class="kicker">B.Top</p>
+          <h2>B.Top</h2>
+          <p>Marketing analytics and digital setup for small businesses.</p>
+          <p class="btn-row">
+            <a class="btn btn-btop" href="{esc(BTOP)}" target="_blank" rel="noopener noreferrer">Visit B.Top</a>
+          </p>
+        </article>
+        <aside class="card soon-card work-placeholder">
+          <span class="badge soon">Coming soon</span>
+          <h2>Case studies &amp; projects — coming soon</h2>
+          <p>This space will hold case studies and projects later. No entries are listed yet.</p>
+        </aside>
+      </div>
+    </div></section>
+    """
+
+
 def links_page(lang: str) -> str:
     items = [
         ("ORCID", ORCID),
@@ -1045,6 +1105,7 @@ def redirect_page(to: str, label: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>Redirecting…</title>
   <link rel="canonical" href="{ORIGIN}{to}">
   <meta http-equiv="refresh" content="0; url={to}">
@@ -1100,6 +1161,12 @@ def build() -> None:
         ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث — أكرم غندر",
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
+        ("/work/", "en", "work", "/work/", "Work & studies — Akram Ghander",
+         "The project and business side: B.Top, and marketing analytics and digital setup for small businesses. Case studies coming soon.",
+         work_page("en"), None),
+        ("/ar/work/", "ar", "work", "/ar/work/", "أعمال ودراسات — أكرم غندر",
+         "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة. دراسات الحالة قريبًا.",
+         work_page("ar"), None),
         ("/media/", "en", "media", "/articles/", "Articles and videos — Akram Ghander",
          "Substack, Medium, and YouTube pieces listed by title with direct links.",
          media_page("en"), None),
@@ -1138,12 +1205,12 @@ def build() -> None:
          links_page("ar"), None),
     ]
 
-    sitemap_paths = []
+    sitemap_entries = []
     for path, lang, pair, nav, title, desc, body, js in pages:
         html_out = page_shell(lang=lang, pair=pair, path=path, title=title, description=desc,
                               current_nav=nav, body=body, schema=schema, extra_js=js)
         write_page(path, html_out)
-        sitemap_paths.append(path)
+        sitemap_entries.append((path, pair))
 
     redirects = [
         ("/en/", "/", "English home"),
@@ -1164,10 +1231,22 @@ def build() -> None:
         write_page(src, redirect_page(dest, label))
 
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + ORIGIN + "/sitemap.xml\n", encoding="utf-8")
-    urlset = "\n".join(f'  <url><loc>{ORIGIN}{p}</loc><changefreq>weekly</changefreq></url>' for p in sitemap_paths)
+    url_blocks = []
+    for path, pair in sitemap_entries:
+        ar_url, en_url = PAIRS[pair]
+        url_blocks.append(
+            "  <url>\n"
+            f"    <loc>{ORIGIN}{path}</loc>\n"
+            "    <changefreq>weekly</changefreq>\n"
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{ORIGIN}{en_url}"/>\n'
+            f'    <xhtml:link rel="alternate" hreflang="ar" href="{ORIGIN}{ar_url}"/>\n'
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}{en_url}"/>\n'
+            "  </url>"
+        )
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urlset + "\n</urlset>\n",
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(url_blocks) + "\n</urlset>\n",
         encoding="utf-8",
     )
     (ROOT / "404.html").write_text(
@@ -1175,7 +1254,7 @@ def build() -> None:
         encoding="utf-8",
     )
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {len(sitemap_paths)} pages. Schema: {SCHEMA_SOURCE}")
+    print(f"Built {len(sitemap_entries)} pages. Schema: {SCHEMA_SOURCE}")
 
 
 if __name__ == "__main__":
