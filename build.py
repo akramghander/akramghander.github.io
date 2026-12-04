@@ -19,12 +19,12 @@ ARTICLE_SCHEMA = Path("/workspace/anchor-article/schema.json")
 SCHEMA_OUT = ROOT / "schema" / "person.json"
 
 NWM_SUMMARY_AR = (
-    "منهج الشاهد المحايد (NWM — Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها "
-    "— علم ثابت، بحث مستمر، أو رمز — تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
+    "منهج الشاهد المحايد (NWM, Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها "
+    "(علم ثابت، بحث مستمر، أو رمز)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
 )
 NWM_SUMMARY_EN = (
-    "The Neutral Witness Methodology (NWM) tags each claim by its source — established science, "
-    "ongoing research, or symbol — draws the edge between them, and leaves the judgement to the reader."
+    "The Neutral Witness Methodology (NWM) tags each claim by its source (established science, "
+    "ongoing research, or symbol), draws the edge between them, and leaves the judgment to the reader."
 )
 
 NWM_TITLE = "The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation"
@@ -47,6 +47,8 @@ SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
 
 X_URL = "https://x.com/AkramGhander3"
+SUBSTACK_HOME = "https://akramghander.substack.com/"  # verified HTTP 200 and canonical, 4 Dec 2026
+OG_IMAGE = f"{ORIGIN}/assets/img/og-share.jpg"
 
 
 def _rewrite_schema_ids(node):
@@ -77,6 +79,12 @@ def load_schema() -> dict:
                 # Keep LinkedIn in schema only, as previously agreed; insert X if missing.
                 same.append(X_URL)
             node["sameAs"] = same
+            desc = node.get("description")
+            if isinstance(desc, str):
+                node["description"] = desc.replace(
+                    "space weather — including the preprint Conditional Resonance — with",
+                    "space weather (including the preprint Conditional Resonance) with",
+                )
             break
     SCHEMA_SOURCE = f"imported from {ARTICLE_SCHEMA}, Person @id cut over to {PERSON_ID}"
     return data
@@ -104,7 +112,7 @@ NAV = {
         ("/articles/", "Articles"),
         ("/research/", "Deep research"),
         ("/work/", "Work & studies"),
-        ("/prompt-engineering/", "Prompt engineering"),
+        ("/prompt-engineering/", "هندسة الأوامر"),
         ("/self-development/", "Self-development"),
     ],
 }
@@ -198,6 +206,11 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
     nav_label = "القسم" if lang == "ar" else "Sections"
     home_l = "الرئيسية" if lang == "ar" else "Home"
     links_l = "الروابط الرسمية" if lang == "ar" else "Official links"
+    og_locale = "ar_EG" if lang == "ar" else "en_US"
+    og_locale_alt = "en_US" if lang == "ar" else "ar_EG"
+    og_img_alt = "Akram Ghander | أكرم غندر | مهندس الوعي"
+    title = title.replace(" — ", " | ")
+    description = description.replace(" — ", " ").replace(" —", ".")
     js = f'\n  <script src="{extra_js}" defer></script>' if extra_js else ""
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}" dir="{dir_attr}">
@@ -215,7 +228,18 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{esc(canon)}">
-  <meta property="og:locale" content="{'ar_EG' if lang=='ar' else 'en_US'}">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:locale:alternate" content="{og_locale_alt}">
+  <meta property="og:image" content="{esc(OG_IMAGE)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(og_img_alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{esc(OG_IMAGE)}">
+  <meta name="twitter:image:alt" content="{esc(og_img_alt)}">
+  <meta name="twitter:site" content="@AkramGhander3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -240,7 +264,7 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <div class="who">مهندس الوعي — Akram Ghander</div>
+      <div class="who">مهندس الوعي | Akram Ghander</div>
       <div class="tag" lang="en" dir="ltr">“You don't need magic — you need a system”</div>
       <div class="fnav">
         <a href="{brand_href}">{home_l}</a>
@@ -249,7 +273,8 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
         <a href="https://www.amazon.com/author/akramghander">Amazon</a>
         <a href="{ORCID}">ORCID</a>
         <a href="{BTOP}" target="_blank" rel="noopener noreferrer">B.Top</a>
-        <a href="{X_URL}">X — @AkramGhander3</a>
+        <a href="{SUBSTACK_HOME}" target="_blank" rel="noopener noreferrer">Substack</a>
+        <a href="{X_URL}">X @AkramGhander3</a>
       </div>
       <small>© 2026 Akram Ghander | أكرم غندر</small>
     </div>
@@ -263,12 +288,12 @@ def identity_copy(lang: str) -> tuple[str, str, str]:
     if lang == "ar":
         return NWM_SUMMARY_AR, (
             "باحث مستقل وكاتب، أشتغل عند تقاطع الذكاء الاصطناعي والوعي وسلوك الإنسان. "
-            "أضع ما يُقاس وما يُقال على طاولة واحدة، من غير ما أخلط الأنواع. الحكم بعد كده للقارئ."
+            "أضع ما يُقاس وما يُقال على طاولة واحدة، من غير ما أخلط الأنواع."
         ), "إيه اللي جاي بسببه؟"
     return NWM_SUMMARY_EN, (
         "An independent researcher and author, working at the intersection of artificial intelligence, "
         "consciousness, and human behavior. I place what can be measured and what is said on the same table, "
-        "without mixing the two. The judgment stays with the reader."
+        "without mixing the two."
     ), "What brings you here?"
 
 
@@ -279,9 +304,9 @@ def path_cards(lang: str) -> str:
             ("كتب", "الكتب والشراء", "كل كتاب بشرحه وروابط الشراء، وتحتيه روابط الفيديوهات المتعلقة به.", "شوف الكتب", "/ar/books/", False),
             ("مقالات", "المقالات", "كل مقال بعنوانه، ورابط مباشر إليه.", "اقرأ المقالات", "/ar/articles/", False),
             ("خدمة", "تطوير الذات كتعديل سلوكي", "ابعت سؤالًا وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.", "ابعت سؤال", "/ar/self-development/", False),
-            ("الكتاب", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع «خريطتي الذهبية».", "ادخل المسار", "/ar/prompt-engineering/", False),
+            ("هندسة الأوامر", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع «خريطتي الذهبية».", "ادخل المسار", "/ar/prompt-engineering/", False),
             ("بحث", "مساحة البحث العميق والأبحاث", "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.", "ادخل المساحة", "/ar/research/", False),
-            ("أعمال", "أعمال ودراسات", "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة. دراسات الحالة قريبًا.", "ادخل المساحة", "/ar/work/", False),
+            ("أعمال", "أعمال ودراسات", "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.", "ادخل المساحة", "/ar/work/", False),
         ]
     else:
         cards = [
@@ -289,9 +314,9 @@ def path_cards(lang: str) -> str:
             ("Books", "Books and buying", "Each book with an explanation, buy links, and links down to videos about that book.", "See the books", "/books/", False),
             ("Articles", "Articles", "Each article by its title, with a direct link.", "Read the articles", "/articles/", False),
             ("A service", "Self-development as behavior modification", "Send a question and get in touch by message. Not therapy, and not a treatment claim.", "Send a question", "/self-development/", False),
-            ("The book", "Prompt engineering", "Tied to Science and Magic, and to «خريطتي الذهبية».", "Enter this path", "/prompt-engineering/", False),
+            ("Prompt engineering", "هندسة الأوامر", "Tied to Science and Magic and to «خريطتي الذهبية».", "Enter this path", "/prompt-engineering/", False),
             ("Research", "Deep research & research", "Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.", "Enter this space", "/research/", False),
-            ("Work", "Work & studies", "The project and business side: B.Top, and marketing analytics and digital setup for small businesses. Case studies coming soon.", "Enter this space", "/work/", False),
+            ("Work", "Work & studies", "The project and business side: B.Top, and marketing analytics and digital setup for small businesses.", "Enter this space", "/work/", False),
         ]
     out = []
     for tag, title, blurb, go, href, ext in cards:
@@ -307,23 +332,13 @@ def home_page(lang: str) -> str:
     nwm, bio, choose = identity_copy(lang)
     if lang == "ar":
         kicker = "الصفحة العربية"
-        photo_cap = (
-            "صورة مؤقتة وواضحة: صفحة أمازون للمؤلف رجّعت خطأ 503، ومفيش عندنا صورة بودكاست مؤكدة. "
-            "في الأصول صورة مرشّحة من Goodreads (akram-author-goodreads-candidate.jpg) لو دي المطلوبة."
-        )
         choose_intro = "اختار المسار الأقرب للي جاي بسببه. كل كارت بيودّيك لمساحته."
         orcid_l = "المعرّف البحثي"
     else:
         kicker = "Independent researcher and author"
-        photo_cap = (
-            "Clearly marked placeholder: the Amazon author page returned HTTP 503, and a confirmed podcast-studio "
-            "portrait was not found locally. A Goodreads author portrait is saved in assets as "
-            "akram-author-goodreads-candidate.jpg pending confirmation."
-        )
         choose_intro = "Choose the path closest to what brought you here. Each card opens that space."
         orcid_l = "ORCID"
-    img = "/assets/img/akram-portrait-placeholder.jpg"
-    alt = "Placeholder for Akram Ghander’s portrait — confirmed podcast / Amazon author photo not yet available"
+    # Portrait slot stays hidden until a confirmed photo is available.
     return f"""
     <section class="hero">
       <div class="wrap hero-grid">
@@ -339,10 +354,6 @@ def home_page(lang: str) -> str:
             <a class="btn btn-ghost" href="{'/ar/research/' if lang=='ar' else '/research/'}">{"الأبحاث" if lang=='ar' else "Research"}</a>
           </div>
         </div>
-        <figure class="portrait">
-          <img src="{img}" alt="{esc(alt)}">
-          <figcaption>{esc(photo_cap)}</figcaption>
-        </figure>
       </div>
     </section>
     <section class="section" id="paths">
@@ -638,7 +649,7 @@ def book2_en() -> str:
         </figure>
         <div class="prose">
           <p>Documented inquiries into anomalous phenomena, using a scientific method.</p>
-          <p>In this book, reality is a matrix built on precise engineering — physical, biological, and neural laws, and cosmic constants — and it has faults. Anomalies here are different forms of that fault. Each file separates what was measured from what was said. The judgement stays with the reader.</p>
+          <p>In this book, reality is a matrix built on precise engineering — physical, biological, and neural laws, and cosmic constants — and it has faults. Anomalies here are different forms of that fault. Each file separates what was measured from what was said. The judgment stays with the reader.</p>
           <p class="pending">The book is coming soon. There are no store identifiers or buy links yet, and no interior pages are shown: the images we have are from drafts, not from the final book.</p>
         </div>
       </div>
@@ -797,7 +808,7 @@ def research_page(lang: str) -> str:
       <h2>Research</h2>
       <p class="intro">{esc(NWM_SUMMARY_EN)}</p>
       <div class="cards">
-        {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgement.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
+        {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003), and proposing a complementary behavioral dimension.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "A working hypothesis: can measurable electromagnetic coupling occur between crystal lattices and brain activity, as a function of individual biological sensitivity?", "10.5281/zenodo.22141871", DOI_CR)}
       </div>
@@ -827,16 +838,16 @@ def media_page(lang: str) -> str:
     if lang == "ar":
         h1, lede = "المقالات والفيديوهات", "كل عنصر بعنوانه، ورابط مباشر للمقال أو الفيديو نفسه — مش بس رابط المنصة."
         sub_h, med_h, yt_h, yt_old, ig_h = "Substack", "Medium", "يوتيوب — ٢٠٢٦", "مقاطع أقدم (٢٠٢٥)", "إنستغرام وفيسبوك"
-        sub_i = "من موجز akramghander.substack.com — العناوين كما نُشرت."
+        sub_i = "من موجز akramghander.substack.com. العناوين كما نُشرت."
         med_i = "من موجز medium.com/@akramghander5. عنوانان قد يكون الموجز اختصرهما: «Beyond GEO ...»، وعنوان حماية الصوت البشري (حُذف من نهايته «Last…» الظاهرة في الموجز لأن صفحة المقال نفسها رجّعت 403)."
         yt_i = "من موجز قناة @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). العناوين كما ظهرت في الموجز."
         old_i = "مقاطع من سلسلة «مابين العقل والقلب» ومنشورات ٢٠٢٥، مدرجة بعنوانها لأن الموجز أرجعها. لو حابب تشيلها من الصفحة، قول."
-        ig_i = "الروابط من دفتر النشر الرسمي. العنوان المعروض وصف للموضوع مش العنوان الظاهر على المنصة — العناوين الدقيقة لسه ناقصة."
+        ig_i = "الروابط من دفتر النشر الرسمي. العنوان المعروض وصف للموضوع مش العنوان الظاهر على المنصة. العناوين الدقيقة لسه ناقصة."
         note = "لو في مقالات أو فيديوهات تانية لازم تظهر هنا، ابعت الرابط والعنوان."
     else:
         h1, lede = "Articles and videos", "Each item is listed by its title, with a direct link to that article or video — not just a platform homepage."
         sub_h, med_h, yt_h, yt_old, ig_h = "Substack", "Medium", "YouTube — 2026", "Earlier shorts (2025)", "Instagram and Facebook"
-        sub_i = "From the official feed at akramghander.substack.com — titles as published."
+        sub_i = "From the official feed at akramghander.substack.com. titles as published."
         med_i = "From the official feed at medium.com/@akramghander5. Two titles may be truncated by the feed: “Beyond GEO ...”, and the human-voice essay (a trailing “Last…” in the RSS title was dropped because the article HTML returned 403)."
         yt_i = "From the official feed for @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). Titles are shown as the feed returned them."
         old_i = "Shorts from the «مابين العقل والقلب» series and other 2025 uploads, listed because they appeared in the channel feed. Say if they should be removed from this page."
@@ -864,7 +875,7 @@ def prompts_page(lang: str) -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">من كتاب بين العلم والسحر</p>
       <h1>هندسة الأوامر</h1>
-      <p class="lede">المسار مربوط بكتاب {esc(BOOK_AR)}، ومربوط بنظام «خريطتي الذهبية» — من غير اختراع تفاصيل غير موثّقة.</p>
+      <p class="lede">المسار مربوط بكتاب {esc(BOOK_AR)}، ومربوط بنظام «خريطتي الذهبية»، من غير اختراع تفاصيل غير موثّقة.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>في كتاب بين العلم والسحر، هندسة الأوامر جزء من بناء وكيل شخصي: جودة الأمر تحدد جودة النتيجة، ومعها هندسة الأوامر والسياق الرمزي.</p>
@@ -876,9 +887,9 @@ def prompts_page(lang: str) -> str:
         """
     return f"""
     <section class="page-hero"><div class="wrap">
-      <p class="kicker">From Science and Magic</p>
-      <h1>Prompt engineering</h1>
-      <p class="lede">This path is tied to {esc(BOOK_EN)}, and to the encoding system «خريطتي الذهبية» — with no invented claims about how the system works.</p>
+      <p class="kicker">Prompt engineering, from Science and Magic</p>
+      <h1>هندسة الأوامر</h1>
+      <p class="lede">This path is tied to {esc(BOOK_EN)}, and to the encoding system «خريطتي الذهبية», with no invented claims about how the system works.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result (جودة الأمر تحدد جودة النتيجة), together with symbolic context (هندسة الأوامر والسياق الرمزي).</p>
@@ -892,15 +903,15 @@ def prompts_page(lang: str) -> str:
 
 def videos_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede = "مهندس الوعي", "قسم الفيديوهات: كل فيديو بعنوانه، ورابط مباشر إليه — مش بس رابط القناة."
-        yt_h, yt_old, ig_h = "يوتيوب — ٢٠٢٦", "مقاطع أقدم (٢٠٢٥)", "إنستغرام وفيسبوك"
+        h1, lede = "مهندس الوعي", "قسم الفيديوهات: كل فيديو بعنوانه، ورابط مباشر إليه، مش بس رابط القناة."
+        yt_h, yt_old, ig_h = "يوتيوب (٢٠٢٦)", "مقاطع أقدم (٢٠٢٥)", "إنستغرام وفيسبوك"
         yt_i = "من موجز قناة @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). العناوين كما ظهرت في الموجز."
         old_i = "مقاطع من سلسلة «مابين العقل والقلب» ومنشورات ٢٠٢٥، مدرجة بعنوانها لأن الموجز أرجعها. لو حابب تشيلها من الصفحة، قول."
-        ig_i = "الروابط من دفتر النشر الرسمي. العنوان المعروض وصف للموضوع مش العنوان الظاهر على المنصة — العناوين الدقيقة لسه ناقصة."
+        ig_i = "الروابط من دفتر النشر الرسمي. العنوان المعروض وصف للموضوع مش العنوان الظاهر على المنصة. العناوين الدقيقة لسه ناقصة."
         note = "لو في فيديوهات تانية لازم تظهر هنا، ابعت العنوان والرابط المباشر."
     else:
-        h1, lede = "مهندس الوعي", "The videos section: each video is listed by its title, with a direct link — not just the channel homepage."
-        yt_h, yt_old, ig_h = "YouTube — 2026", "Earlier shorts (2025)", "Instagram and Facebook"
+        h1, lede = "مهندس الوعي", "The videos section: each video is listed by its title, with a direct link, not just the channel homepage."
+        yt_h, yt_old, ig_h = "YouTube (2026)", "Earlier shorts (2025)", "Instagram and Facebook"
         yt_i = "From the official feed for @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). Titles are shown as the feed returned them."
         old_i = "Shorts from the «مابين العقل والقلب» series and other 2025 uploads, listed because they appeared in the channel feed. Say if they should be removed from this page."
         ig_i = "URLs come from the official publishing journal. The labels describe the topic; they are not confirmed on-platform titles."
@@ -921,13 +932,13 @@ def videos_page(lang: str) -> str:
 
 def articles_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede = "المقالات", "كل مقال بعنوانه، ورابط مباشر إليه — مش بس رابط المنصة."
-        sub_i = "من موجز akramghander.substack.com — العناوين كما نُشرت."
+        h1, lede = "المقالات", "كل مقال بعنوانه، ورابط مباشر إليه، مش بس رابط المنصة."
+        sub_i = "من موجز akramghander.substack.com. العناوين كما نُشرت."
         med_i = "من موجز medium.com/@akramghander5. عنوانان قد يكون الموجز اختصرهما: «Beyond GEO ...»، وعنوان حماية الصوت البشري (حُذف من نهايته «Last…» الظاهرة في الموجز لأن صفحة المقال نفسها رجّعت 403)."
         note = "لو في مقالات تانية لازم تظهر هنا، ابعت العنوان والرابط المباشر."
     else:
-        h1, lede = "Articles", "Each article is listed by its title, with a direct link — not just a platform homepage."
-        sub_i = "From the official feed at akramghander.substack.com — titles as published."
+        h1, lede = "Articles", "Each article is listed by its title, with a direct link, not just a platform homepage."
+        sub_i = "From the official feed at akramghander.substack.com. titles as published."
         med_i = "From the official feed at medium.com/@akramghander5. Two titles may be truncated by the feed: “Beyond GEO ...”, and the human-voice essay (a trailing “Last…” in the RSS title was dropped because the article HTML returned 403)."
         note = "If other articles should appear here, send the title and the direct link."
     return f"""
@@ -1029,8 +1040,7 @@ def work_page(lang: str) -> str:
           </p>
         </article>
         <aside class="card soon-card work-placeholder">
-          <span class="badge soon">قريبًا</span>
-          <h2>دراسات حالة ومشاريع — قريبًا</h2>
+          <h2>دراسات حالة ومشاريع</h2>
           <p>المساحة دي هتتجمع فيها دراسات حالة ومشاريع لاحقًا. مفيش مدخلات معروضة الآن.</p>
         </aside>
       </div>
@@ -1053,8 +1063,7 @@ def work_page(lang: str) -> str:
           </p>
         </article>
         <aside class="card soon-card work-placeholder">
-          <span class="badge soon">Coming soon</span>
-          <h2>Case studies &amp; projects — coming soon</h2>
+          <h2>Case studies &amp; projects</h2>
           <p>This space will hold case studies and projects later. No entries are listed yet.</p>
         </aside>
       </div>
@@ -1074,14 +1083,14 @@ def links_page(lang: str) -> str:
         ("Substack", "https://akramghander.substack.com/"),
         ("Medium", "https://medium.com/@akramghander5"),
         ("YouTube", "https://www.youtube.com/@AkramGhander"),
-        ("Facebook — مهندس الوعي", "https://www.facebook.com/profile.php?id=61588300691201"),
+        ("Facebook, مهندس الوعي", "https://www.facebook.com/profile.php?id=61588300691201"),
         ("TikTok", "https://www.tiktok.com/@akram.ghander"),
         ("Instagram", "https://www.instagram.com/akramghander"),
         ("GitHub", "https://github.com/akramghander"),
         ("Reddit", "https://www.reddit.com/user/Akram-Ghander/"),
         ("Linktree", "https://linktr.ee/akramghander5"),
         ("Gumroad", "https://akram4life.gumroad.com/l/sbceco"),
-        ("X — @AkramGhander3", X_URL),
+        ("X @AkramGhander3", X_URL),
         ("Email", "mailto:akramghander5@gmail.com"),
     ]
     links = "".join(f'<a href="{esc(u)}">{esc(n)}</a>' for n, u in items)
@@ -1089,7 +1098,7 @@ def links_page(lang: str) -> str:
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h)}</h1>
-      <p class="lede">Akram Ghander | أكرم غندر — مهندس الوعي<br>Independent Researcher &amp; Author — Founder of the Neutral Witness Methodology (NWM)</p>
+      <p class="lede">Akram Ghander | أكرم غندر | مهندس الوعي<br>Independent researcher and author, founder of the Neutral Witness Methodology (NWM)</p>
     </div></section>
     <section class="section"><div class="wrap">
       <div class="links-list">
@@ -1162,10 +1171,10 @@ def build() -> None:
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
         ("/work/", "en", "work", "/work/", "Work & studies — Akram Ghander",
-         "The project and business side: B.Top, and marketing analytics and digital setup for small businesses. Case studies coming soon.",
+         "The project and business side: B.Top, and marketing analytics and digital setup for small businesses.",
          work_page("en"), None),
         ("/ar/work/", "ar", "work", "/ar/work/", "أعمال ودراسات — أكرم غندر",
-         "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة. دراسات الحالة قريبًا.",
+         "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.",
          work_page("ar"), None),
         ("/media/", "en", "media", "/articles/", "Articles and videos — Akram Ghander",
          "Substack, Medium, and YouTube pieces listed by title with direct links.",
@@ -1250,7 +1259,7 @@ def build() -> None:
         encoding="utf-8",
     )
     (ROOT / "404.html").write_text(
-        redirect_page("/", "This page was not found — return home").replace("Redirecting…", "Page not found"),
+        redirect_page("/", "This page was not found. Return home").replace("Redirecting…", "Page not found"),
         encoding="utf-8",
     )
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")

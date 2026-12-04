@@ -234,10 +234,16 @@ nav.main a:hover, nav.main a[aria-current="page"] {
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr;
   gap: 2.6rem;
   align-items: center;
 }
+.hero-grid.has-portrait {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+/* Portrait slot hidden until a confirmed photo is available. */
+.hero .portrait { display: none; }
+.hero .lede { max-width: 46rem; }
 .hero .kicker {
   color: var(--petrol);
   font-weight: 650;
