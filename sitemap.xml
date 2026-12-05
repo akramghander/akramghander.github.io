@@ -183,4 +183,12 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/between-science-and-magic/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/between-science-and-magic/"/>
   </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/daily/</loc>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/weekly/</loc>
+    <changefreq>daily</changefreq>
+  </url>
 </urlset>

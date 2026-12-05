@@ -780,3 +780,50 @@ html[dir="rtl"] .btop-brand-card::before {
 @media (max-width: 860px) {
   .work-grid { grid-template-columns: 1fr; }
 }
+
+/* ---- النشرة (newsletter section: /ar/daily/, /ar/weekly/) ---- */
+.nl-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.4rem; }
+.nl-tabs a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: var(--pill);
+  padding: 0.35rem 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.nl-tabs a[aria-current="page"] { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.nl-list { display: grid; gap: 0.8rem; margin: 0 0 2rem; }
+.nl-item p { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.nl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.nl-tags span { font-size: 0.75rem; color: var(--petrol); border: 1px solid var(--line); border-radius: var(--pill); padding: 0.05rem 0.6rem; background: var(--paper); }
+.nl-empty { background: var(--card); border: 1px dashed var(--petrol-soft); border-radius: 18px; padding: 1.4rem 1.2rem; text-align: center; color: var(--ink-soft); }
+.nl-empty strong { display: block; color: var(--ink); margin-bottom: 0.25rem; }
+.nl-subscribe { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.15rem; margin: 1.6rem 0; max-width: 42rem; }
+.nl-subscribe h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.nl-subscribe .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+.nl-subscribe input { flex: 1 1 14rem; font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.8rem; background: #f1eee8; color: var(--muted); }
+.nl-subscribe button { font: inherit; cursor: not-allowed; opacity: 0.6; border: 0; }
+.nl-subscribe .meta { margin: 0.6rem 0 0; }
+.nl-article { max-width: 44rem; }
+.nl-article .nl-meta { color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 1.4rem; }
+.nl-article .nl-body p { color: var(--ink-soft); }
+.nl-article h2 { margin-top: 2rem; }
+.nl-sources { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.15rem; margin: 2rem 0 1rem; }
+.nl-sources h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.nl-sources ul { margin: 0; padding-inline-start: 1.2rem; }
+.nl-signature { margin: 1.6rem 0 0; font-weight: 650; color: var(--petrol); letter-spacing: 0.02em; }
+.wmap-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0.8rem 0.6rem 0.4rem; margin: 0.8rem 0 1rem; }
+.wmap { display: block; width: 100%; height: auto; direction: ltr; }
+.wmap text { font-family: "Outfit", "Cairo", system-ui, sans-serif; }
+.wmap .stage { fill: #edf2f1; stroke: #0f4c5c; stroke-width: 1.5; }
+.wmap .stage-label { font-size: 24px; font-weight: 700; fill: #0f4c5c; text-anchor: middle; dominant-baseline: central; }
+.wmap .stage-no { font-size: 15px; fill: #6b7280; text-anchor: middle; }
+.wmap .arrow { stroke: #e07a3d; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wmap .dot { fill: #e07a3d; stroke: #fff; stroke-width: 2; }
+.wmap .dot-n { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.wmap .rail { stroke: #d9d6d0; stroke-width: 1.5; stroke-dasharray: 3 5; }
+.wmap-items { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 0.5rem; counter-reset: none; }
+.wmap-items li { display: flex; gap: 0.6rem; align-items: baseline; color: var(--ink-soft); font-size: 0.95rem; }
+.wmap-items .n { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; font-size: 0.8rem; display: inline-grid; place-items: center; }
+.wmap-items .st { flex: none; font-weight: 700; color: var(--petrol); font-size: 0.82rem; direction: ltr; }

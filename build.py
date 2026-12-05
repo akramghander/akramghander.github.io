@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 # Reuse previously approved researcher-note text from the v1 generator.
@@ -53,6 +54,7 @@ ANOMALY_EN_KINDLE = "https://www.amazon.co.uk/dp/B0H8L2TPM7"
 # Hand-maintained static landings in this folder. build.py must not generate or overwrite their index.html files:
 #   anomaly-files/ and ar/anomaly-files/
 #   between-science-and-magic/ and ar/between-science-and-magic/
+#   ar/daily/ and ar/weekly/ (newsletter trees, see HAND_MAINTAINED_TREES; feed.xml is also hand-maintained)
 SUBSTACK_HOME = "https://akramghander.substack.com/"  # verified HTTP 200 and canonical, 4 Dec 2026
 OG_IMAGE = f"{ORIGIN}/assets/img/og-share.jpg"
 
@@ -106,6 +108,7 @@ NAV = {
         ("/ar/videos/", "مهندس الوعي"),
         ("/ar/books/", "الكتب"),
         ("/ar/articles/", "المقالات"),
+        ("/ar/daily/", "النشرة"),
         ("/ar/research/", "البحث العميق"),
         ("/ar/work/", "أعمال ودراسات"),
         ("/ar/prompt-engineering/", "هندسة الأوامر"),
@@ -190,9 +193,13 @@ REELS = [
 ]
 
 
-def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
-               current_nav: str, body: str, schema: dict, extra_js: str | None = None) -> str:
-    ar_url, en_url = PAIRS[pair]
+def page_shell(*, lang: str, pair: str | None, path: str, title: str, description: str,
+               current_nav: str, body: str, schema: dict, extra_js: str | None = None,
+               ar_only: bool = False, footer_btop: bool = True, extra_head: str = "",
+               og_type: str = "website") -> str:
+    # ar_only=True: Arabic-only page (newsletter section): no hreflang pair, no language toggle.
+    # footer_btop=False: omit the B.Top footer link (newsletter section must not carry B.Top).
+    ar_url, en_url = PAIRS[pair] if pair else (path, path)
     dir_attr = "rtl" if lang == "ar" else "ltr"
     html_lang = "ar" if lang == "ar" else "en"
     canon = ORIGIN + path
@@ -202,7 +209,9 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
     for href, label in NAV[lang]:
         cur = ' aria-current="page"' if href == current_nav else ""
         nav_items.append(f'<a href="{href}"{cur}>{esc(label)}</a>')
-    if lang == "en":
+    if ar_only:
+        lang_toggle = ""
+    elif lang == "en":
         lang_toggle = f'<a class="lang-toggle" href="{ar_url}" lang="ar" hreflang="ar" title="العربية">العربية</a>'
     else:
         lang_toggle = f'<a class="lang-toggle" href="{en_url}" lang="en" hreflang="en" title="English">EN</a>'
@@ -218,6 +227,17 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
     title = title.replace(" — ", " | ")
     description = description.replace(" — ", " ").replace(" —", ".")
     js = f'\n  <script src="{extra_js}" defer></script>' if extra_js else ""
+    if ar_only:
+        hreflang_links = ""
+    else:
+        hreflang_links = (
+            f'  <link rel="alternate" hreflang="en" href="{esc(ORIGIN + en_url)}">\n'
+            f'  <link rel="alternate" hreflang="ar" href="{esc(ORIGIN + ar_url)}">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{esc(ORIGIN + en_url)}">\n'
+        )
+    btop_footer = (f'        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">B.Top</a>\n'
+                   if footer_btop else "")
+    feed_label = "النشرة (RSS)" if lang == "ar" else "Newsletter RSS"
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}" dir="{dir_attr}">
 <head>
@@ -227,12 +247,10 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canon)}">
-  <link rel="alternate" hreflang="en" href="{esc(ORIGIN + en_url)}">
-  <link rel="alternate" hreflang="ar" href="{esc(ORIGIN + ar_url)}">
-  <link rel="alternate" hreflang="x-default" href="{esc(ORIGIN + en_url)}">
+{hreflang_links}  <link rel="alternate" type="application/rss+xml" title="النشرة | أكرم غندر" href="/feed.xml">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:url" content="{esc(canon)}">
   <meta property="og:locale" content="{og_locale}">
   <meta property="og:locale:alternate" content="{og_locale_alt}">
@@ -252,7 +270,7 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
 {schema_json}
-  </script>{js}
+  </script>{extra_head}{js}
 </head>
 <body>
   <a class="skip" href="#main">{skip}</a>
@@ -278,9 +296,9 @@ def page_shell(*, lang: str, pair: str, path: str, title: str, description: str,
         <a href="{'/ar/links/' if lang=='ar' else '/links/'}">{links_l}</a>
         <a href="https://www.amazon.com/author/akramghander">Amazon</a>
         <a href="{ORCID}">ORCID</a>
-        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">B.Top</a>
-        <a href="{SUBSTACK_HOME}" target="_blank" rel="noopener noreferrer">Substack</a>
+{btop_footer}        <a href="{SUBSTACK_HOME}" target="_blank" rel="noopener noreferrer">Substack</a>
         <a href="{X_URL}">X @AkramGhander3</a>
+        <a href="/feed.xml">{feed_label}</a>
       </div>
       <small>© 2026 Akram Ghander | أكرم غندر</small>
     </div>
@@ -1116,6 +1134,12 @@ HAND_MAINTAINED_LANDINGS = {
 }
 
 
+# Hand-maintained newsletter trees (Arabic only). build.py must never write inside them; the pages,
+# posts.json, issues.json and the uploader's posts live there. Also never touched: /feed.xml.
+HAND_MAINTAINED_TREES = ("ar/daily/", "ar/weekly/")
+NEWSLETTER_SITEMAP_STATIC = ("/ar/daily/", "/ar/weekly/")
+
+
 def write_page(rel: str, content: str) -> None:
     dest = ROOT / rel.lstrip("/")
     if rel.endswith("/"):
@@ -1123,6 +1147,8 @@ def write_page(rel: str, content: str) -> None:
     rel_posix = dest.relative_to(ROOT).as_posix()
     if rel_posix in HAND_MAINTAINED_LANDINGS:
         raise SystemExit(f"Refusing to overwrite hand-maintained landing: /{rel_posix}")
+    if rel_posix.startswith(HAND_MAINTAINED_TREES):
+        raise SystemExit(f"Refusing to write inside hand-maintained newsletter tree: /{rel_posix}")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(content, encoding="utf-8")
 
@@ -1245,6 +1271,21 @@ def build() -> None:
             f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}{en_url}"/>\n'
             "  </url>"
         )
+    # Newsletter section (Arabic only, hand-maintained). Keep every <url> block already in sitemap.xml
+    # under /ar/daily/ and /ar/weekly/ (added by the uploader) so a rebuild never drops them.
+    kept: dict[str, str] = {}
+    old_sitemap = (ROOT / "sitemap.xml")
+    if old_sitemap.is_file():
+        for block in re.findall(r"  <url>.*?</url>", old_sitemap.read_text(encoding="utf-8"), flags=re.S):
+            m = re.search(r"<loc>(.*?)</loc>", block)
+            if m and m.group(1).startswith(tuple(ORIGIN + "/" + t for t in HAND_MAINTAINED_TREES)):
+                kept[m.group(1)] = block
+    for p in NEWSLETTER_SITEMAP_STATIC:
+        kept.setdefault(
+            ORIGIN + p,
+            f"  <url>\n    <loc>{ORIGIN}{p}</loc>\n    <changefreq>daily</changefreq>\n  </url>",
+        )
+    url_blocks.extend(kept[k] for k in sorted(kept, key=lambda u: (u not in [ORIGIN + p for p in NEWSLETTER_SITEMAP_STATIC], u)))
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
