@@ -47,6 +47,11 @@ SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
 
 X_URL = "https://x.com/AkramGhander3"
+ANOMALY_AR_KINDLE = "https://www.amazon.com/dp/B0HB2BZNWW"
+ANOMALY_EN_PAPERBACK = "https://www.amazon.com/dp/B0HTD9QRBQ"
+ANOMALY_EN_KINDLE = "https://www.amazon.co.uk/dp/B0H8L2TPM7"
+# The Anomaly Files landing (anomaly-files/ and ar/anomaly-files/) is hand-maintained static HTML in this folder.
+# build.py must not generate or overwrite those two index.html files.
 SUBSTACK_HOME = "https://akramghander.substack.com/"  # verified HTTP 200 and canonical, 4 Dec 2026
 OG_IMAGE = f"{ORIGIN}/assets/img/og-share.jpg"
 
@@ -121,7 +126,7 @@ PAIRS = {
     "home": ("/ar/", "/"),
     "books": ("/ar/books/", "/books/"),
     "book1": ("/ar/books/between-science-and-magic/", "/books/between-science-and-magic/"),
-    "book2": ("/ar/books/anomaly-files/", "/books/anomaly-files/"),
+    "book2": ("/ar/anomaly-files/", "/anomaly-files/"),
     "book3": ("/ar/books/from-matrix-to-faith/", "/books/from-matrix-to-faith/"),
     "ask": ("/ar/ask-and-solve/", "/ask-and-solve/"),
     "research": ("/ar/research/", "/research/"),
@@ -392,7 +397,6 @@ def book_viewer(lang: str) -> str:
         book_l, page_l = "الكتاب", "رقم الصفحة"
         cap = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب. في انتظار موافقة أكرم على الصفحات المسموح بعرضها."
         alt_t = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب"
-        soon = "ملفات الخوارق في الماتريكس — قريبًا (لا يمكن التصفح بعد)"
     else:
         title = "Open a book page"
         intro = (
@@ -403,7 +407,6 @@ def book_viewer(lang: str) -> str:
         book_l, page_l = "Book", "Page number"
         cap = "Placeholder for page {n} — not a real book page. Pending Akram’s approval of which pages may be shown."
         alt_t = "Placeholder for page {n} — not a real book page"
-        soon = "Anomaly Files in the Matrix — coming soon (not yet available to browse)"
     return f"""
       <div class="viewer" data-placeholder="true">
         <h3>{esc(title)}</h3>
@@ -412,7 +415,6 @@ def book_viewer(lang: str) -> str:
           <label>{esc(book_l)}
             <select id="viewer-book">
               <option value="science-and-magic">{esc(BOOK_EN)}</option>
-              <option disabled>{esc(soon)}</option>
             </select>
           </label>
           <label>{esc(page_l)}
@@ -458,6 +460,42 @@ def related_media_block(lang: str, items: list[tuple[str, str, str]] | None, mis
     return f'<div class="related-media"><h3>{esc(heading)}</h3><div class="media-list">{rows}</div><p class="meta">{esc(note)}</p></div>'
 
 
+def anomaly_article(lang: str) -> str:
+    if lang == "ar":
+        return f"""
+      <article class="card">
+        <div class="book-grid">
+          <img class="cover" src="/anomaly-files/img/cover_ar.jpg" alt="غلاف كتاب ملفات الخوارق في الماتريكس لأكرم غندر">
+          <div>
+            <span class="badge">متاح الآن</span>
+            <h2>ملفات الخوارق في الماتريكس</h2>
+            <p>أرشيف تحقيقي لـ 42 حالة موثّقة.</p>
+            <div class="btn-row">
+              <a class="btn btn-ink" href="/ar/anomaly-files/">صفحة الكتاب</a>
+              <a class="btn btn-gold" href="{ANOMALY_AR_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle بالعربي على أمازون</a>
+            </div>
+          </div>
+        </div>
+      </article>"""
+    return f"""
+      <article class="card">
+        <div class="book-grid">
+          <img class="cover" src="/anomaly-files/img/cover_en.jpg" alt="Cover of Anomaly Files in the Matrix by Akram Ghander">
+          <div>
+            <span class="badge">Available now</span>
+            <h2>Anomaly Files in the Matrix</h2>
+            <p>ملفات الخوارق في الماتريكس</p>
+            <p>An investigative archive of 42 documented real-world anomalies.</p>
+            <div class="btn-row">
+              <a class="btn btn-ink" href="/anomaly-files/">Book page</a>
+              <a class="btn btn-gold" href="{ANOMALY_EN_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle on Amazon</a>
+              <a class="btn btn-gold" href="{ANOMALY_EN_PAPERBACK}" target="_blank" rel="noopener noreferrer">Paperback on Amazon · $14.99</a>
+            </div>
+          </div>
+        </div>
+      </article>"""
+
+
 def books_hub(lang: str) -> str:
     viewer = book_viewer(lang)
     if lang == "ar":
@@ -465,7 +503,7 @@ def books_hub(lang: str) -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">الكتب والشراء</p>
       <h1>الكتب</h1>
-      <p class="lede">كتاب واحد متاح الآن. الكتابان الآخران قريبًا — من غير روابط شراء لسه.</p>
+      <p class="lede">كتابان متاحان الآن. الكتاب الثالث قريبًا.</p>
     </div></section>
     <section class="section"><div class="wrap">
       <article class="card">
@@ -484,12 +522,8 @@ def books_hub(lang: str) -> str:
           </div>
         </div>
       </article>
-      <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:1rem">
-        <a class="card soon-card" href="/ar/books/anomaly-files/">
-          <span class="badge soon">قريبًا</span>
-          <h3>ملفات الخوارق في الماتريكس</h3>
-          <p>قريبًا. الغلاف المعروض مسودة، مش الغلاف النهائي. مفيش صفحات من داخل الكتاب هنا.</p>
-        </a>
+      <div style="margin-top:1rem">{anomaly_article("ar")}</div>
+      <div class="cards" style="grid-template-columns:1fr;margin-top:1rem">
         <a class="card soon-card" href="/ar/books/from-matrix-to-faith/">
           <span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span>
           <h3>من الماتريكس للإيمان</h3>
@@ -503,7 +537,7 @@ def books_hub(lang: str) -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">Books and buying</p>
       <h1>Books</h1>
-      <p class="lede">One book is available now. The other two are coming soon — no store IDs yet.</p>
+      <p class="lede">Two books are available now. The third is coming soon.</p>
     </div></section>
     <section class="section"><div class="wrap">
       <article class="card">
@@ -522,12 +556,8 @@ def books_hub(lang: str) -> str:
           </div>
         </div>
       </article>
-      <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:1rem">
-        <a class="card soon-card" href="/books/anomaly-files/">
-          <span class="badge soon">Coming soon</span>
-          <h3>Anomaly Files in the Matrix</h3>
-          <p>Coming soon. The cover shown is a draft, not the final cover. No interior pages are shown.</p>
-        </a>
+      <div style="margin-top:1rem">{anomaly_article("en")}</div>
+      <div class="cards" style="grid-template-columns:1fr;margin-top:1rem">
         <a class="card soon-card" href="/books/from-matrix-to-faith/">
           <span class="badge soon">Coming soon · December 2026</span>
           <h3>From the Matrix to Faith</h3>
@@ -606,55 +636,6 @@ def file_block(title: str, images: list[tuple[str, str]], heading_note: str, ar_
       <div class="sample">{imgs}</div>
       <h3>{esc(heading_note)}</h3>
       <div class="note-block">{esc(ar_text)}{en}</div>
-    """
-
-
-def book2_ar() -> str:
-    return f"""
-    <section class="page-hero"><div class="wrap">
-      <h1>ملفات الخوارق في الماتريكس</h1>
-      <p class="kicker">قريبًا — الغلاف مسودة، مش النهائي. مفيش صفحات من داخل الكتاب.</p>
-    </div></section>
-    <section class="section"><div class="wrap">
-      <div class="book-grid">
-        <figure class="draft-cover">
-          <span class="badge soon">قريبًا — غلاف مسودة</span>
-          <img class="cover" src="/assets/img/anomaly_files_cover_v3_900.jpg" alt="غلاف مسودة لملفات الخوارق في الماتريكس — قريبًا، مش الغلاف النهائي">
-          <figcaption>غلاف مسودة للعرض فقط. مش الغلاف النهائي، وهيتحدّث لاحقًا. مفيش صفحات من داخل الكتاب معروضة هنا.</figcaption>
-        </figure>
-        <div class="prose">
-          <p>أبحاث موثّقة في الظواهر الخارقة بمنهجية علمية.</p>
-          <p>الواقع، في هذا الكتاب، مصفوفة مبنية على هندسة دقيقة — قوانين فيزيائية وبيولوجية وعصبية وثوابت كونية — وفيها خلل. الخوارق هنا أشكال مختلفة من هذا الخلل. كل ملف يفصل بين ما قِيس وما قِيل. والحكم للقارئ.</p>
-          <p class="pending">الكتاب قريبًا. مفيش معرّفات متجر أو روابط شراء لسه، ومفيش صور من داخل الكتاب لأن الموجود حاليًا من مسودات، مش من النسخة النهائية.</p>
-        </div>
-      </div>
-      {related_media_block("ar", None, "مفيش فيديوهات مؤكدة عن هذا الكتاب جاهزة للعرض هنا لسه.")}
-    </div></section>
-    """
-
-
-def book2_en() -> str:
-    return f"""
-    <section class="page-hero"><div class="wrap">
-      <h1>Anomaly Files in the Matrix</h1>
-      <p class="lede">ملفات الخوارق في الماتريكس</p>
-      <p class="kicker">Coming soon — draft cover only; not the final cover. No interior pages.</p>
-    </div></section>
-    <section class="section"><div class="wrap">
-      <div class="book-grid">
-        <figure class="draft-cover">
-          <span class="badge soon">Coming soon — draft cover</span>
-          <img class="cover" src="/assets/img/anomaly_files_cover_v3_900.jpg" alt="Draft cover for Anomaly Files in the Matrix — coming soon, not the final cover">
-          <figcaption>Draft cover for display only. This is not the final cover and will be updated later. No interior pages from the book are shown here.</figcaption>
-        </figure>
-        <div class="prose">
-          <p>Documented inquiries into anomalous phenomena, using a scientific method.</p>
-          <p>In this book, reality is a matrix built on precise engineering — physical, biological, and neural laws, and cosmic constants — and it has faults. Anomalies here are different forms of that fault. Each file separates what was measured from what was said. The judgment stays with the reader.</p>
-          <p class="pending">The book is coming soon. There are no store identifiers or buy links yet, and no interior pages are shown: the images we have are from drafts, not from the final book.</p>
-        </div>
-      </div>
-      {related_media_block("en", None, "No confirmed videos about this book are ready to list here yet.")}
-    </div></section>
     """
 
 
@@ -752,7 +733,7 @@ def research_page(lang: str) -> str:
       <h3>الكتب</h3>
       <div class="cards">
         <a class="card" href="/ar/books/between-science-and-magic/"><span class="badge">متاح الآن</span><h3>{esc(BOOK_AR)}</h3><p>{esc(BOOK_EN)}</p></a>
-        <a class="card soon-card" href="/ar/books/anomaly-files/"><span class="badge soon">قريبًا</span><h3>ملفات الخوارق في الماتريكس</h3></a>
+        <a class="card" href="/ar/anomaly-files/"><span class="badge">متاح الآن</span><h3>ملفات الخوارق في الماتريكس</h3></a>
         <a class="card soon-card" href="/ar/books/from-matrix-to-faith/"><span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span><h3>من الماتريكس للإيمان</h3></a>
       </div>
       <p><a href="/ar/books/">كل الكتب والشراء ←</a></p>
@@ -792,7 +773,7 @@ def research_page(lang: str) -> str:
       <h3>Books</h3>
       <div class="cards">
         <a class="card" href="/books/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
-        <a class="card soon-card" href="/books/anomaly-files/"><span class="badge soon">Coming soon</span><h3>Anomaly Files in the Matrix</h3></a>
+        <a class="card" href="/anomaly-files/"><span class="badge">Available now</span><h3>Anomaly Files in the Matrix</h3></a>
         <a class="card soon-card" href="/books/from-matrix-to-faith/"><span class="badge soon">Coming soon · December 2026</span><h3>From the Matrix to Faith</h3></a>
       </div>
       <p><a href="/books/">All books and buying ←</a></p>
@@ -1147,19 +1128,15 @@ def build() -> None:
          "أكرم غندر (مهندس الوعي): باحث مستقل وكاتب. منهج الشاهد المحايد، وكتاب بين العلم والسحر، والأبحاث المرتبطة.",
          home_page("ar"), None),
         ("/books/", "en", "books", "/books/", "Books — Akram Ghander | مهندس الوعي",
-         "BETWEEN SCIENCE AND MAGIC is available now. Anomaly Files and From the Matrix to Faith are coming soon.",
+         "BETWEEN SCIENCE AND MAGIC and Anomaly Files in the Matrix are available now. From the Matrix to Faith is coming soon.",
          books_hub("en"), "/assets/js/book-viewer.js"),
         ("/ar/books/", "ar", "books", "/ar/books/", "الكتب — أكرم غندر | مهندس الوعي",
-         "بين العلم والسحر متاح الآن. ملفات الخوارق ومن الماتريكس للإيمان قريبًا.",
+         "بين العلم والسحر وملفات الخوارق في الماتريكس متاحان الآن. من الماتريكس للإيمان قريبًا.",
          books_hub("ar"), "/assets/js/book-viewer.js"),
         ("/books/between-science-and-magic/", "en", "book1", "/books/", BOOK_EN + " — Akram Ghander",
          "The first practical no-code guide to building your AI Cosmic Agent.", book1_en(), None),
         ("/ar/books/between-science-and-magic/", "ar", "book1", "/ar/books/", BOOK_AR + " — أكرم غندر",
          "الدليل العملي الأول لبناء وكيلك الكوني الذكي.", book1_ar(), None),
-        ("/books/anomaly-files/", "en", "book2", "/books/", "Anomaly Files in the Matrix — coming soon",
-         "Documented inquiries into anomalous phenomena. Coming soon — no store IDs yet.", book2_en(), None),
-        ("/ar/books/anomaly-files/", "ar", "book2", "/ar/books/", "ملفات الخوارق في الماتريكس — قريبًا",
-         "أبحاث موثّقة في الظواهر الخارقة. قريبًا — مفيش معرّفات متجر لسه.", book2_ar(), None),
         ("/books/from-matrix-to-faith/", "en", "book3", "/books/", "From the Matrix to Faith — coming soon",
          "A book for understanding the physical matrix of life. Coming in December 2026.", book3_en(), None),
         ("/ar/books/from-matrix-to-faith/", "ar", "book3", "/ar/books/", "من الماتريكس للإيمان — قريبًا",
@@ -1221,10 +1198,16 @@ def build() -> None:
         write_page(path, html_out)
         sitemap_entries.append((path, pair))
 
+    # Static landing pages (hand-maintained files): add to the sitemap with their hreflang pair.
+    sitemap_entries.append(("/anomaly-files/", "book2"))
+    sitemap_entries.append(("/ar/anomaly-files/", "book2"))
+
     redirects = [
         ("/en/", "/", "English home"),
         ("/en/between-science-and-magic/", "/books/between-science-and-magic/", "Science and Magic"),
-        ("/en/anomaly-files/", "/books/anomaly-files/", "Anomaly Files"),
+        ("/en/anomaly-files/", "/anomaly-files/", "Anomaly Files in the Matrix"),
+        ("/books/anomaly-files/", "/anomaly-files/", "Anomaly Files in the Matrix"),
+        ("/ar/books/anomaly-files/", "/ar/anomaly-files/", "ملفات الخوارق في الماتريكس"),
         ("/en/from-matrix-to-faith/", "/books/from-matrix-to-faith/", "From the Matrix to Faith"),
         ("/en/research/", "/research/", "Research"),
         ("/en/media/", "/media/", "Articles and videos"),
@@ -1232,7 +1215,6 @@ def build() -> None:
         ("/ar/ask-and-solve/", "/ar/self-development/", "تطوير الذات كتعديل سلوكي"),
         ("/en/ask-and-solve/", "/self-development/", "Self-development as behavior modification"),
         ("/ar/between-science-and-magic/", "/ar/books/between-science-and-magic/", "بين العلم والسحر"),
-        ("/ar/anomaly-files/", "/ar/books/anomaly-files/", "ملفات الخوارق"),
         ("/ar/from-matrix-to-faith/", "/ar/books/from-matrix-to-faith/", "من الماتريكس للإيمان"),
         ("/home/", "/", "Home"),
     ]

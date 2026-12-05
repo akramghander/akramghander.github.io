@@ -32,7 +32,7 @@ If `/workspace/anchor-article/schema.json` exists, the builder embeds that file 
 | `/videos/` · `/ar/videos/` | مهندس الوعي — videos, each by title with a direct link |
 | `/books/` · `/ar/books/` | Books and buying, plus a placeholder page viewer |
 | `/books/between-science-and-magic/` · `/ar/books/…` | Science and Magic (buy links + related videos) |
-| `/books/anomaly-files/` · `/ar/books/…` | Anomaly Files (coming soon; draft cover only, no interior pages) |
+| `/anomaly-files/` · `/ar/anomaly-files/` | Anomaly Files landing (static HTML, hand-maintained; AR page has the reel). `/books/anomaly-files/` redirects here |
 | `/books/from-matrix-to-faith/` · `/ar/books/…` | From the Matrix to Faith (coming soon, December 2026) |
 | `/articles/` · `/ar/articles/` | Articles, each by title with a direct link |
 | `/research/` · `/ar/research/` | Deep research & research (articles and books; Zenodo + ORCID + OSF) |
