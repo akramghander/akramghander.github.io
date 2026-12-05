@@ -50,8 +50,9 @@ X_URL = "https://x.com/AkramGhander3"
 ANOMALY_AR_KINDLE = "https://www.amazon.com/dp/B0HB2BZNWW"
 ANOMALY_EN_PAPERBACK = "https://www.amazon.com/dp/B0HTD9QRBQ"
 ANOMALY_EN_KINDLE = "https://www.amazon.co.uk/dp/B0H8L2TPM7"
-# The Anomaly Files landing (anomaly-files/ and ar/anomaly-files/) is hand-maintained static HTML in this folder.
-# build.py must not generate or overwrite those two index.html files.
+# Hand-maintained static landings in this folder. build.py must not generate or overwrite their index.html files:
+#   anomaly-files/ and ar/anomaly-files/
+#   between-science-and-magic/ and ar/between-science-and-magic/
 SUBSTACK_HOME = "https://akramghander.substack.com/"  # verified HTTP 200 and canonical, 4 Dec 2026
 OG_IMAGE = f"{ORIGIN}/assets/img/og-share.jpg"
 
@@ -125,7 +126,7 @@ NAV = {
 PAIRS = {
     "home": ("/ar/", "/"),
     "books": ("/ar/books/", "/books/"),
-    "book1": ("/ar/books/between-science-and-magic/", "/books/between-science-and-magic/"),
+    "book1": ("/ar/between-science-and-magic/", "/between-science-and-magic/"),
     "book2": ("/ar/anomaly-files/", "/anomaly-files/"),
     "book3": ("/ar/books/from-matrix-to-faith/", "/books/from-matrix-to-faith/"),
     "ask": ("/ar/ask-and-solve/", "/ask-and-solve/"),
@@ -508,14 +509,14 @@ def books_hub(lang: str) -> str:
     <section class="section"><div class="wrap">
       <article class="card">
         <div class="book-grid">
-          <img class="cover" src="/assets/img/cosmic_agent_cover.jpg" alt="غلاف كتاب بين العلم والسحر">
+          <img class="cover" src="/between-science-and-magic/img/cover_ar.webp" alt="غلاف كتاب بين العلم والسحر لأكرم غندر">
           <div>
             <span class="badge">متاح الآن</span>
             <h2>{esc(BOOK_AR)}</h2>
             <p>{esc(BOOK_EN)}</p>
             <p>الدليل العملي الأول — بدون أكواد — لبناء وكيلك الكوني الذكي.</p>
             <div class="btn-row">
-              <a class="btn btn-ink" href="/ar/books/between-science-and-magic/">تفاصيل الكتاب</a>
+              <a class="btn btn-ink" href="/ar/between-science-and-magic/">تفاصيل الكتاب</a>
             </div>
             {buy_buttons()}
             {related_media_block("ar", BOOK1_MEDIA, "")}
@@ -542,14 +543,14 @@ def books_hub(lang: str) -> str:
     <section class="section"><div class="wrap">
       <article class="card">
         <div class="book-grid">
-          <img class="cover" src="/assets/img/cosmic_agent_cover.jpg" alt="Cover of BETWEEN SCIENCE AND MAGIC">
+          <img class="cover" src="/between-science-and-magic/img/cover_en.webp" alt="Cover of BETWEEN SCIENCE AND MAGIC by Akram Ghander">
           <div>
             <span class="badge">Available now</span>
             <h2>{esc(BOOK_EN)}</h2>
             <p>{esc(BOOK_AR)}</p>
             <p>The first practical no-code guide to building your AI Cosmic Agent.</p>
             <div class="btn-row">
-              <a class="btn btn-ink" href="/books/between-science-and-magic/">Book details</a>
+              <a class="btn btn-ink" href="/between-science-and-magic/">Book details</a>
             </div>
             {buy_buttons()}
             {related_media_block("en", BOOK1_MEDIA, "")}
@@ -732,7 +733,7 @@ def research_page(lang: str) -> str:
       <p class="intro">المقالات والكتب — كل واحدة بعنوانها ومسارها. المحتوى التفصيلي ييجي من أكرم؛ المهم هنا العرض الواضح.</p>
       <h3>الكتب</h3>
       <div class="cards">
-        <a class="card" href="/ar/books/between-science-and-magic/"><span class="badge">متاح الآن</span><h3>{esc(BOOK_AR)}</h3><p>{esc(BOOK_EN)}</p></a>
+        <a class="card" href="/ar/between-science-and-magic/"><span class="badge">متاح الآن</span><h3>{esc(BOOK_AR)}</h3><p>{esc(BOOK_EN)}</p></a>
         <a class="card" href="/ar/anomaly-files/"><span class="badge">متاح الآن</span><h3>ملفات الخوارق في الماتريكس</h3></a>
         <a class="card soon-card" href="/ar/books/from-matrix-to-faith/"><span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span><h3>من الماتريكس للإيمان</h3></a>
       </div>
@@ -772,7 +773,7 @@ def research_page(lang: str) -> str:
       <p class="intro">Articles and books — each with its title and a path to it. Akram will provide further content inputs; what matters here is a clear presentation.</p>
       <h3>Books</h3>
       <div class="cards">
-        <a class="card" href="/books/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
+        <a class="card" href="/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
         <a class="card" href="/anomaly-files/"><span class="badge">Available now</span><h3>Anomaly Files in the Matrix</h3></a>
         <a class="card soon-card" href="/books/from-matrix-to-faith/"><span class="badge soon">Coming soon · December 2026</span><h3>From the Matrix to Faith</h3></a>
       </div>
@@ -862,7 +863,7 @@ def prompts_page(lang: str) -> str:
       <p>في كتاب بين العلم والسحر، هندسة الأوامر جزء من بناء وكيل شخصي: جودة الأمر تحدد جودة النتيجة، ومعها هندسة الأوامر والسياق الرمزي.</p>
       <p>«خريطتي الذهبية» نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في أكتوبر ٢٠٢٥. وصف أوفى لطريقة عمل النظام مش معروض هنا لسه.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href="/ar/books/between-science-and-magic/">كتاب بين العلم والسحر</a>
+        <a class="btn btn-gold" href="/ar/between-science-and-magic/">كتاب بين العلم والسحر</a>
       </div>
     </div></section>
         """
@@ -876,7 +877,7 @@ def prompts_page(lang: str) -> str:
       <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result (جودة الأمر تحدد جودة النتيجة), together with symbolic context (هندسة الأوامر والسياق الرمزي).</p>
       <p>«خريطتي الذهبية» is a golden-map encoding system Akram created in mid-2025 and registered as intellectual property in October 2025. A fuller public description of how the system works is not on this page yet.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href="/books/between-science-and-magic/">Science and Magic</a>
+        <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
       </div>
     </div></section>
     """
@@ -1107,10 +1108,21 @@ def redirect_page(to: str, label: str) -> str:
 """
 
 
+HAND_MAINTAINED_LANDINGS = {
+    "anomaly-files/index.html",
+    "ar/anomaly-files/index.html",
+    "between-science-and-magic/index.html",
+    "ar/between-science-and-magic/index.html",
+}
+
+
 def write_page(rel: str, content: str) -> None:
     dest = ROOT / rel.lstrip("/")
     if rel.endswith("/"):
         dest = dest / "index.html"
+    rel_posix = dest.relative_to(ROOT).as_posix()
+    if rel_posix in HAND_MAINTAINED_LANDINGS:
+        raise SystemExit(f"Refusing to overwrite hand-maintained landing: /{rel_posix}")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(content, encoding="utf-8")
 
@@ -1133,10 +1145,6 @@ def build() -> None:
         ("/ar/books/", "ar", "books", "/ar/books/", "الكتب — أكرم غندر | مهندس الوعي",
          "بين العلم والسحر وملفات الخوارق في الماتريكس متاحان الآن. من الماتريكس للإيمان قريبًا.",
          books_hub("ar"), "/assets/js/book-viewer.js"),
-        ("/books/between-science-and-magic/", "en", "book1", "/books/", BOOK_EN + " — Akram Ghander",
-         "The first practical no-code guide to building your AI Cosmic Agent.", book1_en(), None),
-        ("/ar/books/between-science-and-magic/", "ar", "book1", "/ar/books/", BOOK_AR + " — أكرم غندر",
-         "الدليل العملي الأول لبناء وكيلك الكوني الذكي.", book1_ar(), None),
         ("/books/from-matrix-to-faith/", "en", "book3", "/books/", "From the Matrix to Faith — coming soon",
          "A book for understanding the physical matrix of life. Coming in December 2026.", book3_en(), None),
         ("/ar/books/from-matrix-to-faith/", "ar", "book3", "/ar/books/", "من الماتريكس للإيمان — قريبًا",
@@ -1201,20 +1209,23 @@ def build() -> None:
     # Static landing pages (hand-maintained files): add to the sitemap with their hreflang pair.
     sitemap_entries.append(("/anomaly-files/", "book2"))
     sitemap_entries.append(("/ar/anomaly-files/", "book2"))
+    sitemap_entries.append(("/between-science-and-magic/", "book1"))
+    sitemap_entries.append(("/ar/between-science-and-magic/", "book1"))
 
     redirects = [
         ("/en/", "/", "English home"),
-        ("/en/between-science-and-magic/", "/books/between-science-and-magic/", "Science and Magic"),
+        ("/en/between-science-and-magic/", "/between-science-and-magic/", "Science and Magic"),
         ("/en/anomaly-files/", "/anomaly-files/", "Anomaly Files in the Matrix"),
         ("/books/anomaly-files/", "/anomaly-files/", "Anomaly Files in the Matrix"),
         ("/ar/books/anomaly-files/", "/ar/anomaly-files/", "ملفات الخوارق في الماتريكس"),
+        ("/books/between-science-and-magic/", "/between-science-and-magic/", "Science and Magic"),
+        ("/ar/books/between-science-and-magic/", "/ar/between-science-and-magic/", "بين العلم والسحر"),
         ("/en/from-matrix-to-faith/", "/books/from-matrix-to-faith/", "From the Matrix to Faith"),
         ("/en/research/", "/research/", "Research"),
         ("/en/media/", "/media/", "Articles and videos"),
         ("/ask-and-solve/", "/self-development/", "Self-development as behavior modification"),
         ("/ar/ask-and-solve/", "/ar/self-development/", "تطوير الذات كتعديل سلوكي"),
         ("/en/ask-and-solve/", "/self-development/", "Self-development as behavior modification"),
-        ("/ar/between-science-and-magic/", "/ar/books/between-science-and-magic/", "بين العلم والسحر"),
         ("/ar/from-matrix-to-faith/", "/ar/books/from-matrix-to-faith/", "من الماتريكس للإيمان"),
         ("/home/", "/", "Home"),
     ]

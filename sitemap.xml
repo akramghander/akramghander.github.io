@@ -30,20 +30,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/"/>
   </url>
   <url>
-    <loc>https://akramghander.github.io/books/between-science-and-magic/</loc>
-    <changefreq>weekly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/between-science-and-magic/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/between-science-and-magic/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/between-science-and-magic/"/>
-  </url>
-  <url>
-    <loc>https://akramghander.github.io/ar/books/between-science-and-magic/</loc>
-    <changefreq>weekly</changefreq>
-    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/between-science-and-magic/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/books/between-science-and-magic/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/books/between-science-and-magic/"/>
-  </url>
-  <url>
     <loc>https://akramghander.github.io/books/from-matrix-to-faith/</loc>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/books/from-matrix-to-faith/"/>
@@ -182,5 +168,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/anomaly-files/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/anomaly-files/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/anomaly-files/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/between-science-and-magic/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/between-science-and-magic/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/between-science-and-magic/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.github.io/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.github.io/ar/between-science-and-magic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.github.io/between-science-and-magic/"/>
   </url>
 </urlset>
