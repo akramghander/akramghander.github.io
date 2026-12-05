@@ -1,0 +1,106 @@
+{
+  "week": "2026-W49",
+  "updated": "2026-12-05",
+  "items": [
+    {
+      "id": "talca-lights",
+      "date": "2026-12-04",
+      "title_ar": "أضواء تالكا في تشيلي .. لها تفسير رسمي",
+      "title_en": "Chile's Talca lights get an official explanation",
+      "text_ar": [
+        "فيديو ليلي من تالكا أظهر أضواء بيضاء على السحب وأشكالًا لامعة داخل الصورة.",
+        "مكتب SEFAA الرسمي حلّل 3,087 إطارًا من التسجيل في الحالة 2305."
+      ],
+      "text_en": [
+        "A night video from Talca showed white lights on the clouds and bright shapes inside the frame.",
+        "Chile's official SEFAA office analysed 3,087 frames in case 2305."
+      ],
+      "rational_ar": "ضوء أرضي مُسلّط على طبقات السحب، وانعكاسات عدسة من أعمدة الإنارة. من شغّل الأضواء لم يُحدَّد.",
+      "rational_en": "Ground-based light projected onto cloud layers, plus lens reflections from streetlights. Who ran the lights was not identified.",
+      "source_name": "Dark Fires / SEFAA",
+      "source_url": "https://darkfires.org/chile-traced-the-talca-lights-to-beams-projected-onto-clouds/",
+      "update_of": "daily",
+      "update_url": "/ar/daily/2026-12-05/"
+    },
+    {
+      "id": "oregon-fireball",
+      "date": "2026-12-02",
+      "title_ar": "كرة نارية فوق أوريغون",
+      "title_en": "A fireball over Oregon",
+      "text_ar": [
+        "نحو 2:17 فجرًا ظهر وميض ساطع رآه شهود من سان خوسيه حتى فانكوفر.",
+        "جمعية الشهب الأمريكية تلقت 50 بلاغًا، وظهر الجسم على رادار الطقس."
+      ],
+      "text_en": [
+        "Around 2:17 a.m. a bright flash was seen from San Jose to Vancouver.",
+        "The American Meteor Society received 50 reports, and the object showed up on weather radar."
+      ],
+      "rational_ar": "الأرجح نيزك ساطع (Bolide) على ارتفاع عالٍ، مع احتمال بديل لقمر Starlink يعود للغلاف الجوي.",
+      "rational_en": "Most likely a large bolide meteor high up; a re-entering Starlink satellite remains the alternative.",
+      "source_name": "UPI",
+      "source_url": "https://www.upi.com/Odd_News/2026/12/03/fireball-meteor-oregon-bolide-satellite/8281796323802",
+      "update_of": "weekly",
+      "update_url": "/ar/weekly/2026-W49/"
+    },
+    {
+      "id": "dia-six-reports",
+      "date": "2026-12-04",
+      "title_ar": "ستة تقارير UFO يطلبها الكونجرس",
+      "title_en": "Six UFO reports Congress wants to see",
+      "text_ar": [
+        "خمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير غائبة عن إصدارات البنتاجون، وحددوا 4 ديسمبر موعدًا للرد.",
+        "تقريران عن مزاعم «مثلث أسود» فوق كولورادو، وأربعة عن مواد روسية."
+      ],
+      "text_en": [
+        "Five House members asked the Defense Intelligence Agency for six reports missing from Pentagon releases, with a 4 December deadline.",
+        "Two concern alleged black-triangle encounters over Colorado; four relate to Russian UFO material."
+      ],
+      "rational_ar": "الطلب عن سجلات لا عن أجسام مؤكدة. البنتاجون قال إن بحثه لم يجد فيديو كولورادو المزعوم.",
+      "rational_en": "The request is about records, not confirmed craft. The Pentagon says its search did not find the alleged Colorado footage.",
+      "source_name": "The Darkives",
+      "source_url": "https://thedarkives.org/news/story/lawmakers-seek-answers-over-six-ufo-reports-absent-from-pentagon-releases",
+      "update_of": "",
+      "update_url": ""
+    },
+    {
+      "id": "trelew-triangle",
+      "date": "2026-11-25",
+      "title_ar": "تسعة أضواء في شكل مثلث فوق تريليو",
+      "title_en": "Nine lights in a triangle over Trelew",
+      "text_ar": [
+        "حارس أمن في تريليو بالأرجنتين قال إنه رأى تسعة أضواء على هيئة مثلث قرب مطار Almirante Zar لمدة ثلاث ساعات على الأقل.",
+        "الأضواء كانت تخفت وتلمع، حتى غطتها السحب."
+      ],
+      "text_en": [
+        "A security guard in Trelew, Argentina, said he watched nine lights in a triangle near Almirante Zar Airport for at least three hours.",
+        "The lights dimmed and brightened until cloud hid them."
+      ],
+      "rational_ar": "لا تفسير رسمي حتى الآن. الصور وحدها لا تثبت أن الأضواء جسم واحد ولا أنها ثابتة طوال الوقت.",
+      "rational_en": "No official explanation yet. Photos alone do not show the lights were one object, or that they stayed still the whole time.",
+      "source_name": "The Darkives",
+      "source_url": "https://thedarkives.org/news/story/nine-lights-reported-holding-triangular-formation-for-hours-near-trelew-airport",
+      "update_of": "",
+      "update_url": ""
+    },
+    {
+      "id": "caspr2-oscillopsia",
+      "date": "2026-12-03",
+      "title_ar": "نوبات يهتز فيها العالم أمام العينين",
+      "title_en": "Spells where the world shakes before the eyes",
+      "text_ar": [
+        "حالة نادرة في مجلة Neurology: رجل عمره 73 عامًا كانت تأتيه 5 إلى 6 نوبات في الساعة يرى فيها ما حوله يهتز (Oscillopsia).",
+        "التحاليل وجدت أجسامًا مضادة من نوع anti-CASPR2 في الدم."
+      ],
+      "text_en": [
+        "A rare case in Neurology: a 73-year-old man had 5 to 6 spells an hour in which his surroundings seemed to shake (oscillopsia).",
+        "Tests found anti-CASPR2 antibodies in his serum."
+      ],
+      "rational_ar": "تفسير مناعي: تحسّن مع الكورتيزون، وعادت النوبات حين توقف العلاج، ثم هدأت باستئنافه.",
+      "rational_en": "An immune explanation: he improved on steroids, the spells returned when treatment stopped, and settled again when it resumed.",
+      "source_name": "Neurology",
+      "source_url": "https://www.neurology.org/doi/full/10.1212/WNL.0000000000218885",
+      "update_of": "",
+      "update_url": ""
+    }
+  ]
+}
