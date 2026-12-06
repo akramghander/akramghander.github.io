@@ -252,7 +252,7 @@
       <h2>الخريطة</h2>
       <div class="wmap-box">
         <svg class="wmap" viewBox="0 0 700 236" role="img" aria-labelledby="wmap-t wmap-d" xmlns="http://www.w3.org/2000/svg">
-          <title id="wmap-t">خريطة المراحل: SEO ← AEO ← GEO ← AIVO ← ASO/ARO</title>
+          <title id="wmap-t">خريطة المراحل: SEO ← AEO ← GEO ← AIVO ← ADO/ARO</title>
           <desc id="wmap-d">شريط أفقي ثابت من خمس مراحل. كل خبر في الأسبوع نقطة مرقّمة فوق مرحلته، وسطر التعليق تحت الخريطة.</desc>
           <line class="rail" x1="620" y1="14" x2="620" y2="146"/>
           <line class="rail" x1="485" y1="14" x2="485" y2="146"/>
@@ -281,14 +281,14 @@
           </g>
           <g id="stage-aso-aro">
             <rect class="stage" x="24" y="150" width="112" height="46" rx="14"/>
-            <text class="stage-label" x="80" y="173">ASO/ARO</text>
+            <text class="stage-label" x="80" y="173">ADO/ARO</text>
             <text class="stage-no" x="80" y="216">المرحلة ٥</text>
           </g>
           <path class="arrow" d="M561 173 H545 M553 166 L545 173 L553 180"/>
           <path class="arrow" d="M426 173 H410 M418 166 L410 173 L418 180"/>
           <path class="arrow" d="M291 173 H275 M283 166 L275 173 L283 180"/>
           <path class="arrow" d="M156 173 H140 M148 166 L140 173 L148 180"/>
-          <!-- DOTS: one <g class="dot-g"> per news item. cx by stage: SEO 620, AEO 485, GEO 350, AIVO 215, ASO/ARO 80.
+          <!-- DOTS: one <g class="dot-g"> per news item. cx by stage: SEO 620, AEO 485, GEO 350, AIVO 215, ADO/ARO 80.
                cy slots (bottom to top) per stage: 120, 90, 60, 30. Number = item number in the list below the map. -->
           <g id="dots">
             <!-- ITEM 1: placeholder dot on GEO. Move it by changing cx on circle and text, or delete it. -->
@@ -297,7 +297,7 @@
         </svg>
       </div>
       <ol class="wmap-items" aria-label="أخبار الأسبوع على الخريطة">
-        <!-- One <li> per news item, same number as its dot. data-stage = SEO | AEO | GEO | AIVO | ASO/ARO -->
+        <!-- One <li> per news item, same number as its dot. data-stage = SEO | AEO | GEO | AIVO | ADO/ARO -->
         <li data-stage="GEO"><span class="n">1</span><span class="st">GEO</span><span>{{ITEM_1_COMMENT}}</span></li>
       </ol>
 

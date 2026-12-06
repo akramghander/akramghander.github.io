@@ -5,7 +5,8 @@ window.GL_TERMS = {
  "AEO": "تحسين محركات الإجابة (Answer Engine Optimization): أن تكون إجابة مباشرة تعرضها محركات الإجابة.",
  "GEO": "تحسين الظهور في المحركات التوليدية (Generative Engine Optimization): أن تُقتبس في إجابات الذكاء الاصطناعي.",
  "AIVO": "تحسين الظهور في الذكاء الاصطناعي (AI Visibility Optimization): أن يعرف النموذج اسمك ويذكرك.",
- "ASO/ARO": "تحسين اختيار الوكلاء لك (ARO = Agent Recommendation Optimization، بتعريف أكرم): أن يختارك وكيل الذكاء الاصطناعي ويوصي بك. يظهر أيضًا بصيغة ADO/ARO."
+ "ADO/ARO": "ADO (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. ARO (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلحات ما زالت تتشكّل.",
+ "ASO/ARO": "ADO (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. ARO (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلحات ما زالت تتشكّل."
 };
 (function () {
   var tip = null, current = null, shownAt = 0;

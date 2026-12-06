@@ -97,13 +97,13 @@ Folder name = ISO week: YYYY-Www (example: 2026-W49). This is also the "slug" an
    {{WHERE_MAP_MOVES_HTML}}  closing «إلى أين تتحرك الخريطة», <p> paragraphs
    {{SOURCES_LI}}            <li><a href="URL" rel="noopener">name</a></li> per source
 
-3. The map («الخريطة»). The SVG strip is fixed: stages SEO ← AEO ← GEO ← AIVO ← ASO/ARO (SEO on the right,
+3. The map («الخريطة»). The SVG strip is fixed: stages SEO ← AEO ← GEO ← AIVO ← ADO/ARO (SEO on the right,
    movement goes left). Do not edit the strip itself. Each news item of the week is ONE dot on its stage
    plus ONE one-line comment:
 
    a) In the SVG, inside <g id="dots">, add one group per item (number items 1, 2, 3, ... in order):
         <g class="dot-g" data-item="1" data-stage="GEO"><circle class="dot" cx="350" cy="120" r="14"/><text class="dot-n" x="350" y="120">1</text></g>
-      cx (and the text x) by stage:   SEO 620 | AEO 485 | GEO 350 | AIVO 215 | ASO/ARO 80
+      cx (and the text x) by stage:   SEO 620 | AEO 485 | GEO 350 | AIVO 215 | ADO/ARO 80
       cy (and the text y) slots, first dot of a stage at the bottom, then upward:  120, 90, 60, 30
       (max 4 dots per stage; if a stage has more news, merge items.)
       The template contains one placeholder dot (item 1 on GEO). Move or delete it. If a week has no
