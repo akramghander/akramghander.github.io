@@ -831,6 +831,9 @@ html[dir="rtl"] .btop-brand-card::before {
 abbr.gl { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; cursor: help; border-radius: 3px; }
 abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offset: 2px; }
 .gl-tip { position: fixed; z-index: 50; max-width: min(19rem, calc(100vw - 16px)); background: #0f2e36; color: #fff; padding: 0.55rem 0.75rem; border-radius: 10px; font-size: 0.88rem; line-height: 1.55; font-weight: 450; direction: rtl; text-align: start; box-shadow: 0 6px 20px rgba(0,0,0,.22); pointer-events: none; }
+.gl-tip.has-link { pointer-events: auto; }
+.gl-tip-label { display: block; color: #f6c36b; font-size: 0.78rem; letter-spacing: 0.01em; margin-bottom: 0.15rem; }
+.gl-tip-link { display: block; margin-top: 0.35rem; color: #9fe0ee; font-weight: 600; text-decoration: underline; }
 .gl-tip[hidden] { display: none; }
 .nl-glossary { background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--petrol, #0f4c5c); border-radius: 18px; padding: 0.9rem 1.15rem; margin: 0 0 1.6rem; }
 .nl-glossary h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
@@ -839,3 +842,18 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .nl-glossary dd { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
 .nl-glossary .meta { margin: 0.6rem 0 0; font-size: 0.85rem; }
 @media (max-width: 560px) { .nl-glossary dl { grid-template-columns: 1fr; } .nl-glossary dt { text-align: start; } .nl-glossary dd { margin-bottom: 0.4rem; } }
+
+/* glossary label + inline definition + glossary pages (2026-12-06) */
+.gl-label { color: var(--orange, #c8742c); font-size: 0.82rem; margin-inline-end: 0.3rem; }
+.gl-inline { color: var(--ink-soft); font-size: 0.95em; }
+.gl-badge { display: inline-block; background: #fdf1de; color: #8a4b0f; border: 1px solid #f0cf9b; border-radius: 999px; padding: 0.12rem 0.7rem; font-size: 0.85rem; font-weight: 700; margin: 0 0 0.8rem; }
+.gl-badge.common { background: #eef3f4; color: var(--petrol, #0f4c5c); border-color: var(--line, #d8e0e2); }
+.gl-page .gl-def { font-size: 1.12rem; line-height: 1.9; color: var(--ink); border-inline-start: 4px solid var(--orange, #c8742c); padding-inline-start: 1rem; margin: 0 0 1.4rem; }
+.gl-page .en { direction: ltr; unicode-bidi: isolate; }
+.gl-page dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin: 0 0 1rem; }
+.gl-page dl.facts dt { font-weight: 700; color: var(--petrol, #0f4c5c); }
+.gl-page dl.facts dd { margin: 0; color: var(--ink-soft); }
+.gl-page .gl-note { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; color: var(--ink-soft); font-size: 0.95rem; }
+.gl-list { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: 0.7rem; }
+.gl-list li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; }
+@media (max-width: 560px) { .gl-page dl.facts { grid-template-columns: 1fr; } }

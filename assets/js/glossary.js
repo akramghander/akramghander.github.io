@@ -1,20 +1,24 @@
-/* Accessible tooltips for acronyms: <abbr class="gl" title="...">. Works on hover, keyboard focus and tap.
-   Without JavaScript the native title tooltip still shows. */
+/* Accessible tooltips for acronyms: <abbr class="gl" title="...">. Works on hover, keyboard focus and tap (touch).
+   Without JavaScript the native title tooltip still shows (first line = label, then the definition).
+   Terms with a glossary page (ADO, ARO) show a «صفحة المصطلح» link inside the tooltip. */
 window.GL_TERMS = {
- "SEO": "تحسين محركات البحث (Search Engine Optimization): أن يظهر موقعك في نتائج البحث التقليدية.",
- "AEO": "تحسين محركات الإجابة (Answer Engine Optimization): أن تكون إجابة مباشرة تعرضها محركات الإجابة.",
- "GEO": "تحسين الظهور في المحركات التوليدية (Generative Engine Optimization): أن تُقتبس في إجابات الذكاء الاصطناعي.",
- "AIVO": "تحسين الظهور في الذكاء الاصطناعي (AI Visibility Optimization): أن يعرف النموذج اسمك ويذكرك.",
- "ADO/ARO": "ADO (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. ARO (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلحات ما زالت تتشكّل."
+ "SEO": {label: "مصطلح متداول", def: "تحسين محركات البحث (Search Engine Optimization): أن يظهر موقعك في نتائج البحث التقليدية."},
+ "AEO": {label: "مصطلح متداول", def: "تحسين محركات الإجابة (Answer Engine Optimization): أن تكون إجابة مباشرة تعرضها محركات الإجابة.", href: "https://akramghander.substack.com/p/38a"},
+ "GEO": {label: "مصطلح متداول", def: "تحسين الظهور في المحركات التوليدية (Generative Engine Optimization): أن تُقتبس في إجابات الذكاء الاصطناعي.", href: "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"},
+ "AIVO": {label: "مصطلح متداول", def: "تحسين الظهور في الذكاء الاصطناعي (AI Visibility Optimization): أن يعرف النموذج اسمك ويذكرك.", href: "https://akramghander.substack.com/p/38a"},
+ "ADO": {label: "تسمية المؤلف", def: "ADO (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. مصطلح ما زال يتشكّل.", href: "/ar/glossary/ado/"},
+ "ARO": {label: "تسمية المؤلف", def: "ARO (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلح ما زال يتشكّل.", href: "/ar/glossary/aro/"}
 };
 (function () {
-  var tip = null, current = null, shownAt = 0;
+  var tip = null, current = null, shownAt = 0, hideTimer = null;
   function make() {
     tip = document.createElement('div');
     tip.className = 'gl-tip';
     tip.id = 'gl-tip';
     tip.setAttribute('role', 'tooltip');
     tip.hidden = true;
+    tip.addEventListener('mouseover', function () { clearTimeout(hideTimer); });
+    tip.addEventListener('mouseout', function () { scheduleHide(); });
     document.body.appendChild(tip);
   }
   function target(el) {
@@ -24,35 +28,57 @@ window.GL_TERMS = {
     var l = el.closest('a');
     return l ? l.querySelector('abbr.gl') : null;
   }
+  function fill(a) {
+    var key = (a.textContent || '').trim(), t = window.GL_TERMS[key];
+    if (a.hasAttribute('title')) { a.setAttribute('data-def', a.getAttribute('title')); a.removeAttribute('title'); }
+    tip.textContent = '';
+    if (t) {
+      var l = document.createElement('strong'); l.className = 'gl-tip-label'; l.textContent = t.label; tip.appendChild(l);
+      var d = document.createElement('span'); d.textContent = t.def; tip.appendChild(d);
+      if (t.href && t.href.charAt(0) === '/') {
+        var k = document.createElement('a'); k.href = t.href; k.className = 'gl-tip-link'; k.textContent = 'صفحة المصطلح \u2190'; tip.appendChild(k);
+      }
+      tip.classList.toggle('has-link', !!(t.href && t.href.charAt(0) === '/'));
+      return true;
+    }
+    var def = a.getAttribute('data-def');
+    if (!def) return false;
+    var parts = def.split('\n');
+    if (parts.length > 1) { var l2 = document.createElement('strong'); l2.className = 'gl-tip-label'; l2.textContent = parts.shift(); tip.appendChild(l2); }
+    var d2 = document.createElement('span'); d2.textContent = parts.join(' '); tip.appendChild(d2);
+    tip.classList.remove('has-link');
+    return true;
+  }
   function show(a) {
     if (!tip) make();
-    if (a.hasAttribute('title')) { a.setAttribute('data-def', a.getAttribute('title')); a.removeAttribute('title'); }
-    var def = a.getAttribute('data-def');
-    if (!def) return;
+    clearTimeout(hideTimer);
+    if (!fill(a)) return;
     current = a;
     shownAt = Date.now();
-    tip.textContent = def;
     tip.hidden = false;
     a.setAttribute('aria-describedby', 'gl-tip');
     var r = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
     var left = r.left + r.width / 2 - w / 2;
     left = Math.max(8, Math.min(left, vw - w - 8));
-    var top = r.top - h - 8;
-    if (top < 8) top = r.bottom + 8;
+    var top = r.top - h - 4;
+    if (top < 8) top = r.bottom + 4;
     tip.style.left = left + 'px';
     tip.style.top = top + 'px';
   }
   function hide() {
+    clearTimeout(hideTimer);
     if (!tip) return;
     tip.hidden = true;
     if (current) current.removeAttribute('aria-describedby');
     current = null;
   }
+  function scheduleHide() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 250); }
   document.addEventListener('mouseover', function (e) { var a = target(e.target); if (a) show(a); });
-  document.addEventListener('mouseout', function (e) { if (target(e.target)) hide(); });
+  document.addEventListener('mouseout', function (e) { if (target(e.target)) scheduleHide(); });
   document.addEventListener('focusin', function (e) { var a = target(e.target); if (a) show(a); });
   document.addEventListener('focusout', function (e) { if (target(e.target)) hide(); });
   document.addEventListener('click', function (e) {
+    if (tip && tip.contains(e.target)) return;   /* tapping the tooltip itself (its link) must not close it first */
     var a = target(e.target);
     if (a && a === current && !tip.hidden && !e.target.closest('a') && Date.now() - shownAt > 500) hide(); else if (a) show(a); else hide();
   });
