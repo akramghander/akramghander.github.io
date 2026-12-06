@@ -41,7 +41,7 @@ One post per day. Folder name = date (YYYY-MM-DD, Africa/Cairo date). This name 
 
 3. DELETE the line that starts with <meta name="robots" content="noindex, nofollow"> (it is only for the template),
    and delete the HTML comment at the top of <article> that begins "TEMPLATE for".
-   Keep the author block, the signature «أ.غ — أرشيف N.W.M» and the disabled subscribe form as they are.
+   Keep the author block, the signature «أ.غ — أرشيف NWM» and the disabled subscribe form as they are.
 
 4. Add the post to ar/daily/posts.json. It is a JSON array; the page sorts newest first by "date".
    Add one object per post:
