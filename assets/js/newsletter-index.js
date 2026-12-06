@@ -21,6 +21,7 @@
         return String(b.date || '').localeCompare(String(a.date || ''));
       });
       var frag = document.createDocumentFragment();
+      var terms = window.GL_TERMS || {};
       items.forEach(function (it) {
         if (!it || !it.slug || !it.title) return;
         var art = document.createElement('article');
@@ -47,7 +48,7 @@
           tg.className = 'nl-tags';
           it.tags.forEach(function (t) {
             var s = document.createElement('span');
-            s.textContent = t;
+            if (terms[t]) { var ab = document.createElement('abbr'); ab.className = 'gl'; ab.tabIndex = 0; ab.title = terms[t]; ab.textContent = t; s.appendChild(ab); } else { s.textContent = t; }
             tg.appendChild(s);
           });
           art.appendChild(tg);
@@ -55,6 +56,7 @@
         frag.appendChild(art);
       });
       if (!frag.childNodes.length) return;
+      box.textContent = '';
       box.appendChild(frag);
       if (empty) empty.hidden = true;
     })

@@ -21,11 +21,11 @@ SCHEMA_OUT = ROOT / "schema" / "person.json"
 
 NWM_SUMMARY_AR = (
     "منهج الشاهد المحايد (NWM, Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها "
-    "(علم ثابت، بحث مستمر، أو رمز)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
+    "(علم مؤكد، ملاحظة غير مؤكدة، رمزية ثقافية، أو نص ديني)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
 )
 NWM_SUMMARY_EN = (
     "The Neutral Witness Methodology (NWM) tags each claim by its source (established science, "
-    "ongoing research, or symbol), draws the edge between them, and leaves the judgment to the reader."
+    "unconfirmed observation, cultural symbolism, or religious text), draws the edge between them, and leaves the judgment to the reader."
 )
 
 NWM_TITLE = "The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation"
@@ -289,7 +289,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   <footer class="site-footer">
     <div class="wrap">
       <div class="who">مهندس الوعي | Akram Ghander</div>
-      <div class="tag" lang="en" dir="ltr">“You don't need magic — you need a system”</div>
+      <div class="tag" lang="en" dir="ltr">“You don't need magic. You need a system.”</div>
       <div class="fnav">
         <a href="{brand_href}">{home_l}</a>
         <a href="{'/ar/videos/' if lang=='ar' else '/videos/'}">مهندس الوعي</a>
@@ -748,7 +748,7 @@ def research_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap">
       <h2>البحث العميق</h2>
-      <p class="intro">المقالات والكتب — كل واحدة بعنوانها ومسارها. المحتوى التفصيلي ييجي من أكرم؛ المهم هنا العرض الواضح.</p>
+      <p class="intro">المقالات والكتب — كل واحدة بعنوانها ومسارها.</p>
       <h3>الكتب</h3>
       <div class="cards">
         <a class="card" href="/ar/between-science-and-magic/"><span class="badge">متاح الآن</span><h3>{esc(BOOK_AR)}</h3><p>{esc(BOOK_EN)}</p></a>
@@ -772,12 +772,10 @@ def research_page(lang: str) -> str:
         {paper_card("v4", SPACE_TITLE, "إعادة قراءة نقوش صخرية قديمة كسجلات محتملة لظواهر بلازما (Z-pinch)، امتدادًا لفرضية بيرات (2003)، مع اقتراح بُعد سلوكي تكميلي.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "فرضية عمل: هل يحدث اقتران كهرومغناطيسي قابل للقياس بين الشبكات البلورية ونشاط الدماغ، بشروط حساسية الفرد البيولوجية؟", "10.5281/zenodo.22141871", DOI_CR)}
       </div>
-      <p class="pending">{esc(fourth_ar)}</p>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
         <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
       </div>
-      <p class="pending">{esc(other_ar)}</p>
     </div></section>
         """
     return f"""
@@ -788,7 +786,7 @@ def research_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap">
       <h2>Deep research</h2>
-      <p class="intro">Articles and books — each with its title and a path to it. Akram will provide further content inputs; what matters here is a clear presentation.</p>
+      <p class="intro">Articles and books — each with its title and a path to it.</p>
       <h3>Books</h3>
       <div class="cards">
         <a class="card" href="/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
@@ -812,12 +810,10 @@ def research_page(lang: str) -> str:
         {paper_card("v4", SPACE_TITLE, "A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003), and proposing a complementary behavioral dimension.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "A working hypothesis: can measurable electromagnetic coupling occur between crystal lattices and brain activity, as a function of individual biological sensitivity?", "10.5281/zenodo.22141871", DOI_CR)}
       </div>
-      <p class="pending">{esc(fourth_en)}</p>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
         <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
       </div>
-      <p class="pending">{esc(other_en)}</p>
     </div></section>
     """
 
