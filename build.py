@@ -330,7 +330,7 @@ def path_cards(lang: str) -> str:
             ("خدمة", "تطوير الذات كتعديل سلوكي", "ابعت سؤالًا وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.", "ابعت سؤال", "/ar/self-development/", False),
             ("هندسة الأوامر", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع «خريطتي الذهبية».", "ادخل المسار", "/ar/prompt-engineering/", False),
             ("بحث", "مساحة البحث العميق والأبحاث", "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.", "ادخل المساحة", "/ar/research/", False),
-            ("أعمال", "أعمال ودراسات", "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.", "ادخل المساحة", "/ar/work/", False),
+            ("أعمال", "أعمال ودراسات", "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي.", "ادخل المساحة", "/ar/work/", False),
         ]
     else:
         cards = [
@@ -340,7 +340,7 @@ def path_cards(lang: str) -> str:
             ("A service", "Self-development as behavior modification", "Send a question and get in touch by message. Not therapy, and not a treatment claim.", "Send a question", "/self-development/", False),
             ("Prompt engineering", "هندسة الأوامر", "Tied to Science and Magic and to «خريطتي الذهبية».", "Enter this path", "/prompt-engineering/", False),
             ("Research", "Deep research & research", "Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.", "Enter this space", "/research/", False),
-            ("Work", "Work & studies", "The project and business side: B.Top, and marketing analytics and digital setup for small businesses.", "Enter this space", "/work/", False),
+            ("Work", "Work & studies", "The project and business side: B.Top, and marketing analytics and digital setup.", "Enter this space", "/work/", False),
         ]
     out = []
     for tag, title, blurb, go, href, ext in cards:
@@ -1030,7 +1030,7 @@ def work_page(lang: str) -> str:
         <article class="btop-brand-card">
           <p class="btop-label">B.Top</p>
           <h2>B.Top</h2>
-          <p>تحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.</p>
+          <p>تحليلات تسويقية وإعداد رقمي.</p>
           <p class="btn-row">
             <a class="btn btn-btop" href="{esc(BTOP_AR)}" target="_blank" rel="noopener noreferrer">موقع B.Top</a>
           </p>
@@ -1053,7 +1053,7 @@ def work_page(lang: str) -> str:
         <article class="btop-brand-card">
           <p class="btop-label">B.Top</p>
           <h2>B.Top</h2>
-          <p>Marketing analytics and digital setup for small businesses.</p>
+          <p>Marketing analytics and digital setup.</p>
           <p class="btn-row">
             <a class="btn btn-btop" href="{esc(BTOP)}" target="_blank" rel="noopener noreferrer">Visit B.Top</a>
           </p>
@@ -1178,10 +1178,10 @@ def build() -> None:
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
         ("/work/", "en", "work", "/work/", "Work & studies — Akram Ghander",
-         "The project and business side: B.Top, and marketing analytics and digital setup for small businesses.",
+         "The project and business side: B.Top, and marketing analytics and digital setup.",
          work_page("en"), None),
         ("/ar/work/", "ar", "work", "/ar/work/", "أعمال ودراسات — أكرم غندر",
-         "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي للمشاريع الصغيرة.",
+         "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي.",
          work_page("ar"), None),
         ("/media/", "en", "media", "/articles/", "Articles and videos — Akram Ghander",
          "Substack, Medium, and YouTube pieces listed by title with direct links.",
