@@ -185,6 +185,7 @@
   </url>
   <url>
     <loc>https://akramghander.github.io/ar/daily/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -209,6 +210,11 @@
   <url>
     <loc>https://akramghander.github.io/ar/daily/2026-12-08/</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>never</changefreq>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/daily/2026-12-07/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>never</changefreq>
   </url>
   <url>
