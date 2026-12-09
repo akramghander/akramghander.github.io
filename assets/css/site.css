@@ -802,8 +802,8 @@ html[dir="rtl"] .btop-brand-card::before {
 .nl-subscribe { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.15rem; margin: 1.6rem 0; max-width: 42rem; }
 .nl-subscribe h2 { margin: 0 0 0.3rem; font-size: 1.05rem; }
 .nl-subscribe .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
-.nl-subscribe input { flex: 1 1 14rem; font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.8rem; background: #f1eee8; color: var(--muted); }
-.nl-subscribe button { font: inherit; cursor: not-allowed; opacity: 0.6; border: 0; }
+.nl-subscribe input { flex: 1 1 14rem; font: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.8rem; background: #fff; color: var(--ink); }
+.nl-subscribe button { font: inherit; cursor: pointer; border: 0; }
 .nl-subscribe .meta { margin: 0.6rem 0 0; }
 .nl-article { max-width: 44rem; }
 .nl-article .nl-meta { color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 1.4rem; }

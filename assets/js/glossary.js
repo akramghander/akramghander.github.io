@@ -6,8 +6,8 @@ window.GL_TERMS = {
  "AEO": {label: "مصطلح متداول", def: "تحسين محركات الإجابة (Answer Engine Optimization): أن تكون إجابة مباشرة تعرضها محركات الإجابة.", href: "https://akramghander.substack.com/p/38a"},
  "GEO": {label: "مصطلح متداول", def: "تحسين الظهور في المحركات التوليدية (Generative Engine Optimization): أن تُقتبس في إجابات الذكاء الاصطناعي.", href: "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"},
  "AIVO": {label: "مصطلح متداول", def: "تحسين الظهور في الذكاء الاصطناعي (AI Visibility Optimization): أن يعرف النموذج اسمك ويذكرك.", href: "https://akramghander.substack.com/p/38a"},
- "ADO": {label: "تسمية المؤلف", def: "ADO (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. مصطلح ما زال يتشكّل.", href: "/ar/glossary/ado/"},
- "ARO": {label: "تسمية المؤلف", def: "ARO (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلح ما زال يتشكّل.", href: "/ar/glossary/aro/"}
+ "ADO": {label: "تسمية المؤلف", def: "تحسين اكتشاف وكلاء الذكاء الاصطناعي لك (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. مصطلح ما زال يتشكّل.", href: "/ar/glossary/ado/"},
+ "ARO": {label: "تسمية المؤلف", def: "تحسين توصية وكلاء الذكاء الاصطناعي بك (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلح ما زال يتشكّل.", href: "/ar/glossary/aro/"}
 };
 (function () {
   var tip = null, current = null, shownAt = 0, hideTimer = null;

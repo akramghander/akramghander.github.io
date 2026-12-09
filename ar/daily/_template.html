@@ -247,12 +247,13 @@
         </ul>
       </aside>
       <p class="nl-signature">أ.غ — أرشيف NWM</p>
-      <form class="nl-subscribe" aria-disabled="true" onsubmit="return false" novalidate>
+      <!-- مؤقت: الاشتراك بيروح على Substack لحد ما اشتراك الموقع نفسه يجهز. لما يجهز، غيّر action وشيل target. -->
+      <form class="nl-subscribe" action="https://akramghander.substack.com/subscribe" method="get" target="_blank" rel="noopener">
         <h2>اشترك في النشرة بالإيميل</h2>
-        <p class="meta" style="margin:0">الاشتراك بالإيميل هيتفعّل قريبًا. لحد ما يتفعّل، تقدر تتابع النشرة من <a href="/feed.xml">خلاصة RSS</a>.</p>
+        <p class="meta" style="margin:0">الاشتراك بيتم على Substack، وهيفتح في صفحة جديدة. وتقدر كمان تتابع النشرة من <a href="/feed.xml">خلاصة RSS</a>.</p>
         <div class="row">
-          <input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" disabled>
-          <button class="btn btn-gold" type="button" disabled>اشترك</button>
+          <input type="email" name="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" autocomplete="email">
+          <button class="btn btn-gold" type="submit">اشترك</button>
         </div>
       </form>
     </div></article>

@@ -1,6 +1,6 @@
 # الوكيل زار متجرك .. بس مين اللي اشترى؟
 
-> بيانات Microsoft Clarity عن موسم Black Friday: زيارات الوكلاء زادت أسرع من البشر، لكن جلسة واحدة من كل 500 فيها شراء. الوكيل لسه بيرشّح، والإنسان هو اللي بيشتري.
+> بيانات Microsoft Clarity عن موسم Black Friday: زيارات الوكلاء زادت أسرع من البشر، لكن جلسة واحدة من كل 500 فيها شراء. وقراءتي: الوكيل لسه بيرشّح، والإنسان هو اللي بيشتري.
 
 ٦ ديسمبر ٢٠٢٦ · 3 دقائق قراءة · ADO/ARO, وكلاء, قياس
 
@@ -23,7 +23,16 @@ Microsoft Clarity تابعت 979 متجرًا إلكترونيًا على 1,047 
 Muse من Meta جاب أكبر زيارات: 3,041,945 جلسة، ونسبة الشراء 0.20%.
 وOpenAI جاب 1,915,904 جلسة، بنسبة 0.17%.
 Copilot وClaude كانوا الأعلى في الشراء: 0.90% و0.71%، لكن على زيارات أقل بكتير.
-وClarity نفسها بتنبّه: الشراء المرصود مش معناه إن الوكيل اشترى لوحده .. ممكن الإنسان كمّل.
+
+وزن الأرقام دي قبل ما نبني عليها:
+[Clarity نفسها بتنبّه](https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/): الشراء المرصود مش دليل إن الوكيل خلّص العملية لوحده.
+ممكن يكون إنسان هو اللي كمّل.
+والعينة مش عشوائية.
+حسب [تحليل Digital Applied](https://www.digitalapplied.com/blog/ai-shopping-agent-studies-selection-checkout)، Clarity اختارت المتاجر اللي فيها أكتر زيارات وكلاء.
+والمتوسط بيخبّي فرق كبير.
+Copilot وصل لـ0.90% .. وMeta وقفت عند 0.20%.
+وMeta لوحدها حوالي 3 مليون جلسة من 5.1 مليون في [جدول Clarity](https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/).
+يعني «جلسة من كل 500» متوسط .. مش قاعدة لكل وكيل.
 
 ## الرقم التالت: الوكيل بيتفرّج على أسماء غير اللي بيتفرّج عليها الناس
 
@@ -44,7 +53,7 @@ OpenAI وسّعت وكلاء Dots لألمانيا لمشتركي Plus وPro.
 ## قراءتي
 
 المقاس هنا واضح: زيارات كتير، وشراء قليل.
-والباقي قراءتي أنا.
+والباقي قراءتي أنا .. استنتاج، مش رقم.
 
 الوكيل النهارده باحث، مش مشتري.
 بيقارن، ويرشّح، ويرجع للإنسان.
@@ -72,6 +81,7 @@ AIVO بيخلّي الوكيل يعرف اسمك ..
 ## المصدر / الإلهام
 
 - [Microsoft Clarity: What AI Agents Did on Black Friday and Cyber Monday 2026 (3 ديسمبر 2026)](https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/)
+- [Digital Applied: AI shopping agent studies, selection and checkout (8 ديسمبر 2026)](https://www.digitalapplied.com/blog/ai-shopping-agent-studies-selection-checkout)
 - [elseif: OpenAI expands Dots AI agents to Germany (5 ديسمبر 2026)](https://www.elseif.net/openai-expands-dots-ai-agents-to-germany)
 - [ToolSift: Daily Agent News، 5 ديسمبر 2026](https://toolsift.ai/agent-news/2026-12-05/)
 - [أ.غ: يستخدمك ولا يسمّيك .. الاقتباس ليس اختيارًا](https://akramghander.github.io/ar/daily/2026-12-05/)
