@@ -28,7 +28,7 @@ Copilot وClaude كانوا الأعلى في الشراء: 0.90% و0.71%، لك
 [Clarity نفسها بتنبّه](https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/): الشراء المرصود مش دليل إن الوكيل خلّص العملية لوحده.
 ممكن يكون إنسان هو اللي كمّل.
 والعينة مش عشوائية.
-حسب [تحليل Digital Applied](https://www.digitalapplied.com/blog/ai-shopping-agent-studies-selection-checkout)، Clarity اختارت المتاجر اللي فيها أكتر زيارات وكلاء.
+Clarity اختارت المتاجر اللي فيها أكتر زيارات وكلاء، حسب [تحليل Digital Applied](https://www.digitalapplied.com/blog/ai-shopping-agent-studies-selection-checkout).
 والمتوسط بيخبّي فرق كبير.
 Copilot وصل لـ0.90% .. وMeta وقفت عند 0.20%.
 وMeta لوحدها حوالي 3 مليون جلسة من 5.1 مليون في [جدول Clarity](https://clarity.microsoft.com/blog/ai-agents-black-friday-cyber-monday/).
