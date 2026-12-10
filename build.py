@@ -18,6 +18,10 @@ SCHEMA_OUT = ROOT / "schema" / "person.json"
 # (the original anchor-article schema.json is no longer on the box); it is re-embedded verbatim.
 ARTICLE_SCHEMA = SCHEMA_OUT
 
+# Approved site identity paragraph (Akram, 2026-12-11): visible on the homepages + home meta descriptions.
+SITE_INTRO_AR = "أكرم غندر (مهندس الوعي) باحث مستقل وكاتب من مصر، وصاحب منهج الشاهد المحايد (NWM) لفحص المعلومة: بدأت منين، وكبرت إزاي، ووزنها الحقيقي قد إيه. مؤلف كتاب «بين العلم والسحر»، وصاحب قاعدة الـ3 سطور اللي بتخلي الذكاء الاصطناعي يعلّم مصدر كل معلومة، وبيكتب نشرة يومية وأسبوعية بالعربي. وعنده أكثر من 15 سنة خبرة في التسويق التجاري والعمليات."
+SITE_INTRO_EN = "Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM), a way to trace where a claim started, how it spread, and how much weight it really carries. He wrote Between Science and Magic, created the 3-line prompting rule that makes AI label the evidence behind each claim, and publishes an Arabic daily and weekly newsletter. He has 15+ years in trade marketing and operations."
+
 NWM_SUMMARY_AR = (
     "منهج الشاهد المحايد (NWM, Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها "
     "(علم مؤكد، ملاحظة غير مؤكدة، رمزية ثقافية، أو نص ديني)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
@@ -366,6 +370,7 @@ def home_page(lang: str) -> str:
           <p class="kicker">{esc(kicker)}</p>
           <h1>Akram Ghander | أكرم غندر</h1>
           <p class="alias">مهندس الوعي</p>
+          <p class="intro-para">{esc(SITE_INTRO_AR if lang == "ar" else SITE_INTRO_EN)}</p>
           <p class="lede">{esc(bio)}</p>
           <p class="lede">{esc(nwm)}</p>
           <p class="orcid">{orcid_l}: <a href="{ORCID}">{ORCID_ID}</a></p>
@@ -1163,6 +1168,50 @@ def write_page(rel: str, content: str) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(content, encoding="utf-8")
 
+# Page-level JSON-LD (not site-wide): the 3-line rule CreativeWork on both prompt-engineering pages.
+THREE_LINE_RULE_LD = {
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "@id": "https://akramghander.github.io/prompt-engineering/#three-line-rule",
+ "name": "The 3-Line Rule: Making AI Label Its Evidence (NWM)",
+ "alternateName": "قاعدة الـ3 سطور",
+ "description": "A three-line prompting rule from the Neutral Witness Methodology (NWM): the AI labels each claim with its type of support and states each source's limits, and the final judgement stays with the reader. The gain is traceability (each claim can be traced back to its support), not higher accuracy by itself.",
+ "url": "https://akramghander.github.io/prompt-engineering/#three-lines",
+ "author": {
+  "@id": "https://akramghander.github.io/#person"
+ },
+ "subjectOf": [
+  {
+   "@type": "DiscussionForumPosting",
+   "url": "https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/",
+   "author": {
+    "@id": "https://akramghander.github.io/#person"
+   },
+   "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "r/PromptEngineering",
+    "url": "https://www.reddit.com/r/PromptEngineering/"
+   }
+  },
+  {
+   "@type": "NewsArticle",
+   "url": "https://mozhenzhen.com/news/fenjue-daily-20261122",
+   "name": "Fenjue Daily",
+   "datePublished": "2026-11-22",
+   "inLanguage": "zh",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Mozhenzhen",
+    "url": "https://mozhenzhen.com/"
+   }
+  }
+ ]
+}
+PAGE_EXTRA_HEAD = {
+    p: '\n  <script type="application/ld+json">\n' + json.dumps(THREE_LINE_RULE_LD, ensure_ascii=False, indent=2) + '\n  </script>'
+    for p in ("/prompt-engineering/", "/ar/prompt-engineering/")
+}
+
 
 def build() -> None:
     schema = load_schema()
@@ -1171,10 +1220,10 @@ def build() -> None:
 
     pages = [
         ("/", "en", "home", "/", "Akram Ghander | أكرم غندر — مهندس الوعي",
-         "Akram Ghander (مهندس الوعي): independent researcher and author. Neutral Witness Methodology, Science and Magic, and related research.",
+         SITE_INTRO_EN,
          home_page("en"), None),
         ("/ar/", "ar", "home", "/ar/", "أكرم غندر | Akram Ghander — مهندس الوعي",
-         "أكرم غندر (مهندس الوعي): باحث مستقل وكاتب. منهج الشاهد المحايد، وكتاب بين العلم والسحر، والأبحاث المرتبطة.",
+         SITE_INTRO_AR,
          home_page("ar"), None),
         ("/books/", "en", "books", "/books/", "Books — Akram Ghander | مهندس الوعي",
          "BETWEEN SCIENCE AND MAGIC and Anomaly Files in the Matrix are available now. From the Matrix to Faith is coming soon.",
@@ -1233,7 +1282,8 @@ def build() -> None:
     sitemap_entries = []
     for path, lang, pair, nav, title, desc, body, js in pages:
         html_out = page_shell(lang=lang, pair=pair, path=path, title=title, description=desc,
-                              current_nav=nav, body=body, schema=schema, extra_js=js)
+                              current_nav=nav, body=body, schema=schema, extra_js=js,
+                              extra_head=PAGE_EXTRA_HEAD.get(path, ""))
         write_page(path, html_out)
         sitemap_entries.append((path, pair))
 
