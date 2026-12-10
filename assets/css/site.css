@@ -882,3 +882,17 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .tv-text p { margin: 0.2rem 0 0; }
 .tv-links a { color: var(--petrol, #0f4c5c); font-weight: 600; }
 @media (max-width: 640px) { .tv-item { grid-template-columns: 1fr; } }
+
+/* Media page v2 (2026-12-11): platform labels, start-here block, icon links */
+.plat { display: inline-block; font-size: 0.72rem; line-height: 1.4; padding: 0 0.5rem; margin-inline-end: 0.45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: transparent; }
+.kicker-sm { margin: 0 0 0.35rem !important; font-size: 0.78rem !important; font-weight: 700; letter-spacing: 0.02em; color: var(--petrol, #0f4c5c) !important; }
+.start-here > .media-list { gap: 0.9rem; }
+.start-item { border-inline-start: 4px solid var(--petrol, #0f4c5c); }
+.start-link { margin: 0.55rem 0 0 !important; }
+.start-link .meta { display: block; margin-top: 0.15rem; }
+.video-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.video-row .video-main { min-width: 0; }
+.video-row .title-text { color: var(--ink); font-weight: 650; font-size: 1.05rem; line-height: 1.45; display: block; }
+.icon-links { display: inline-flex; gap: 0.4rem; flex: none; }
+.icon-links a { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); color: var(--petrol, #0f4c5c); text-decoration: none; }
+.icon-links a:hover, .icon-links a:focus-visible { background: var(--petrol, #0f4c5c); color: #fff; }

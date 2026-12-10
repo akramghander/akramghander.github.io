@@ -145,54 +145,71 @@ PAIRS = {
     "links": ("/ar/links/", "/links/"),
 }
 
-# Feeds fetched 29 Nov 2026. Dates in Africa/Cairo (UTC+2) as calendar days.
-# Medium HTML was 403; titles are from RSS (two may be truncated).
+# Titles below are display titles: faithful cleanups of the real titles (no hashtags, emoji or cut-offs).
+# Links are exactly the original URLs. Dates are ISO and formatted per language by fmt_date().
+# Topic keys: nwm = The Neutral Witness Method, ai = The AI Era, aware = Consciousness, other.
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fmt_date(iso: str, lang: str) -> str:
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {(MONTHS_AR if lang == 'ar' else MONTHS_EN)[m - 1]} {y}"
+
+
+TOPIC_HEADINGS = {
+    "ar": {"nwm": "منهج الشاهد المحايد", "ai": "عصر الـ AI", "aware": "الوعي", "other": "حاجات تانية"},
+    "en": {"nwm": "The Neutral Witness Method", "ai": "The AI Era", "aware": "Consciousness", "other": "Other"},
+}
+TOPIC_ORDER = ["nwm", "ai", "aware", "other"]
+
+# (display title, url, ISO date, topic)
 SUBSTACK = [
-    ("كيف تُهيئ بنيتك الرقمية لعصر الوكلاء الأذكياء", "https://akramghander.substack.com/p/38a", "22 Oct 2026"),
-    ("أختم المصدر .. أرسم الحافة .. أترك الحكم", "https://akramghander.substack.com/p/ai", "10 Oct 2026"),
-    ("في محطته الحاليه AI Era قطار", "https://akramghander.substack.com/p/ai-era", "10 Jul 2026"),
-    ("لماذا يؤثر الحجر في شخص ولا يؤثر في آخر؟", "https://akramghander.substack.com/p/2d5", "2 Jul 2026"),
-    ("الذكاء الاصطناعي مش هياخد شغلك", "https://akramghander.substack.com/p/f32", "22 Jun 2026"),
-    ('"الكون لا يحتمل الصدفة"', "https://akramghander.substack.com/p/fde", "20 Jun 2026"),
-    ('"The Universe Doesn\'t Do Coincidence"', "https://akramghander.substack.com/p/the-universe-doesnt-do-coincidence", "20 Jun 2026"),
+    ("كيف تُهيئ بنيتك الرقمية لعصر الوكلاء الأذكياء", "https://akramghander.substack.com/p/38a", "2026-10-22", "ai"),
+    ("أختم المصدر .. أرسم الحافة .. أترك الحكم", "https://akramghander.substack.com/p/ai", "2026-10-10", "nwm"),
+    ("قطار AI Era في محطته الحالية", "https://akramghander.substack.com/p/ai-era", "2026-07-10", "ai"),
+    ("لماذا يؤثر الحجر في شخص ولا يؤثر في آخر؟", "https://akramghander.substack.com/p/2d5", "2026-07-02", "aware"),
+    ("الذكاء الاصطناعي مش هياخد شغلك", "https://akramghander.substack.com/p/f32", "2026-06-22", "ai"),
+    ("«الكون لا يحتمل الصدفة»", "https://akramghander.substack.com/p/fde", "2026-06-20", "aware"),
+    ("“The Universe Doesn’t Do Coincidence”", "https://akramghander.substack.com/p/the-universe-doesnt-do-coincidence", "2026-06-20", "aware"),
 ]
+# The Medium piece at beyond-geo-e33ae9ad708b is the English version of the Substack piece /p/38a
+# (its own text says it was first published in Arabic on Substack; same date). Real title: "What's Beyond GEO..."
+# with the subtitle "Prepare Your Digital Infrastructure for ADO & ARO".
+BEYOND_GEO_TITLE = "What’s Beyond GEO? Prepare Your Digital Infrastructure for ADO & ARO"
 MEDIUM = [
-    ("Beyond GEO ...", "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b", "22 Oct 2026"),
-    ("Tag the Source. Draw the Edge. Leave the Judgement.", "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7", "13 Oct 2026"),
-    ("The AI Era Train Is at Its Current Station 2026", "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804", "3 Aug 2026"),
-    ("How I’m Protecting My Human Voice as a Writer in the Age of AI (While Still Using It Smartly)", "https://medium.com/@akramghander5/how-im-protecting-my-human-voice-as-a-writer-in-the-age-of-ai-while-still-using-it-smartly-last-3bcc58f4c189", "24 Jun 2026"),
-    ("AI Won’t Take Your Job — But Someone Using It Will", "https://medium.com/@akramghander5/ai-wont-take-your-job-but-someone-using-it-will-e6c224c865a7", "22 Jun 2026"),
-    ("“The Universe Doesn’t Do Coincidence”", "https://medium.com/@akramghander5/the-universe-doesnt-do-coincidence-6227760855fa", "21 Jun 2026"),
-    ("“الكون لا يحتمل الصدفة”", "https://medium.com/@akramghander5/%D8%A7%D9%84%D9%83%D9%88%D9%86-%D9%84%D8%A7-%D9%8A%D8%AD%D8%AA%D9%85%D9%84-%D8%A7%D9%84%D8%B5%D8%AF%D9%81%D8%A9-ca35938f6945", "20 Jun 2026"),
+    (BEYOND_GEO_TITLE, "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b", "2026-10-22", "ai"),
+    ("Tag the Source. Draw the Edge. Leave the Judgement.", "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7", "2026-10-13", "nwm"),
+    ("The AI Era Train Is at Its Current Station 2026", "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804", "2026-08-03", "ai"),
+    ("How I’m Protecting My Human Voice as a Writer in the Age of AI (While Still Using It Smartly)", "https://medium.com/@akramghander5/how-im-protecting-my-human-voice-as-a-writer-in-the-age-of-ai-while-still-using-it-smartly-last-3bcc58f4c189", "2026-06-24", "ai"),
+    ("AI Won’t Take Your Job — But Someone Using It Will", "https://medium.com/@akramghander5/ai-wont-take-your-job-but-someone-using-it-will-e6c224c865a7", "2026-06-22", "ai"),
+    ("“The Universe Doesn’t Do Coincidence”", "https://medium.com/@akramghander5/the-universe-doesnt-do-coincidence-6227760855fa", "2026-06-21", "aware"),
+    ("«الكون لا يحتمل الصدفة»", "https://medium.com/@akramghander5/%D8%A7%D9%84%D9%83%D9%88%D9%86-%D9%84%D8%A7-%D9%8A%D8%AD%D8%AA%D9%85%D9%84-%D8%A7%D9%84%D8%B5%D8%AF%D9%81%D8%A9-ca35938f6945", "2026-06-20", "aware"),
 ]
-YOUTUBE_2026 = [
-    ("لو اللي بيتكلم مجنون… فالمستمع عاقل | تقرير تزييف الوعي #Shorts", "https://www.youtube.com/shorts/8vG35HF5u-U", "14 Nov 2026"),
-    ("تفتكروا إحنا فعلا بنستخدم 10% بس من مخنا؟ 🧠لما تسأل أي ذكاء اصطناعي، هيطلعلك ٢٧ معلومه وصفر مصادر", "https://www.youtube.com/shorts/Vkb94k2lfYc", "13 Nov 2026"),
-    ("تخيل تقعد مع آينشتاين على القهوة؟ 🧠☕ | قريباً أول أكتوبر القادم", "https://www.youtube.com/shorts/0OrSAywWWE0", "17 Sep 2026"),
-    ("إعادة فهم التاريخ والحضارات.. الحقيقة تبدأ هنا! 🔺💊 #soon #الحقيقة #قريبا #verysoon #startingsoon", "https://www.youtube.com/shorts/c13yXi0o1bg", "10 Sep 2026"),
-    ("إزاي تملك التكنولوجيا والذكاء الاصطناعي قبل ما هي تملكك؟ 🧠 هندسة الوعي بدأت.. تابعنا 🚀 AI #shorts#", "https://www.youtube.com/shorts/rdvg8nm0XDs", "24 May 2026"),
-    ("قريبا M.E & D.C      #comingsoon #اكسبلور #تيك_توك  #مهندس_وعي  #وعي", "https://www.youtube.com/shorts/v3Fn4TNIhWU", "11 Feb 2026"),
-    ("10 February 2026", "https://www.youtube.com/shorts/jVomXUx6VkE", "10 Feb 2026"),
-    ("#اكسبلور  #comingsoon comin", "https://www.youtube.com/shorts/MKemib-nvFE", "9 Feb 2026"),
+# YouTube shorts kept. Removed on 2026-12-11: expired "coming soon" teasers and untitled/meaningless items
+# (see the commit message). From 2025 only the three closest to the current topics are kept.
+YOUTUBE = [
+    ("لو اللي بيتكلم مجنون… فالمستمع عاقل | تقرير تزييف الوعي", "https://www.youtube.com/shorts/8vG35HF5u-U", "2026-11-14", "aware"),
+    ("تفتكروا إحنا فعلًا بنستخدم 10% بس من مخنا؟ لما تسأل أي ذكاء اصطناعي، هيطلعلك ٢٧ معلومة وصفر مصادر", "https://www.youtube.com/shorts/Vkb94k2lfYc", "2026-11-13", "nwm"),
+    ("إزاي تملك التكنولوجيا والذكاء الاصطناعي قبل ما هي تملكك؟ هندسة الوعي بدأت", "https://www.youtube.com/shorts/rdvg8nm0XDs", "2026-05-24", "ai"),
+    ("القلب جهاز إرسال واستقبال", "https://www.youtube.com/shorts/gfrwiCZ_Nl4", "2025-11-25", "aware"),
+    ("المرجعية وسط العصر الرقمي هي العلم والدين", "https://www.youtube.com/shorts/3MBbsORabvw", "2025-11-20", "nwm"),
+    ("المنطقة الرمادية بين التوعية والتشتيت", "https://www.youtube.com/shorts/P5MCfMMvR8s", "2025-11-20", "aware"),
 ]
-YOUTUBE_2025 = [
-    ("القلب جهاز إرسال واستقبال #مابين_العقل_والقلب #اكسبلور #explore #fpy #معلومات #vairalvideo #foryou", "https://www.youtube.com/shorts/gfrwiCZ_Nl4", "25 Nov 2025"),
-    ("النيه ليها تعريف علمي ؟!  #fpyシ #fpy #علم #مابين_العقل_والقلب #اكسبلور #explore #علم_النفس #foryou", "https://www.youtube.com/shorts/cLzmXz8Nir0", "22 Nov 2025"),
-    ("المرجعيه وسط العصر الرقمي هي العلم والدين  #اكسبلور #المنطق #fpyシ #explore #fpy  #مابين_العقل_والقلب", "https://www.youtube.com/shorts/3MBbsORabvw", "20 Nov 2025"),
-    ("أنماط التفكير  انت انهي فيهم؟#fpy #علم_النفس #معلومات #explore #اكسبلور #مابين_العقل_والقلب #foryou", "https://www.youtube.com/shorts/YAAf30G9J8M", "20 Nov 2025"),
-    ("اسمع قلبك بيقولك هلي كل حاجه . #fpy #fpyシ #knowledge #مابين_العقل_والقلب #explore #foryou  #اكسبلور", "https://www.youtube.com/shorts/K8kozMR7YoI", "20 Nov 2025"),
-    ("المنطقه الرمادي بين التوعيه والتشتيت #fyp #explore ​#مابين_العقل_والقلب#فلسفة  #تفكير_نقدي  #المنطق", "https://www.youtube.com/shorts/P5MCfMMvR8s", "20 Nov 2025"),
-    ("الفضول المشروع اللي ليه مرجعيه واطار يحتويه ببن #العلم #الدين       #fyp #explore  #foryou", "https://www.youtube.com/shorts/ZTCs7Vba-iE", "20 Nov 2025"),
-]
-# Labels describe the topic from the publishing journal; exact on-platform titles were not fetched.
+# One row per video, two small icon links (Instagram, Facebook). Titles describe the topic (not fetched from the platforms).
+# (display title, instagram url, facebook url, ISO date, topic)
 REELS = [
-    ("تقرير تزييف الوعي — Instagram reel", "https://www.instagram.com/akramghander/reel/Dfu4sBbPrsK/", "Instagram · 14 Nov 2026"),
-    ("تقرير تزييف الوعي — Facebook share", "https://www.facebook.com/share/v/1CaBqt8zgA/", "Facebook · 14 Nov 2026"),
-    ("منهج الشاهد المحايد — Instagram reel", "https://www.instagram.com/reel/DfrnVUlPMW8/", "Instagram · 13 Nov 2026"),
-    ("منهج الشاهد المحايد — Facebook reel", "https://www.facebook.com/reel/1103736289152455", "Facebook · 13 Nov 2026"),
-    ("كتاب بين العلم والسحر — Instagram reel", "https://www.instagram.com/akramghander/reel/Dfk3w4YvAHI/", "Instagram · 10 Nov 2026"),
-    ("كتاب بين العلم والسحر — Facebook reel", "https://www.facebook.com/reel/1610999273626478", "Facebook · 10 Nov 2026"),
+    ("تقرير تزييف الوعي", "https://www.instagram.com/akramghander/reel/Dfu4sBbPrsK/", "https://www.facebook.com/share/v/1CaBqt8zgA/", "2026-11-14", "aware"),
+    ("منهج الشاهد المحايد", "https://www.instagram.com/reel/DfrnVUlPMW8/", "https://www.facebook.com/reel/1103736289152455", "2026-11-13", "nwm"),
+    ("كتاب بين العلم والسحر", "https://www.instagram.com/akramghander/reel/Dfk3w4YvAHI/", "https://www.facebook.com/reel/1610999273626478", "2026-11-10", "other"),
 ]
+# Shown in the "Start here" block on the Media page (and so not repeated in the topic groups there).
+START_URLS = {
+    "https://akramghander.substack.com/p/38a",
+    "https://akramghander.substack.com/p/ai",
+    "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b",
+    "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7",
+}
 
 
 def page_shell(*, lang: str, pair: str | None, path: str, title: str, description: str,
@@ -451,12 +468,12 @@ def book_viewer(lang: str) -> str:
 
 
 
-# Pieces confirmed in the publishing journal as pointing at Science and Magic / Cosmic Agent.
+# Pieces about Science and Magic / Cosmic Agent (used only by the book1_* helpers).
 BOOK1_MEDIA = [
     ("كيف تُهيئ بنيتك الرقمية لعصر الوكلاء الأذكياء", "https://akramghander.substack.com/p/38a", "Substack · 22 Oct 2026"),
-    ("Beyond GEO ...", "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b", "Medium · 22 Oct 2026"),
-    ("كتاب بين العلم والسحر — Instagram reel", "https://www.instagram.com/akramghander/reel/Dfk3w4YvAHI/", "Instagram · 10 Nov 2026"),
-    ("كتاب بين العلم والسحر — Facebook reel", "https://www.facebook.com/reel/1610999273626478", "Facebook · 10 Nov 2026"),
+    (BEYOND_GEO_TITLE, "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b", "Medium · 22 Oct 2026"),
+    ("كتاب بين العلم والسحر (Instagram)", "https://www.instagram.com/akramghander/reel/Dfk3w4YvAHI/", "Instagram · 10 Nov 2026"),
+    ("كتاب بين العلم والسحر (Facebook)", "https://www.facebook.com/reel/1610999273626478", "Facebook · 10 Nov 2026"),
 ]
 
 
@@ -469,12 +486,7 @@ def related_media_block(lang: str, items: list[tuple[str, str, str]] | None, mis
         f'<p class="meta">{esc(meta)}</p></article>'
         for title, u, meta in items
     )
-    note = (
-        "روابط الفيديوهات المتعلقة بالكتاب، تحت شرحه وروابط الشراء. لو في فيديوهات تانية عن الكتاب، ابعت الرابط."
-        if lang == "ar"
-        else "Links to pieces about this book, listed under its explanation and buy links. Send any other direct links that should appear here."
-    )
-    return f'<div class="related-media"><h3>{esc(heading)}</h3><div class="media-list">{rows}</div><p class="meta">{esc(note)}</p></div>'
+    return f'<div class="related-media"><h3>{esc(heading)}</h3><div class="media-list">{rows}</div></div>'
 
 
 def anomaly_article(lang: str) -> str:
@@ -755,12 +767,12 @@ def research_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap">
       <h2>البحث العميق</h2>
-      <p class="intro">المقالات والكتب — كل واحدة بعنوانها ومسارها.</p>
+      <p class="intro">المقالات والكتب.</p>
       <h3>المقالات</h3>
-      <p class="intro">كل مقال بعنوانه، ورابط مباشر. القائمة الكاملة في صفحة المقالات.</p>
+      <p class="intro">أحدث المقالات. القائمة الكاملة في صفحة المقالات.</p>
       <div class="media-list">
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p>{related_tv_line(u, "ar")}</article>' for title,u,d in SUBSTACK[:3])}
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p>{related_tv_line(u, "ar")}</article>' for title,u,d in MEDIUM[:2])}
+        {"".join(article_row(t, u, d, "Substack", "ar", related=(u == AI_ERA_SUBSTACK)) for t, u, d, _ in SUBSTACK[:3])}
+        {"".join(article_row(t, u, d, "Medium", "ar") for t, u, d, _ in MEDIUM[:2])}
       </div>
       <p><a href="/ar/articles/">كل المقالات ←</a></p>
       <h3>الكتب</h3>
@@ -794,12 +806,12 @@ def research_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap">
       <h2>Deep research</h2>
-      <p class="intro">Articles and books — each with its title and a path to it.</p>
+      <p class="intro">Articles and books.</p>
       <h3>Articles</h3>
-      <p class="intro">Each article by its title, with a direct link. The full list is on the articles page.</p>
+      <p class="intro">The latest articles. The full list is on the articles page.</p>
       <div class="media-list">
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p>{related_tv_line(u, "en")}</article>' for title,u,d in SUBSTACK[:3])}
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p>{related_tv_line(u, "en")}</article>' for title,u,d in MEDIUM[:2])}
+        {"".join(article_row(t, u, d, "Substack", "en", related=(u == AI_ERA_SUBSTACK)) for t, u, d, _ in SUBSTACK[:3])}
+        {"".join(article_row(t, u, d, "Medium", "en") for t, u, d, _ in MEDIUM[:2])}
       </div>
       <p><a href="/articles/">All articles ←</a></p>
       <h3>Books</h3>
@@ -816,109 +828,205 @@ def research_page(lang: str) -> str:
 
 AI_ERA_SUBSTACK = "https://akramghander.substack.com/p/ai-era"
 AI_ERA_MEDIUM = "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804"
-
-
-def related_tv_line(url: str, lang: str) -> str:
-    """Small related line under the AI Era articles, pointing to the TV segment (same time and topic)."""
-    if url not in (AI_ERA_SUBSTACK, AI_ERA_MEDIUM):
-        return ""
-    if lang == "ar":
-        return (f'<p class="meta related">ومعاها: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
-                f'المقابلة التلفزيونية على كايرو دراما بلس (أغسطس 2026)</a></p>')
-    return (f'<p class="meta related">Related: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
-            f'TV interview on Cairo Drama Plus (Aug 2026)</a></p>')
-
-
-def media_group(heading: str, intro: str, items: list[tuple[str, str, str]], platform: str, lang: str = "en") -> str:
-    rows = []
-    for title, url, date in items:
-        rows.append(
-            f'<article class="media-item"><a class="title-link" href="{esc(url)}">{esc(title)}</a>'
-            f'<p class="meta">{esc(platform)} · {esc(date)}</p>{related_tv_line(url, lang)}</article>'
-        )
-    intro_h = f'<p class="intro">{esc(intro)}</p>' if intro else ""
-    return f'<div class="media-group"><h2>{esc(heading)}</h2>{intro_h}<div class="media-list">{"".join(rows)}</div></div>'
-
-
 TV_SEGMENT_URL = "https://www.youtube.com/watch?v=0xOn5kWWMTU"
 TV_EPISODE_URL = "https://www.youtube.com/watch?v=5ixNDls0UeQ"
 TV_THUMB = "https://i.ytimg.com/vi/0xOn5kWWMTU/hqdefault.jpg"
-TV_YT_TITLE = "برنامج احلي يوم1 ح1 تقديم مروة الحاج وفقرة الصدفه جمعتنا مع ٱ/أكرم غندر - مدير البرنامج هبة شاهين"
+TV_UPLOAD_ISO = "2026-08-01"
+# Real YouTube title (kept for reference, not displayed): "برنامج احلي يوم1 ح1 تقديم مروة الحاج وفقرة الصدفه جمعتنا مع ٱ/أكرم غندر - مدير البرنامج هبة شاهين"
+TV_TITLE = "أحلى يوم 1، الحلقة 1: فقرة «الصدفة جمعتنا» مع أكرم غندر"
+TV_TITLE_EN = "«أحلى يوم 1», episode 1: the «الصدفة جمعتنا» segment with Akram Ghander"
+
+_ARABIC = re.compile(r"[\u0600-\u06FF]")
+_LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9’'&.,:?!/()\- ]*[A-Za-z0-9?!.)]|[A-Za-z]")
 
 
-def tv_interview_group(lang: str) -> str:
+def title_html(title: str, lang: str) -> str:
+    """Escape a display title and isolate the opposite-direction text so mixed RTL/LTR titles render in logical order."""
+    if _ARABIC.search(title):
+        if lang == "ar":
+            return "".join(
+                f'<bdi dir="ltr">{esc(part)}</bdi>' if i % 2 else esc(part)
+                for i, part in enumerate(_split_latin(title))
+            )
+        if re.search(r"[A-Za-z]", title):
+            return f'<bdi dir="ltr">{esc(title)}</bdi>'
+        return f'<bdi dir="rtl" lang="ar">{esc(title)}</bdi>'
+    return f'<bdi dir="ltr" lang="en">{esc(title)}</bdi>'
+
+
+def _split_latin(text: str) -> list[str]:
+    """Split into [non-Latin, Latin, non-Latin, ...] so the Latin runs (e.g. "AI Era") can be isolated."""
+    out, last = [], 0
+    for m in _LATIN_RUN.finditer(text):
+        # Do not isolate digits-only or very short bits; only real Latin words.
+        out.append(text[last:m.start()])
+        out.append(m.group(0))
+        last = m.end()
+    out.append(text[last:])
+    return out
+
+
+def related_tv_line(lang: str) -> str:
+    """Small related line under an AI Era article, pointing to the TV segment (same time and topic). Max one per page."""
     if lang == "ar":
-        h = "مقابلات تلفزيونية"
+        return (f'<p class="meta related">ومعاها: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+                f'المقابلة التلفزيونية على كايرو دراما بلس</a></p>')
+    return (f'<p class="meta related">Related: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+            f'TV interview on Cairo Drama Plus</a></p>')
+
+
+def article_row(title: str, url: str, iso: str, platform: str, lang: str, related: bool = False) -> str:
+    rel = related_tv_line(lang) if related else ""
+    return (
+        f'<article class="media-item"><a class="title-link" href="{esc(url)}">{title_html(title, lang)}</a>'
+        f'<p class="meta"><span class="plat">{esc(platform)}</span>{esc(fmt_date(iso, lang))}</p>{rel}</article>'
+    )
+
+
+ICON_IG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>'
+           '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>')
+ICON_FB = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.5V21z"/></svg>')
+
+
+def video_row(title: str, iso: str, lang: str, url: str | None = None, ig: str | None = None, fb: str | None = None) -> str:
+    date = esc(fmt_date(iso, lang))
+    if url:
+        return (f'<article class="media-item"><a class="title-link" href="{esc(url)}">{title_html(title, lang)}</a>'
+                f'<p class="meta"><span class="plat">YouTube</span>{date}</p></article>')
+    ig_l = "Instagram" if lang == "en" else "إنستغرام"
+    fb_l = "Facebook" if lang == "en" else "فيسبوك"
+    t_plain = title
+    return (
+        f'<article class="media-item video-row"><div class="video-main"><span class="title-text">{title_html(title, lang)}</span>'
+        f'<p class="meta"><span class="plat">Instagram</span><span class="plat">Facebook</span>{date}</p></div>'
+        f'<span class="icon-links">'
+        f'<a href="{esc(ig)}" target="_blank" rel="noopener" aria-label="{esc(ig_l)}: {esc(t_plain)}" title="{esc(ig_l)}">{ICON_IG}</a>'
+        f'<a href="{esc(fb)}" target="_blank" rel="noopener" aria-label="{esc(fb_l)}: {esc(t_plain)}" title="{esc(fb_l)}">{ICON_FB}</a>'
+        f'</span></article>'
+    )
+
+
+def topic_items(lang: str, include_start: bool, with_reels: bool = True, with_youtube: bool = True,
+                articles: bool = True, related_once: bool = False) -> dict[str, list[tuple[str, str]]]:
+    """Return {topic: [(iso, html_row), ...]} (unsorted)."""
+    rows: dict[str, list[tuple[str, str]]] = {k: [] for k in TOPIC_ORDER}
+    seen_related = False
+    if articles:
+        for platform, lst in (("Substack", SUBSTACK), ("Medium", MEDIUM)):
+            for title, url, iso, topic in lst:
+                if not include_start and url in START_URLS:
+                    continue
+                rel = False
+                if related_once and url == AI_ERA_SUBSTACK and not seen_related:
+                    rel, seen_related = True, True
+                rows[topic].append((iso, article_row(title, url, iso, platform, lang, related=rel)))
+    if with_youtube:
+        for title, url, iso, topic in YOUTUBE:
+            rows[topic].append((iso, video_row(title, iso, lang, url=url)))
+    if with_reels:
+        for title, ig, fb, iso, topic in REELS:
+            rows[topic].append((iso, video_row(title, iso, lang, ig=ig, fb=fb)))
+    return rows
+
+
+def topic_groups(lang: str, **kw) -> str:
+    rows = topic_items(lang, **kw)
+    out = []
+    for key in TOPIC_ORDER:
+        items = sorted(rows[key], key=lambda x: x[0], reverse=True)  # newest first, stable
+        if not items:
+            continue
+        out.append(f'<div class="media-group"><h2>{esc(TOPIC_HEADINGS[lang][key])}</h2>'
+                   f'<div class="media-list">{"".join(h for _, h in items)}</div></div>')
+    return "".join(out)
+
+
+def tv_interview_card(lang: str) -> str:
+    """The single TV interview card (shown once, inside the Start here block)."""
+    if lang == "ar":
+        title, alt = TV_TITLE, "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
         lines = [
-            "قناة كايرو دراما بلس (Cairo Drama Plus).",
-            "برنامج «أحلى يوم 1» — الحلقة الأولى.",
-            "فقرة «الصدفة جمعتنا» مع مروة الحاج.",
-            "إنتاج وإدارة البرنامج: هبة شاهين.",
+            "برنامج «أحلى يوم 1»، الحلقة الأولى. فقرة «الصدفة جمعتنا» تقديم مروة الحاج. مدير البرنامج: هبة شاهين.",
+            "اتذاعت على كايرو دراما بلس (Cairo Drama Plus)، والنسخة على يوتيوب من رفع موقع مصر الحدث.",
         ]
         watch, full = "شاهد الفقرة (8:40)", "الحلقة كاملة (22:33)"
-        meta = "Cairo Drama Plus — «أحلى يوم 1» — فقرة «الصدفة جمعتنا» مع مروة الحاج · يوتيوب، قناة مصر الحدث · 2026-08-01"
-        alt = "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
-        rel = (f'<p class="tv-related">اتكلمت فيها عن نفس فكرة مقال: قطار AI Era — '
+        meta = f"اترفعت على يوتيوب يوم {fmt_date(TV_UPLOAD_ISO, 'ar')}"
+        rel = (f'<p class="tv-related">اتكلمت فيها عن نفس فكرة مقال قطار <bdi dir="ltr">AI Era</bdi>: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
+        label = "المقابلة التلفزيونية"
     else:
-        h = "TV interviews"
+        title, alt = TV_TITLE_EN, "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
         lines = [
-            "Cairo Drama Plus (كايرو دراما بلس).",
-            "Show: «أحلى يوم 1» — episode 1.",
-            "Segment: «الصدفة جمعتنا» with Marwa El-Hag (مروة الحاج).",
-            "Produced and managed by هبة شاهين.",
+            "The show «أحلى يوم 1», episode 1. The segment «الصدفة جمعتنا» is hosted by Marwa El-Hag (مروة الحاج). Program manager: هبة شاهين.",
+            "It aired on Cairo Drama Plus (كايرو دراما بلس). The YouTube copy was uploaded by مصر الحدث.",
         ]
         watch, full = "Watch the segment (8:40)", "Full episode (22:33)"
-        meta = "Cairo Drama Plus — «أحلى يوم 1» — فقرة «الصدفة جمعتنا» مع مروة الحاج · YouTube, uploaded by مصر الحدث · 2026-08-01"
-        alt = "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
-        rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train” — '
+        meta = f"Uploaded to YouTube on {fmt_date(TV_UPLOAD_ISO, 'en')}"
+        rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train”: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
+        label = "TV interview"
     body = "".join(f"<p>{esc(x)}</p>" for x in lines)
     return (
-        f'<div class="media-group tv-interviews"><h2>{esc(h)}</h2><div class="media-list">'
-        f'<article class="media-item tv-item">'
-        f'<a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+        f'<article class="media-item tv-item start-item"><a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
         f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="480" height="360"><span class="tv-play" aria-hidden="true">▶</span></a>'
-        f'<div class="tv-text"><a class="title-link" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(TV_YT_TITLE)}</a>'
+        f'<div class="tv-text"><p class="kicker-sm">{esc(label)}</p>'
+        f'<a class="title-link" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{title_html(title, lang)}</a>'
         f'{body}{rel}'
         f'<p class="tv-links"><a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(watch)}</a> · '
         f'<a href="{TV_EPISODE_URL}" target="_blank" rel="noopener">{esc(full)}</a></p>'
-        f'<p class="meta">{esc(meta)}</p></div>'
-        f'</article></div></div>'
+        f'<p class="meta">{esc(meta)}</p></div></article>'
     )
+
+
+def _start_links(entries: list[tuple[str, str, str, str, str]], lang: str) -> str:
+    """entries: (title, url, platform, iso, note)"""
+    out = []
+    for title, url, platform, iso, note in entries:
+        n = f'<span class="plat">{esc(note)}</span>' if note else ""
+        out.append(f'<p class="start-link"><a class="title-link" href="{esc(url)}">{title_html(title, lang)}</a>'
+                   f'<span class="meta"><span class="plat">{esc(platform)}</span>{n}{esc(fmt_date(iso, lang))}</span></p>')
+    return "".join(out)
+
+
+def start_here(lang: str) -> str:
+    SUB = {u: (t, d) for t, u, d, _ in SUBSTACK}
+    MED = {u: (t, d) for t, u, d, _ in MEDIUM}
+    m_ar, m_en = "https://akramghander.substack.com/p/ai", "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7"
+    a_ar, a_en = "https://akramghander.substack.com/p/38a", "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"
+    if lang == "ar":
+        h = "ابدأ من هنا"
+        k1, d1 = "منهج الشاهد المحايد", "شرح المنهج: كل معلومة تتوسم بمصدرها، وتتحط حافة بين الأنواع، والحكم يفضل للقارئ."
+        k3, d3 = "مقال الوكلاء الأذكياء", "بعد GEO: إزاي تجهّز بنيتك الرقمية لوقت ما الوكيل الذكي هو اللي يختار نيابة عن المستخدم."
+        note_en = "النسخة الإنجليزية"
+    else:
+        h = "Start here"
+        k1, d1 = "The Neutral Witness Method", "The method explained: each claim is tagged by its source, the edge between types is drawn, and the judgment is left to the reader."
+        k3, d3 = "The intelligent-agents article", "What comes after GEO: preparing your digital infrastructure for the time an AI agent chooses on the user’s behalf."
+        note_en = "English version"
+    note_ar = "" if lang == "ar" else "Arabic original"
+    c1 = (f'<article class="media-item start-item"><p class="kicker-sm">{esc(k1)}</p><p>{esc(d1)}</p>'
+          + _start_links([(SUB[m_ar][0], m_ar, "Substack", SUB[m_ar][1], note_ar),
+                          (MED[m_en][0], m_en, "Medium", MED[m_en][1], note_en)], lang) + '</article>')
+    c3 = (f'<article class="media-item start-item"><p class="kicker-sm">{esc(k3)}</p><p>{esc(d3)}</p>'
+          + _start_links([(SUB[a_ar][0], a_ar, "Substack", SUB[a_ar][1], note_ar),
+                          (MED[a_en][0], a_en, "Medium", MED[a_en][1], note_en)], lang) + '</article>')
+    return (f'<div class="media-group start-here"><h2>{esc(h)}</h2><div class="media-list">'
+            f'{c1}{tv_interview_card(lang)}{c3}</div></div>')
 
 
 def media_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede = "المقالات والفيديوهات", "كل عنصر بعنوانه، ورابط مباشر للمقال أو الفيديو نفسه — مش بس رابط المنصة."
-        sub_h, med_h, yt_h, yt_old, ig_h = "Substack", "Medium", "يوتيوب — ٢٠٢٦", "مقاطع أقدم (٢٠٢٥)", "إنستغرام وفيسبوك"
-        sub_i = "من موجز akramghander.substack.com. العناوين كما نُشرت."
-        med_i = "من موجز medium.com/@akramghander5. عنوانان قد يكون الموجز اختصرهما: «Beyond GEO ...»، وعنوان حماية الصوت البشري (حُذف من نهايته «Last…» الظاهرة في الموجز لأن صفحة المقال نفسها رجّعت 403)."
-        yt_i = "من موجز قناة @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). العناوين كما ظهرت في الموجز."
-        old_i = "مقاطع من سلسلة «مابين العقل والقلب» ومنشورات ٢٠٢٥، مدرجة بعنوانها لأن الموجز أرجعها. لو حابب تشيلها من الصفحة، قول."
-        ig_i = "روابط منشورات إنستغرام وفيسبوك الرسمية. العناوين وصف للموضوع."
-        note = "لو في مقالات أو فيديوهات تانية لازم تظهر هنا، ابعت الرابط والعنوان."
+        h1, lede = "المقالات والفيديوهات", "مقالات وفيديوهات ومقابلة تلفزيونية، مرتبة بالموضوع."
     else:
-        h1, lede = "Articles and videos", "Each item is listed by its title, with a direct link to that article or video — not just a platform homepage."
-        sub_h, med_h, yt_h, yt_old, ig_h = "Substack", "Medium", "YouTube — 2026", "Earlier shorts (2025)", "Instagram and Facebook"
-        sub_i = "From the official feed at akramghander.substack.com. titles as published."
-        med_i = "From the official feed at medium.com/@akramghander5. Two titles may be truncated by the feed: “Beyond GEO ...”, and the human-voice essay (a trailing “Last…” in the RSS title was dropped because the article HTML returned 403)."
-        yt_i = "From the official feed for @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). Titles are shown as the feed returned them."
-        old_i = "Shorts from the «مابين العقل والقلب» series and other 2025 uploads, listed because they appeared in the channel feed. Say if they should be removed from this page."
-        ig_i = "Links to the official Instagram and Facebook posts. The labels describe the topic."
-        note = "If other articles or videos should appear here, send the title and the direct link."
+        h1, lede = "Articles and videos", "Articles, videos and a TV interview, grouped by topic."
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h1)}</h1>
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      {tv_interview_group(lang)}
-      {media_group(sub_h, sub_i, SUBSTACK, "Substack", lang)}
-      {media_group(med_h, med_i, MEDIUM, "Medium", lang)}
-      {media_group(yt_h, yt_i, YOUTUBE_2026, "YouTube")}
-      {media_group(yt_old, old_i, YOUTUBE_2025, "YouTube")}
-      {media_group(ig_h, ig_i, REELS, "Reel")}
+      {start_here(lang)}
+      {topic_groups(lang, include_start=False)}
     </div></section>
     """
 
@@ -991,51 +1099,34 @@ def prompts_page(lang: str) -> str:
 
 def videos_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede = "مهندس الوعي", "قسم الفيديوهات: كل فيديو بعنوانه، ورابط مباشر إليه، مش بس رابط القناة."
-        yt_h, yt_old, ig_h = "يوتيوب (٢٠٢٦)", "مقاطع أقدم (٢٠٢٥)", "إنستغرام وفيسبوك"
-        yt_i = "من موجز قناة @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). العناوين كما ظهرت في الموجز."
-        old_i = "مقاطع من سلسلة «مابين العقل والقلب» ومنشورات ٢٠٢٥، مدرجة بعنوانها لأن الموجز أرجعها. لو حابب تشيلها من الصفحة، قول."
-        ig_i = "روابط منشورات إنستغرام وفيسبوك الرسمية. العناوين وصف للموضوع."
-        note = "لو في فيديوهات تانية لازم تظهر هنا، ابعت العنوان والرابط المباشر."
+        h1, lede, gh = "مهندس الوعي", "فيديوهات قصيرة على يوتيوب وإنستغرام وفيسبوك.", "الفيديوهات"
     else:
-        h1, lede = "مهندس الوعي", "The videos section: each video is listed by its title, with a direct link, not just the channel homepage."
-        yt_h, yt_old, ig_h = "YouTube (2026)", "Earlier shorts (2025)", "Instagram and Facebook"
-        yt_i = "From the official feed for @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). Titles are shown as the feed returned them."
-        old_i = "Shorts from the «مابين العقل والقلب» series and other 2025 uploads, listed because they appeared in the channel feed. Say if they should be removed from this page."
-        ig_i = "Links to the official Instagram and Facebook posts. The labels describe the topic."
-        note = "If other videos should appear here, send the title and the direct link."
+        h1, lede, gh = "مهندس الوعي", "Short videos on YouTube, Instagram and Facebook.", "Videos"
+    rows = topic_items(lang, include_start=True, articles=False)
+    items = sorted((x for k in TOPIC_ORDER for x in rows[k]), key=lambda x: x[0], reverse=True)
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h1)}</h1>
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      {media_group(yt_h, yt_i, YOUTUBE_2026, "YouTube")}
-      {media_group(yt_old, old_i, YOUTUBE_2025, "YouTube")}
-      {media_group(ig_h, ig_i, REELS, "Reel")}
+      <div class="media-group"><h2>{esc(gh)}</h2><div class="media-list">{"".join(h for _, h in items)}</div></div>
     </div></section>
     """
 
 
 def articles_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede = "المقالات", "كل مقال بعنوانه، ورابط مباشر إليه، مش بس رابط المنصة."
-        sub_i = "من موجز akramghander.substack.com. العناوين كما نُشرت."
-        med_i = "من موجز medium.com/@akramghander5. عنوانان قد يكون الموجز اختصرهما: «Beyond GEO ...»، وعنوان حماية الصوت البشري (حُذف من نهايته «Last…» الظاهرة في الموجز لأن صفحة المقال نفسها رجّعت 403)."
-        note = "لو في مقالات تانية لازم تظهر هنا، ابعت العنوان والرابط المباشر."
+        h1, lede = "المقالات", "مقالاتي على Substack وMedium، مرتبة بالموضوع."
     else:
-        h1, lede = "Articles", "Each article is listed by its title, with a direct link, not just a platform homepage."
-        sub_i = "From the official feed at akramghander.substack.com. titles as published."
-        med_i = "From the official feed at medium.com/@akramghander5. Two titles may be truncated by the feed: “Beyond GEO ...”, and the human-voice essay (a trailing “Last…” in the RSS title was dropped because the article HTML returned 403)."
-        note = "If other articles should appear here, send the title and the direct link."
+        h1, lede = "Articles", "My articles on Substack and Medium, grouped by topic."
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h1)}</h1>
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      {media_group("Substack", sub_i, SUBSTACK, "Substack", lang)}
-      {media_group("Medium", med_i, MEDIUM, "Medium", lang)}
+      {topic_groups(lang, include_start=True, with_reels=False, with_youtube=False, related_once=True)}
     </div></section>
     """
 
@@ -1280,9 +1371,9 @@ PAGE_EXTRA_HEAD = {
 TV_INTERVIEW_LD = {
  "@context": "https://schema.org",
  "@type": "VideoObject",
- "name": TV_YT_TITLE,
- "description": "Cairo Drama Plus — «أحلى يوم 1» (الحلقة 1) — فقرة «الصدفة جمعتنا» تقديم مروة الحاج مع أكرم غندر. إنتاج وإدارة البرنامج: هبة شاهين.",
- "uploadDate": "2026-08-01",
+ "name": TV_TITLE,
+ "description": "برنامج «أحلى يوم 1»، الحلقة الأولى، فقرة «الصدفة جمعتنا» تقديم مروة الحاج مع أكرم غندر. مدير البرنامج: هبة شاهين. اتذاعت على كايرو دراما بلس (Cairo Drama Plus)، والنسخة على يوتيوب من رفع موقع مصر الحدث.",
+ "uploadDate": TV_UPLOAD_ISO,
  "duration": "PT8M40S",
  "thumbnailUrl": TV_THUMB,
  "contentUrl": TV_SEGMENT_URL,
@@ -1292,14 +1383,18 @@ TV_INTERVIEW_LD = {
  "actor": {"@id": "https://akramghander.github.io/#person"},
  "about": {"@id": "https://akramghander.github.io/#person"},
  "subjectOf": [
-  {"@type": "Article", "name": "في محطته الحاليه AI Era قطار", "url": AI_ERA_SUBSTACK, "datePublished": "2026-07-10", "inLanguage": "ar"},
+  {"@type": "Article", "name": "قطار AI Era في محطته الحالية", "url": AI_ERA_SUBSTACK, "datePublished": "2026-07-10", "inLanguage": "ar"},
   {"@type": "Article", "name": "The AI Era Train Is at Its Current Station 2026", "url": AI_ERA_MEDIUM, "datePublished": "2026-08-03", "inLanguage": "en"}
  ],
- "isPartOf": {"@type": "TVEpisode", "name": "أحلى يوم 1 — الحلقة 1", "episodeNumber": 1, "url": TV_EPISODE_URL,
+ "isPartOf": {"@type": "TVEpisode", "name": "أحلى يوم 1، الحلقة 1", "episodeNumber": 1, "url": TV_EPISODE_URL,
               "partOfSeries": {"@type": "TVSeries", "name": "أحلى يوم 1"}}
 }
-for _p in ("/media/", "/ar/media/"):
-    PAGE_EXTRA_HEAD[_p] = '\n  <script type="application/ld+json">\n' + json.dumps(TV_INTERVIEW_LD, ensure_ascii=False, indent=2) + '\n  </script>'
+_TV_LD_EN = dict(TV_INTERVIEW_LD)
+_TV_LD_EN["name"] = TV_TITLE_EN
+_TV_LD_EN["description"] = ("The show «أحلى يوم 1», episode 1. The segment «الصدفة جمعتنا» is hosted by Marwa El-Hag (مروة الحاج) with Akram Ghander. "
+                            "Program manager: هبة شاهين. It aired on Cairo Drama Plus (كايرو دراما بلس). The YouTube copy was uploaded by مصر الحدث.")
+for _p, _ld in (("/ar/media/", TV_INTERVIEW_LD), ("/media/", _TV_LD_EN)):
+    PAGE_EXTRA_HEAD[_p] = '\n  <script type="application/ld+json">\n' + json.dumps(_ld, ensure_ascii=False, indent=2) + '\n  </script>'
 
 
 def build() -> None:
@@ -1331,22 +1426,22 @@ def build() -> None:
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
         ("/media/", "en", "media", "/articles/", "Articles and videos — Akram Ghander",
-         "Substack, Medium, and YouTube pieces listed by title with direct links.",
+         "Articles, videos and a TV interview by Akram Ghander, grouped by topic: the Neutral Witness Method, the AI era, and consciousness.",
          media_page("en"), None),
         ("/ar/media/", "ar", "media", "/ar/articles/", "المقالات والفيديوهات — أكرم غندر",
-         "مقالات Substack وMedium وفيديوهات يوتيوب، كل واحد بعنوانه ورابط مباشر.",
+         "مقالات وفيديوهات ومقابلة تلفزيونية لأكرم غندر، مرتبة بالموضوع: منهج الشاهد المحايد، وعصر الـ AI، والوعي.",
          media_page("ar"), None),
         ("/videos/", "en", "videos", "/videos/", "مهندس الوعي — videos — Akram Ghander",
-         "Videos listed by title with direct links, from YouTube and related reels.",
+         "Short videos by Akram Ghander on YouTube, Instagram and Facebook.",
          videos_page("en"), None),
         ("/ar/videos/", "ar", "videos", "/ar/videos/", "مهندس الوعي — الفيديوهات — أكرم غندر",
-         "الفيديوهات بعنوانها وروابط مباشرة، من يوتيوب والمقاطع المرتبطة.",
+         "فيديوهات قصيرة لأكرم غندر على يوتيوب وإنستغرام وفيسبوك.",
          videos_page("ar"), None),
         ("/articles/", "en", "articles", "/articles/", "Articles — Akram Ghander",
-         "Substack and Medium articles listed by title with direct links.",
+         "Articles by Akram Ghander on Substack and Medium, grouped by topic.",
          articles_page("en"), None),
         ("/ar/articles/", "ar", "articles", "/ar/articles/", "المقالات — أكرم غندر",
-         "مقالات Substack وMedium، كل واحد بعنوانه ورابط مباشر.",
+         "مقالات أكرم غندر على Substack وMedium، مرتبة بالموضوع.",
          articles_page("ar"), None),
         ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering — خريطتي الذهبية — Akram Ghander",
          "Prompt engineering as framed in Science and Magic, and the golden-map system registered in October 2025.",
