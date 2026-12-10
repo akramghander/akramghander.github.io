@@ -6,8 +6,17 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Wed, 09 Dec 2026 08:16:46 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:30:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل شهب التوأمان (Geminids) نجوم بتقع؟ .. مصدرها كويكب مش مذنب</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-10/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-10/</guid>
+      <pubDate>Thu, 10 Dec 2026 12:30:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <description>تقرير NWM: شهب التوأمان مش نجوم بتقع، ومصدرها كويكب (3200 Phaethon) مش مذنب حسب NASA. علم مؤكد، والذروة ليلة 13 و14 ديسمبر.</description>
+    </item>
     <item>
       <title>هل بنستخدم 10% بس من المخ؟ .. الرقم اتزرع بعد الكلام</title>
       <link>https://akramghander.github.io/ar/daily/2026-12-08/</link>

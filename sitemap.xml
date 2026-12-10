@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://akramghander.github.io/ar/daily/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -206,6 +206,11 @@
     <loc>https://akramghander.github.io/ar/glossary/aro/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akramghander.github.io/ar/daily/2026-12-10/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>never</changefreq>
   </url>
   <url>
     <loc>https://akramghander.github.io/ar/daily/2026-12-08/</loc>
