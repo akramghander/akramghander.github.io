@@ -825,6 +825,50 @@ def media_group(heading: str, intro: str, items: list[tuple[str, str, str]], pla
     return f'<div class="media-group"><h2>{esc(heading)}</h2>{intro_h}<div class="media-list">{"".join(rows)}</div></div>'
 
 
+TV_SEGMENT_URL = "https://www.youtube.com/watch?v=0xOn5kWWMTU"
+TV_EPISODE_URL = "https://www.youtube.com/watch?v=5ixNDls0UeQ"
+TV_THUMB = "https://i.ytimg.com/vi/0xOn5kWWMTU/hqdefault.jpg"
+TV_YT_TITLE = "برنامج احلي يوم1 ح1 تقديم مروة الحاج وفقرة الصدفه جمعتنا مع ٱ/أكرم غندر - مدير البرنامج هبة شاهين"
+
+
+def tv_interview_group(lang: str) -> str:
+    if lang == "ar":
+        h = "مقابلات تلفزيونية"
+        lines = [
+            "قناة كايرو دراما بلس (Cairo Drama Plus).",
+            "برنامج «أحلى يوم 1» — الحلقة الأولى.",
+            "فقرة «الصدفة جمعتنا» مع مروة الحاج.",
+            "إنتاج وإدارة البرنامج: هبة شاهين.",
+        ]
+        watch, full = "شاهد الفقرة (8:40)", "الحلقة كاملة (22:33)"
+        meta = "Cairo Drama Plus — «أحلى يوم 1» — فقرة «الصدفة جمعتنا» مع مروة الحاج · يوتيوب، قناة مصر الحدث · 2026-08-01"
+        alt = "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
+    else:
+        h = "TV interviews"
+        lines = [
+            "Cairo Drama Plus (كايرو دراما بلس).",
+            "Show: «أحلى يوم 1» — episode 1.",
+            "Segment: «الصدفة جمعتنا» with Marwa El-Hag (مروة الحاج).",
+            "Produced and managed by هبة شاهين.",
+        ]
+        watch, full = "Watch the segment (8:40)", "Full episode (22:33)"
+        meta = "Cairo Drama Plus — «أحلى يوم 1» — فقرة «الصدفة جمعتنا» مع مروة الحاج · YouTube, uploaded by مصر الحدث · 2026-08-01"
+        alt = "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
+    body = "".join(f"<p>{esc(x)}</p>" for x in lines)
+    return (
+        f'<div class="media-group tv-interviews"><h2>{esc(h)}</h2><div class="media-list">'
+        f'<article class="media-item tv-item">'
+        f'<a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+        f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="480" height="360"><span class="tv-play" aria-hidden="true">▶</span></a>'
+        f'<div class="tv-text"><a class="title-link" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(TV_YT_TITLE)}</a>'
+        f'{body}'
+        f'<p class="tv-links"><a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(watch)}</a> · '
+        f'<a href="{TV_EPISODE_URL}" target="_blank" rel="noopener">{esc(full)}</a></p>'
+        f'<p class="meta">{esc(meta)}</p></div>'
+        f'</article></div></div>'
+    )
+
+
 def media_page(lang: str) -> str:
     if lang == "ar":
         h1, lede = "المقالات والفيديوهات", "كل عنصر بعنوانه، ورابط مباشر للمقال أو الفيديو نفسه — مش بس رابط المنصة."
@@ -850,6 +894,7 @@ def media_page(lang: str) -> str:
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
+      {tv_interview_group(lang)}
       {media_group(sub_h, sub_i, SUBSTACK, "Substack")}
       {media_group(med_h, med_i, MEDIUM, "Medium")}
       {media_group(yt_h, yt_i, YOUTUBE_2026, "YouTube")}
@@ -1211,6 +1256,27 @@ PAGE_EXTRA_HEAD = {
     p: '\n  <script type="application/ld+json">\n' + json.dumps(THREE_LINE_RULE_LD, ensure_ascii=False, indent=2) + '\n  </script>'
     for p in ("/prompt-engineering/", "/ar/prompt-engineering/")
 }
+
+
+TV_INTERVIEW_LD = {
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": TV_YT_TITLE,
+ "description": "Cairo Drama Plus — «أحلى يوم 1» (الحلقة 1) — فقرة «الصدفة جمعتنا» تقديم مروة الحاج مع أكرم غندر. إنتاج وإدارة البرنامج: هبة شاهين.",
+ "uploadDate": "2026-08-01",
+ "duration": "PT8M40S",
+ "thumbnailUrl": TV_THUMB,
+ "contentUrl": TV_SEGMENT_URL,
+ "embedUrl": "https://www.youtube.com/embed/0xOn5kWWMTU",
+ "inLanguage": "ar",
+ "publisher": {"@type": "Organization", "name": "مصر الحدث", "url": "https://www.youtube.com/@misralhadath"},
+ "actor": {"@id": "https://akramghander.github.io/#person"},
+ "about": {"@id": "https://akramghander.github.io/#person"},
+ "isPartOf": {"@type": "TVEpisode", "name": "أحلى يوم 1 — الحلقة 1", "episodeNumber": 1, "url": TV_EPISODE_URL,
+              "partOfSeries": {"@type": "TVSeries", "name": "أحلى يوم 1"}}
+}
+for _p in ("/media/", "/ar/media/"):
+    PAGE_EXTRA_HEAD[_p] = '\n  <script type="application/ld+json">\n' + json.dumps(TV_INTERVIEW_LD, ensure_ascii=False, indent=2) + '\n  </script>'
 
 
 def build() -> None:

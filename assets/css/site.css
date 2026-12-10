@@ -873,3 +873,12 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .gl-list { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: 0.7rem; }
 .gl-list li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; }
 @media (max-width: 560px) { .gl-page dl.facts { grid-template-columns: 1fr; } }
+
+/* TV interviews (media page) */
+.tv-item { display: grid; grid-template-columns: minmax(0, 240px) 1fr; gap: 1rem; align-items: start; border-inline-start: 4px solid var(--petrol, #0f4c5c); }
+.tv-thumb { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.tv-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.tv-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(15, 76, 92, 0.88); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.tv-text p { margin: 0.2rem 0 0; }
+.tv-links a { color: var(--petrol, #0f4c5c); font-weight: 600; }
+@media (max-width: 640px) { .tv-item { grid-template-columns: 1fr; } }
