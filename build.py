@@ -880,6 +880,8 @@ def prompts_page(lang: str) -> str:
       <p>نشرتها على Reddit في مجتمع r/PromptEngineering.</p>
       <p><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">البوست الأصلي على Reddit (22 نوفمبر 2026)</a></p>
       <p class="featured-in">واتذكرت كمان في: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a></p>
+      <p>ملخص كلامهم: شرحوا الـ3 سطور، واتجربت على Claude في 3 أسئلة عن خرافات علمية.</p>
+      <p>وقالوا إن مكسبها إنك تقدر ترجع لمصدر كل جملة، مش دقة أعلى، وإن العلامة لوحدها مش معناها إن المصدر اتراجع.</p>
       <p>ودي نفس فكرة «الشاهد المحايد»:</p>
       <p>Tag the Source .. Draw the Edge .. Leave the Judgement.</p>
       <p><a href="/ar/daily/">شوف صفحات الشاهد</a></p>
@@ -909,6 +911,8 @@ def prompts_page(lang: str) -> str:
       <p>Shared on Reddit in r/PromptEngineering.</p>
       <p><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">The original Reddit post (Nov 22, 2026)</a></p>
       <p class="featured-in">Also cited by: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></p>
+      <p>In short: it explains the 3 lines, tested on Claude with 3 science-myth questions.</p>
+      <p>It says the gain is traceability, not higher accuracy, and that a label alone does not mean the source was checked.</p>
       <p>It is the same idea as «الشاهد المحايد» (the Neutral Witness):</p>
       <p>Tag the Source .. Draw the Edge .. Leave the Judgement.</p>
       <p><a href="/ar/daily/">See the witness pages (Arabic)</a></p>
