@@ -759,8 +759,8 @@ def research_page(lang: str) -> str:
       <h3>المقالات</h3>
       <p class="intro">كل مقال بعنوانه، ورابط مباشر. القائمة الكاملة في صفحة المقالات.</p>
       <div class="media-list">
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p></article>' for title,u,d in SUBSTACK[:3])}
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p></article>' for title,u,d in MEDIUM[:2])}
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p>{related_tv_line(u, "ar")}</article>' for title,u,d in SUBSTACK[:3])}
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p>{related_tv_line(u, "ar")}</article>' for title,u,d in MEDIUM[:2])}
       </div>
       <p><a href="/ar/articles/">كل المقالات ←</a></p>
       <h3>الكتب</h3>
@@ -798,8 +798,8 @@ def research_page(lang: str) -> str:
       <h3>Articles</h3>
       <p class="intro">Each article by its title, with a direct link. The full list is on the articles page.</p>
       <div class="media-list">
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p></article>' for title,u,d in SUBSTACK[:3])}
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p></article>' for title,u,d in MEDIUM[:2])}
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p>{related_tv_line(u, "en")}</article>' for title,u,d in SUBSTACK[:3])}
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p>{related_tv_line(u, "en")}</article>' for title,u,d in MEDIUM[:2])}
       </div>
       <p><a href="/articles/">All articles ←</a></p>
       <h3>Books</h3>
@@ -814,12 +814,27 @@ def research_page(lang: str) -> str:
 
 
 
-def media_group(heading: str, intro: str, items: list[tuple[str, str, str]], platform: str) -> str:
+AI_ERA_SUBSTACK = "https://akramghander.substack.com/p/ai-era"
+AI_ERA_MEDIUM = "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804"
+
+
+def related_tv_line(url: str, lang: str) -> str:
+    """Small related line under the AI Era articles, pointing to the TV segment (same time and topic)."""
+    if url not in (AI_ERA_SUBSTACK, AI_ERA_MEDIUM):
+        return ""
+    if lang == "ar":
+        return (f'<p class="meta related">ومعاها: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+                f'المقابلة التلفزيونية على كايرو دراما بلس (أغسطس 2026)</a></p>')
+    return (f'<p class="meta related">Related: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+            f'TV interview on Cairo Drama Plus (Aug 2026)</a></p>')
+
+
+def media_group(heading: str, intro: str, items: list[tuple[str, str, str]], platform: str, lang: str = "en") -> str:
     rows = []
     for title, url, date in items:
         rows.append(
             f'<article class="media-item"><a class="title-link" href="{esc(url)}">{esc(title)}</a>'
-            f'<p class="meta">{esc(platform)} · {esc(date)}</p></article>'
+            f'<p class="meta">{esc(platform)} · {esc(date)}</p>{related_tv_line(url, lang)}</article>'
         )
     intro_h = f'<p class="intro">{esc(intro)}</p>' if intro else ""
     return f'<div class="media-group"><h2>{esc(heading)}</h2>{intro_h}<div class="media-list">{"".join(rows)}</div></div>'
@@ -843,6 +858,8 @@ def tv_interview_group(lang: str) -> str:
         watch, full = "شاهد الفقرة (8:40)", "الحلقة كاملة (22:33)"
         meta = "Cairo Drama Plus — «أحلى يوم 1» — فقرة «الصدفة جمعتنا» مع مروة الحاج · يوتيوب، قناة مصر الحدث · 2026-08-01"
         alt = "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
+        rel = (f'<p class="tv-related">اتكلمت فيها عن نفس فكرة مقال: قطار AI Era — '
+               f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
     else:
         h = "TV interviews"
         lines = [
@@ -854,6 +871,8 @@ def tv_interview_group(lang: str) -> str:
         watch, full = "Watch the segment (8:40)", "Full episode (22:33)"
         meta = "Cairo Drama Plus — «أحلى يوم 1» — فقرة «الصدفة جمعتنا» مع مروة الحاج · YouTube, uploaded by مصر الحدث · 2026-08-01"
         alt = "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
+        rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train” — '
+               f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
     body = "".join(f"<p>{esc(x)}</p>" for x in lines)
     return (
         f'<div class="media-group tv-interviews"><h2>{esc(h)}</h2><div class="media-list">'
@@ -861,7 +880,7 @@ def tv_interview_group(lang: str) -> str:
         f'<a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
         f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="480" height="360"><span class="tv-play" aria-hidden="true">▶</span></a>'
         f'<div class="tv-text"><a class="title-link" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(TV_YT_TITLE)}</a>'
-        f'{body}'
+        f'{body}{rel}'
         f'<p class="tv-links"><a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(watch)}</a> · '
         f'<a href="{TV_EPISODE_URL}" target="_blank" rel="noopener">{esc(full)}</a></p>'
         f'<p class="meta">{esc(meta)}</p></div>'
@@ -895,8 +914,8 @@ def media_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap">
       {tv_interview_group(lang)}
-      {media_group(sub_h, sub_i, SUBSTACK, "Substack")}
-      {media_group(med_h, med_i, MEDIUM, "Medium")}
+      {media_group(sub_h, sub_i, SUBSTACK, "Substack", lang)}
+      {media_group(med_h, med_i, MEDIUM, "Medium", lang)}
       {media_group(yt_h, yt_i, YOUTUBE_2026, "YouTube")}
       {media_group(yt_old, old_i, YOUTUBE_2025, "YouTube")}
       {media_group(ig_h, ig_i, REELS, "Reel")}
@@ -1015,8 +1034,8 @@ def articles_page(lang: str) -> str:
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      {media_group("Substack", sub_i, SUBSTACK, "Substack")}
-      {media_group("Medium", med_i, MEDIUM, "Medium")}
+      {media_group("Substack", sub_i, SUBSTACK, "Substack", lang)}
+      {media_group("Medium", med_i, MEDIUM, "Medium", lang)}
     </div></section>
     """
 
@@ -1272,6 +1291,10 @@ TV_INTERVIEW_LD = {
  "publisher": {"@type": "Organization", "name": "مصر الحدث", "url": "https://www.youtube.com/@misralhadath"},
  "actor": {"@id": "https://akramghander.github.io/#person"},
  "about": {"@id": "https://akramghander.github.io/#person"},
+ "subjectOf": [
+  {"@type": "Article", "name": "في محطته الحاليه AI Era قطار", "url": AI_ERA_SUBSTACK, "datePublished": "2026-07-10", "inLanguage": "ar"},
+  {"@type": "Article", "name": "The AI Era Train Is at Its Current Station 2026", "url": AI_ERA_MEDIUM, "datePublished": "2026-08-03", "inLanguage": "en"}
+ ],
  "isPartOf": {"@type": "TVEpisode", "name": "أحلى يوم 1 — الحلقة 1", "episodeNumber": 1, "url": TV_EPISODE_URL,
               "partOfSeries": {"@type": "TVSeries", "name": "أحلى يوم 1"}}
 }
