@@ -7,17 +7,16 @@ import json
 import re
 from pathlib import Path
 
-# Reuse previously approved researcher-note text from the v1 generator.
-from build_v1 import NOTE_017_AR, NOTE_017_EN, NOTE_020_AR, NOTE_020_EN
-
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://akramghander.github.io"
 OLD_HUB = "https://sites.google.com/view/akram4life"
 PERSON_ID = f"{ORIGIN}/#person"
 ORCID = "https://orcid.org/0009-0009-5967-9250"
 ORCID_ID = "0009-0009-5967-9250"
-ARTICLE_SCHEMA = Path("/workspace/anchor-article/schema.json")
 SCHEMA_OUT = ROOT / "schema" / "person.json"
+# Site-wide Person/WebSite JSON-LD is FROZEN. Source of truth is the committed schema/person.json
+# (the original anchor-article schema.json is no longer on the box); it is re-embedded verbatim.
+ARTICLE_SCHEMA = SCHEMA_OUT
 
 NWM_SUMMARY_AR = (
     "منهج الشاهد المحايد (NWM, Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها "
@@ -48,6 +47,8 @@ SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
 
 X_URL = "https://x.com/AkramGhander3"
+BSM_AR_KINDLE = f"https://www.amazon.com/dp/{ASIN_AR}"
+BSM_EN_KINDLE = f"https://www.amazon.com/dp/{ASIN_EN}"
 ANOMALY_AR_KINDLE = "https://www.amazon.com/dp/B0HB2BZNWW"
 ANOMALY_EN_PAPERBACK = "https://www.amazon.com/dp/B0HTD9QRBQ"
 ANOMALY_EN_KINDLE = "https://www.amazon.co.uk/dp/B0H8L2TPM7"
@@ -73,7 +74,7 @@ def _rewrite_schema_ids(node):
 def load_schema() -> dict:
     global SCHEMA_SOURCE
     if not ARTICLE_SCHEMA.is_file():
-        raise SystemExit("Article schema not found; refusing to invent a second graph.")
+        raise SystemExit("schema/person.json not found; refusing to invent a second graph.")
     data = _rewrite_schema_ids(json.loads(ARTICLE_SCHEMA.read_text(encoding="utf-8")))
     # Ensure approved X handle is in Person sameAs after cutover.
     graph = data.get("@graph", [data])
@@ -110,9 +111,8 @@ NAV = {
         ("/ar/articles/", "المقالات"),
         ("/ar/daily/", "النشرة"),
         ("/ar/research/", "البحث العميق"),
-        ("/ar/work/", "أعمال ودراسات"),
         ("/ar/prompt-engineering/", "هندسة الأوامر"),
-        ("/ar/self-development/", "تطوير الذات"),
+        ("/ar/self-development/", "تطوير الذات والأعمال"),
     ],
     "en": [
         ("/", "Home"),
@@ -120,9 +120,8 @@ NAV = {
         ("/books/", "Books"),
         ("/articles/", "Articles"),
         ("/research/", "Deep research"),
-        ("/work/", "Work & studies"),
         ("/prompt-engineering/", "هندسة الأوامر"),
-        ("/self-development/", "Self-development"),
+        ("/self-development/", "Self-development & work"),
     ],
 }
 
@@ -134,7 +133,6 @@ PAIRS = {
     "book3": ("/ar/books/from-matrix-to-faith/", "/books/from-matrix-to-faith/"),
     "ask": ("/ar/ask-and-solve/", "/ask-and-solve/"),
     "research": ("/ar/research/", "/research/"),
-    "work": ("/ar/work/", "/work/"),
     "media": ("/ar/media/", "/media/"),
     "videos": ("/ar/videos/", "/videos/"),
     "articles": ("/ar/articles/", "/articles/"),
@@ -330,7 +328,6 @@ def path_cards(lang: str) -> str:
             ("خدمة", "تطوير الذات كتعديل سلوكي", "ابعت سؤالًا وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.", "ابعت سؤال", "/ar/self-development/", False),
             ("هندسة الأوامر", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع «خريطتي الذهبية».", "ادخل المسار", "/ar/prompt-engineering/", False),
             ("بحث", "مساحة البحث العميق والأبحاث", "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.", "ادخل المساحة", "/ar/research/", False),
-            ("أعمال", "أعمال ودراسات", "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي.", "ادخل المساحة", "/ar/work/", False),
         ]
     else:
         cards = [
@@ -340,7 +337,6 @@ def path_cards(lang: str) -> str:
             ("A service", "Self-development as behavior modification", "Send a question and get in touch by message. Not therapy, and not a treatment claim.", "Send a question", "/self-development/", False),
             ("Prompt engineering", "هندسة الأوامر", "Tied to Science and Magic and to «خريطتي الذهبية».", "Enter this path", "/prompt-engineering/", False),
             ("Research", "Deep research & research", "Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.", "Enter this space", "/research/", False),
-            ("Work", "Work & studies", "The project and business side: B.Top, and marketing analytics and digital setup.", "Enter this space", "/work/", False),
         ]
     out = []
     for tag, title, blurb, go, href, ext in cards:
@@ -401,7 +397,6 @@ def buy_buttons() -> str:
         <a class="btn btn-ghost" href="https://payhip.com/b/Xio2e">Payhip</a>
         <a class="btn btn-ghost" href="https://www.amazon.com/author/akramghander">Amazon author page</a>
       </div>
-      <p class="pending">The preferred Amazon storefront / buy-link is still to be confirmed. The ASIN links above are listed as working identifiers, not as a final storefront choice.</p>
     """
 
 
@@ -410,21 +405,19 @@ def book_viewer(lang: str) -> str:
         title = "تصفّح صفحة من الكتاب"
         intro = (
             "اختار الكتاب، وبعدين رقم الصفحة، والصورة تفتح هنا. "
-            "الصور الحالية placeholders مؤشّرة بوضوح — مش صفحات حقيقية من الكتاب. "
-            "في انتظار تأكيد الصفحات المسموح بعرضها."
+            "الصور الحالية placeholders مؤشّرة بوضوح — مش صفحات حقيقية من الكتاب."
         )
         book_l, page_l = "الكتاب", "رقم الصفحة"
-        cap = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب. في انتظار موافقة أكرم على الصفحات المسموح بعرضها."
+        cap = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب."
         alt_t = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب"
     else:
         title = "Open a book page"
         intro = (
             "Pick a book, then a page number, and that page’s image opens here. "
-            "The images below are clearly marked placeholders — not real pages from the book. "
-            "Real page images will be added after Akram confirms which pages may be shown."
+            "The images below are clearly marked placeholders — not real pages from the book."
         )
         book_l, page_l = "Book", "Page number"
-        cap = "Placeholder for page {n} — not a real book page. Pending Akram’s approval of which pages may be shown."
+        cap = "Placeholder for page {n} — not a real book page."
         alt_t = "Placeholder for page {n} — not a real book page"
     return f"""
       <div class="viewer" data-placeholder="true">
@@ -515,6 +508,43 @@ def anomaly_article(lang: str) -> str:
       </article>"""
 
 
+def bsm_article(lang: str) -> str:
+    """Between Science and Magic card: same pattern as the Anomaly Files card (page button + buy button)."""
+    if lang == "ar":
+        return f"""
+      <article class="card">
+        <div class="book-grid">
+          <img class="cover" src="/between-science-and-magic/img/cover_ar.webp" alt="غلاف كتاب بين العلم والسحر لأكرم غندر">
+          <div>
+            <span class="badge">متاح الآن</span>
+            <h2>{esc(BOOK_AR)}</h2>
+            <p>{esc(BOOK_EN)}</p>
+            <p>الدليل العملي الأول — بدون أكواد — لبناء وكيلك الكوني الذكي.</p>
+            <div class="btn-row">
+              <a class="btn btn-ink" href="/ar/between-science-and-magic/">صفحة الكتاب</a>
+              <a class="btn btn-gold" href="{BSM_AR_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle بالعربي على أمازون</a>
+            </div>
+          </div>
+        </div>
+      </article>"""
+    return f"""
+      <article class="card">
+        <div class="book-grid">
+          <img class="cover" src="/between-science-and-magic/img/cover_en.webp" alt="Cover of BETWEEN SCIENCE AND MAGIC by Akram Ghander">
+          <div>
+            <span class="badge">Available now</span>
+            <h2>{esc(BOOK_EN)}</h2>
+            <p>{esc(BOOK_AR)}</p>
+            <p>The first practical no-code guide to building your AI Cosmic Agent.</p>
+            <div class="btn-row">
+              <a class="btn btn-ink" href="/between-science-and-magic/">Book page</a>
+              <a class="btn btn-gold" href="{BSM_EN_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle on Amazon</a>
+            </div>
+          </div>
+        </div>
+      </article>"""
+
+
 def books_hub(lang: str) -> str:
     viewer = book_viewer(lang)
     if lang == "ar":
@@ -525,28 +555,13 @@ def books_hub(lang: str) -> str:
       <p class="lede">كتابان متاحان الآن. الكتاب الثالث قريبًا.</p>
     </div></section>
     <section class="section"><div class="wrap">
-      <article class="card">
-        <div class="book-grid">
-          <img class="cover" src="/between-science-and-magic/img/cover_ar.webp" alt="غلاف كتاب بين العلم والسحر لأكرم غندر">
-          <div>
-            <span class="badge">متاح الآن</span>
-            <h2>{esc(BOOK_AR)}</h2>
-            <p>{esc(BOOK_EN)}</p>
-            <p>الدليل العملي الأول — بدون أكواد — لبناء وكيلك الكوني الذكي.</p>
-            <div class="btn-row">
-              <a class="btn btn-ink" href="/ar/between-science-and-magic/">تفاصيل الكتاب</a>
-            </div>
-            {buy_buttons()}
-            {related_media_block("ar", BOOK1_MEDIA, "")}
-          </div>
-        </div>
-      </article>
+      {bsm_article("ar")}
       <div style="margin-top:1rem">{anomaly_article("ar")}</div>
       <div class="cards" style="grid-template-columns:1fr;margin-top:1rem">
         <a class="card soon-card" href="/ar/books/from-matrix-to-faith/">
           <span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span>
           <h3>من الماتريكس للإيمان</h3>
-          <p>مفيش غلاف نهائي ولا روابط شراء لسه. مفيش فيديوهات مؤكدة عن الكتاب اتعرضت هنا.</p>
+          <p>مفيش غلاف نهائي ولا روابط شراء لسه.</p>
         </a>
       </div>
       {viewer}
@@ -559,28 +574,13 @@ def books_hub(lang: str) -> str:
       <p class="lede">Two books are available now. The third is coming soon.</p>
     </div></section>
     <section class="section"><div class="wrap">
-      <article class="card">
-        <div class="book-grid">
-          <img class="cover" src="/between-science-and-magic/img/cover_en.webp" alt="Cover of BETWEEN SCIENCE AND MAGIC by Akram Ghander">
-          <div>
-            <span class="badge">Available now</span>
-            <h2>{esc(BOOK_EN)}</h2>
-            <p>{esc(BOOK_AR)}</p>
-            <p>The first practical no-code guide to building your AI Cosmic Agent.</p>
-            <div class="btn-row">
-              <a class="btn btn-ink" href="/between-science-and-magic/">Book details</a>
-            </div>
-            {buy_buttons()}
-            {related_media_block("en", BOOK1_MEDIA, "")}
-          </div>
-        </div>
-      </article>
+      {bsm_article("en")}
       <div style="margin-top:1rem">{anomaly_article("en")}</div>
       <div class="cards" style="grid-template-columns:1fr;margin-top:1rem">
         <a class="card soon-card" href="/books/from-matrix-to-faith/">
           <span class="badge soon">Coming soon · December 2026</span>
           <h3>From the Matrix to Faith</h3>
-          <p>No final cover and no buy links yet. No confirmed videos about this book are listed yet.</p>
+          <p>No final cover and no buy links yet.</p>
         </a>
       </div>
       {viewer}
@@ -668,7 +668,6 @@ def book3_ar() -> str:
       <p>إنه كتاب لفهم المصفوفة الفيزيائية للحياة، من شواهد كونية وثوابت لا تتغيّر.</p>
       <p>رحلة من التشكيك للتصديق — بمنهج الشاهد المحايد.</p>
       <p>إعادة تشكيل وعيك، وضبط إدراكك للماتريكس.</p>
-      {related_media_block("ar", None, "مفيش فيديوهات مؤكدة عن هذا الكتاب جاهزة للعرض هنا لسه.")}
     </div></section>
     """
 
@@ -684,7 +683,6 @@ def book3_en() -> str:
       <p>A book for understanding the physical matrix of life, through cosmic evidence and constants that do not change.</p>
       <p>A journey from doubt to faith — by the Neutral Witness method.</p>
       <p>A reshaping of awareness, and a recalibration of how you perceive the matrix.</p>
-      {related_media_block("en", None, "No confirmed videos about this book are ready to list here yet.")}
     </div></section>
     """
 
@@ -729,40 +727,12 @@ def paper_card(badge: str, title: str, blurb: str, doi_line: str, href: str) -> 
 
 
 def research_page(lang: str) -> str:
-    fourth_ar = (
-        "ورقة رابعة تظهر في المخطط المستورد للبيانات المنظمة "
-        "(*Subjectively available time*). مش مدرجة كبطاقة بحث عامة هنا إلى أن يؤكد أكرم عرضها."
-    )
-    fourth_en = (
-        "A fourth paper appears in the imported structured-data schema "
-        "(*Subjectively available time*). It is not listed as a public research card here until Akram confirms that it should be shown."
-    )
-    other_ar = "حساب بحثي إضافي (ربما arXiv) مش مدرج إلى أن يتأكد."
-    other_en = "A further research profile (possibly arXiv) is left out until it is confirmed."
     if lang == "ar":
         return f"""
     <section class="page-hero"><div class="wrap">
       <p class="kicker">البحث</p>
       <h1>مساحة البحث العميق والأبحاث</h1>
-      <p class="lede">البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo، مع ORCID وOSF.</p>
-    </div></section>
-    <section class="section"><div class="wrap">
-      <h2>البحث العميق</h2>
-      <p class="intro">المقالات والكتب — كل واحدة بعنوانها ومسارها.</p>
-      <h3>الكتب</h3>
-      <div class="cards">
-        <a class="card" href="/ar/between-science-and-magic/"><span class="badge">متاح الآن</span><h3>{esc(BOOK_AR)}</h3><p>{esc(BOOK_EN)}</p></a>
-        <a class="card" href="/ar/anomaly-files/"><span class="badge">متاح الآن</span><h3>ملفات الخوارق في الماتريكس</h3></a>
-        <a class="card soon-card" href="/ar/books/from-matrix-to-faith/"><span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span><h3>من الماتريكس للإيمان</h3></a>
-      </div>
-      <p><a href="/ar/books/">كل الكتب والشراء ←</a></p>
-      <h3>المقالات</h3>
-      <p class="intro">كل مقال بعنوانه، ورابط مباشر. القائمة الكاملة في صفحة المقالات.</p>
-      <div class="media-list">
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p></article>' for title,u,d in SUBSTACK[:3])}
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p></article>' for title,u,d in MEDIUM[:2])}
-      </div>
-      <p><a href="/ar/articles/">كل المقالات ←</a></p>
+      <p class="lede">الأبحاث: أوراق Zenodo، مع ORCID وOSF. بعدها البحث العميق: المقالات والكتب.</p>
     </div></section>
     <section class="section"><div class="wrap">
       <h2>الأبحاث</h2>
@@ -771,36 +741,37 @@ def research_page(lang: str) -> str:
         {paper_card("NWM v2", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والرصد غير المحسوم، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "إعادة قراءة نقوش صخرية قديمة كسجلات محتملة لظواهر بلازما (Z-pinch)، امتدادًا لفرضية بيرات (2003)، مع اقتراح بُعد سلوكي تكميلي.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "فرضية عمل: هل يحدث اقتران كهرومغناطيسي قابل للقياس بين الشبكات البلورية ونشاط الدماغ، بشروط حساسية الفرد البيولوجية؟", "10.5281/zenodo.22141871", DOI_CR)}
+        <a class="card paper" href="https://doi.org/10.5281/zenodo.22798972"><span class="badge">Preprint</span><h3>Subjectively available time</h3><p>أخذ العيّنات، والمعالجة، والأحداث، والتنبؤ الحركي كقاعدة تسجيل واحدة.</p><p class="doi">10.5281/zenodo.22798972 (النسخة 22798973)</p></a>
       </div>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
         <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
       </div>
     </div></section>
+    <section class="section"><div class="wrap">
+      <h2>البحث العميق</h2>
+      <p class="intro">المقالات والكتب — كل واحدة بعنوانها ومسارها.</p>
+      <h3>المقالات</h3>
+      <p class="intro">كل مقال بعنوانه، ورابط مباشر. القائمة الكاملة في صفحة المقالات.</p>
+      <div class="media-list">
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p></article>' for title,u,d in SUBSTACK[:3])}
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p></article>' for title,u,d in MEDIUM[:2])}
+      </div>
+      <p><a href="/ar/articles/">كل المقالات ←</a></p>
+      <h3>الكتب</h3>
+      <div class="cards">
+        <a class="card" href="/ar/between-science-and-magic/"><span class="badge">متاح الآن</span><h3>{esc(BOOK_AR)}</h3><p>{esc(BOOK_EN)}</p></a>
+        <a class="card" href="/ar/anomaly-files/"><span class="badge">متاح الآن</span><h3>ملفات الخوارق في الماتريكس</h3></a>
+        <a class="card soon-card" href="/ar/books/from-matrix-to-faith/"><span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span><h3>من الماتريكس للإيمان</h3></a>
+      </div>
+      <p><a href="/ar/books/">كل الكتب والشراء ←</a></p>
+    </div></section>
         """
     return f"""
     <section class="page-hero"><div class="wrap">
       <p class="kicker">Research</p>
       <h1>Deep research &amp; research</h1>
-      <p class="lede">Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.</p>
-    </div></section>
-    <section class="section"><div class="wrap">
-      <h2>Deep research</h2>
-      <p class="intro">Articles and books — each with its title and a path to it.</p>
-      <h3>Books</h3>
-      <div class="cards">
-        <a class="card" href="/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
-        <a class="card" href="/anomaly-files/"><span class="badge">Available now</span><h3>Anomaly Files in the Matrix</h3></a>
-        <a class="card soon-card" href="/books/from-matrix-to-faith/"><span class="badge soon">Coming soon · December 2026</span><h3>From the Matrix to Faith</h3></a>
-      </div>
-      <p><a href="/books/">All books and buying ←</a></p>
-      <h3>Articles</h3>
-      <p class="intro">Each article by its title, with a direct link. The full list is on the articles page.</p>
-      <div class="media-list">
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p></article>' for title,u,d in SUBSTACK[:3])}
-        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p></article>' for title,u,d in MEDIUM[:2])}
-      </div>
-      <p><a href="/articles/">All articles ←</a></p>
+      <p class="lede">Research: Zenodo papers, with ORCID and OSF. Then deep research: articles and books.</p>
     </div></section>
     <section class="section"><div class="wrap">
       <h2>Research</h2>
@@ -809,11 +780,30 @@ def research_page(lang: str) -> str:
         {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003), and proposing a complementary behavioral dimension.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "A working hypothesis: can measurable electromagnetic coupling occur between crystal lattices and brain activity, as a function of individual biological sensitivity?", "10.5281/zenodo.22141871", DOI_CR)}
+        <a class="card paper" href="https://doi.org/10.5281/zenodo.22798972"><span class="badge">Preprint</span><h3>Subjectively available time</h3><p>Sampling, processing, events, and motor prediction as one scoring rule.</p><p class="doi">10.5281/zenodo.22798972 (version 22798973)</p></a>
       </div>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
         <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
       </div>
+    </div></section>
+    <section class="section"><div class="wrap">
+      <h2>Deep research</h2>
+      <p class="intro">Articles and books — each with its title and a path to it.</p>
+      <h3>Articles</h3>
+      <p class="intro">Each article by its title, with a direct link. The full list is on the articles page.</p>
+      <div class="media-list">
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Substack · {esc(d)}</p></article>' for title,u,d in SUBSTACK[:3])}
+        {"".join(f'<article class="media-item"><a class="title-link" href="{esc(u)}">{esc(title)}</a><p class="meta">Medium · {esc(d)}</p></article>' for title,u,d in MEDIUM[:2])}
+      </div>
+      <p><a href="/articles/">All articles ←</a></p>
+      <h3>Books</h3>
+      <div class="cards">
+        <a class="card" href="/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
+        <a class="card" href="/anomaly-files/"><span class="badge">Available now</span><h3>Anomaly Files in the Matrix</h3></a>
+        <a class="card soon-card" href="/books/from-matrix-to-faith/"><span class="badge soon">Coming soon · December 2026</span><h3>From the Matrix to Faith</h3></a>
+      </div>
+      <p><a href="/books/">All books and buying ←</a></p>
     </div></section>
     """
 
@@ -838,7 +828,7 @@ def media_page(lang: str) -> str:
         med_i = "من موجز medium.com/@akramghander5. عنوانان قد يكون الموجز اختصرهما: «Beyond GEO ...»، وعنوان حماية الصوت البشري (حُذف من نهايته «Last…» الظاهرة في الموجز لأن صفحة المقال نفسها رجّعت 403)."
         yt_i = "من موجز قناة @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). العناوين كما ظهرت في الموجز."
         old_i = "مقاطع من سلسلة «مابين العقل والقلب» ومنشورات ٢٠٢٥، مدرجة بعنوانها لأن الموجز أرجعها. لو حابب تشيلها من الصفحة، قول."
-        ig_i = "الروابط من دفتر النشر الرسمي. العنوان المعروض وصف للموضوع مش العنوان الظاهر على المنصة. العناوين الدقيقة لسه ناقصة."
+        ig_i = "روابط منشورات إنستغرام وفيسبوك الرسمية. العناوين وصف للموضوع."
         note = "لو في مقالات أو فيديوهات تانية لازم تظهر هنا، ابعت الرابط والعنوان."
     else:
         h1, lede = "Articles and videos", "Each item is listed by its title, with a direct link to that article or video — not just a platform homepage."
@@ -847,7 +837,7 @@ def media_page(lang: str) -> str:
         med_i = "From the official feed at medium.com/@akramghander5. Two titles may be truncated by the feed: “Beyond GEO ...”, and the human-voice essay (a trailing “Last…” in the RSS title was dropped because the article HTML returned 403)."
         yt_i = "From the official feed for @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). Titles are shown as the feed returned them."
         old_i = "Shorts from the «مابين العقل والقلب» series and other 2025 uploads, listed because they appeared in the channel feed. Say if they should be removed from this page."
-        ig_i = "URLs come from the official publishing journal. The labels describe the topic; they are not confirmed on-platform titles."
+        ig_i = "Links to the official Instagram and Facebook posts. The labels describe the topic."
         note = "If other articles or videos should appear here, send the title and the direct link."
     return f"""
     <section class="page-hero"><div class="wrap">
@@ -860,7 +850,6 @@ def media_page(lang: str) -> str:
       {media_group(yt_h, yt_i, YOUTUBE_2026, "YouTube")}
       {media_group(yt_old, old_i, YOUTUBE_2025, "YouTube")}
       {media_group(ig_h, ig_i, REELS, "Reel")}
-      <p class="pending">{esc(note)}</p>
     </div></section>
     """
 
@@ -903,14 +892,14 @@ def videos_page(lang: str) -> str:
         yt_h, yt_old, ig_h = "يوتيوب (٢٠٢٦)", "مقاطع أقدم (٢٠٢٥)", "إنستغرام وفيسبوك"
         yt_i = "من موجز قناة @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). العناوين كما ظهرت في الموجز."
         old_i = "مقاطع من سلسلة «مابين العقل والقلب» ومنشورات ٢٠٢٥، مدرجة بعنوانها لأن الموجز أرجعها. لو حابب تشيلها من الصفحة، قول."
-        ig_i = "الروابط من دفتر النشر الرسمي. العنوان المعروض وصف للموضوع مش العنوان الظاهر على المنصة. العناوين الدقيقة لسه ناقصة."
+        ig_i = "روابط منشورات إنستغرام وفيسبوك الرسمية. العناوين وصف للموضوع."
         note = "لو في فيديوهات تانية لازم تظهر هنا، ابعت العنوان والرابط المباشر."
     else:
         h1, lede = "مهندس الوعي", "The videos section: each video is listed by its title, with a direct link, not just the channel homepage."
         yt_h, yt_old, ig_h = "YouTube (2026)", "Earlier shorts (2025)", "Instagram and Facebook"
         yt_i = "From the official feed for @AkramGhander (UC-IrWgP_H4uIncQBGxamHpQ). Titles are shown as the feed returned them."
         old_i = "Shorts from the «مابين العقل والقلب» series and other 2025 uploads, listed because they appeared in the channel feed. Say if they should be removed from this page."
-        ig_i = "URLs come from the official publishing journal. The labels describe the topic; they are not confirmed on-platform titles."
+        ig_i = "Links to the official Instagram and Facebook posts. The labels describe the topic."
         note = "If other videos should appear here, send the title and the direct link."
     return f"""
     <section class="page-hero"><div class="wrap">
@@ -921,7 +910,6 @@ def videos_page(lang: str) -> str:
       {media_group(yt_h, yt_i, YOUTUBE_2026, "YouTube")}
       {media_group(yt_old, old_i, YOUTUBE_2025, "YouTube")}
       {media_group(ig_h, ig_i, REELS, "Reel")}
-      <p class="pending">{esc(note)}</p>
     </div></section>
     """
 
@@ -945,7 +933,6 @@ def articles_page(lang: str) -> str:
     <section class="section"><div class="wrap">
       {media_group("Substack", sub_i, SUBSTACK, "Substack")}
       {media_group("Medium", med_i, MEDIUM, "Medium")}
-      <p class="pending">{esc(note)}</p>
     </div></section>
     """
 
@@ -978,10 +965,9 @@ def self_page(lang: str) -> str:
         <a class="btn btn-ink" href="mailto:{email}">البريد — {email}</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/akramghander">Instagram</a>
         <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook — مهندس الوعي</a>
-        <span class="btn btn-ghost is-pending" aria-disabled="true">WhatsApp — الرقم لسه مش متأكد</span>
       </div>
-      <p class="pending">زر واتساب ظاهر كعنصر مؤقت إلى أن يوفّر أكرم الرقم. مفيش رقم منشور هنا.</p>
     </div></section>
+    {work_section("ar")}
         """
     return f"""
     <section class="page-hero"><div class="wrap">
@@ -1008,24 +994,21 @@ def self_page(lang: str) -> str:
         <a class="btn btn-ink" href="mailto:{email}">Email — {email}</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/akramghander">Instagram</a>
         <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook — مهندس الوعي</a>
-        <span class="btn btn-ghost is-pending" aria-disabled="true">WhatsApp — number to be confirmed</span>
       </div>
-      <p class="pending">The WhatsApp button is a placeholder until Akram provides a number. No number is published here.</p>
     </div></section>
+    {work_section("en")}
     """
 
 
 
-def work_page(lang: str) -> str:
-    """Project/business side of the hub — not a marketing landing page."""
+def work_section(lang: str) -> str:
+    """Project/business side (previous works). Rendered at the END of the merged self-development page (id="work")."""
     if lang == "ar":
         return f"""
-    <section class="page-hero"><div class="wrap">
+    <section class="section" id="work"><div class="wrap">
       <p class="kicker">جانب المشاريع والأعمال</p>
-      <h1>أعمال ودراسات</h1>
-      <p class="lede">أكرم غندر باحث أكاديمي وكاتب وصاحب مشاريع وأعمال. الصفحة دي بتعرض الجانب ده من شغله، من غير ما تحوّل الموقع لصفحة تسويق.</p>
-    </div></section>
-    <section class="section"><div class="wrap">
+      <h2>أعمال ودراسات</h2>
+      <p class="intro">أكرم غندر باحث أكاديمي وكاتب وصاحب مشاريع وأعمال. الجزء ده بيعرض الجانب ده من شغله، من غير ما يحوّل الموقع لصفحة تسويق.</p>
       <div class="work-grid">
         <article class="btop-brand-card">
           <p class="btop-label">B.Top</p>
@@ -1041,14 +1024,12 @@ def work_page(lang: str) -> str:
         </aside>
       </div>
     </div></section>
-        """
+    """
     return f"""
-    <section class="page-hero"><div class="wrap">
+    <section class="section" id="work"><div class="wrap">
       <p class="kicker">The project and business side</p>
-      <h1>Work &amp; studies</h1>
-      <p class="lede">Akram Ghander is an academic researcher, an author, and a project and business man. This page shows that side of his work, without turning this site into a marketing page.</p>
-    </div></section>
-    <section class="section"><div class="wrap">
+      <h2>Work &amp; studies</h2>
+      <p class="intro">Akram Ghander is an academic researcher, an author, and a project and business man. This part shows that side of his work, without turning this site into a marketing page.</p>
       <div class="work-grid">
         <article class="btop-brand-card">
           <p class="btop-label">B.Top</p>
@@ -1104,7 +1085,7 @@ def links_page(lang: str) -> str:
     """
 
 
-def redirect_page(to: str, label: str) -> str:
+def redirect_page(to: str, label: str, canonical: str | None = None) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1112,7 +1093,7 @@ def redirect_page(to: str, label: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>Redirecting…</title>
-  <link rel="canonical" href="{ORIGIN}{to}">
+  <link rel="canonical" href="{ORIGIN}{canonical or to}">
   <meta http-equiv="refresh" content="0; url={to}">
 </head>
 <body style="font-family:Outfit,Cairo,sans-serif;background:#f7f3eb;color:#1c2430;padding:2rem;text-align:center">
@@ -1132,7 +1113,7 @@ HAND_MAINTAINED_LANDINGS = {
 
 # Hand-maintained newsletter trees (Arabic only). build.py must never write inside them; the pages,
 # posts.json, issues.json and the uploader's posts live there. Also never touched: /feed.xml.
-HAND_MAINTAINED_TREES = ("ar/daily/", "ar/weekly/")
+HAND_MAINTAINED_TREES = ("ar/daily/", "ar/weekly/", "ar/glossary/")
 NEWSLETTER_SITEMAP_STATIC = ("/ar/daily/", "/ar/weekly/")
 
 
@@ -1177,12 +1158,6 @@ def build() -> None:
         ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث — أكرم غندر",
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
-        ("/work/", "en", "work", "/work/", "Work & studies — Akram Ghander",
-         "The project and business side: B.Top, and marketing analytics and digital setup.",
-         work_page("en"), None),
-        ("/ar/work/", "ar", "work", "/ar/work/", "أعمال ودراسات — أكرم غندر",
-         "جانب المشاريع والأعمال: B.Top، وتحليلات تسويقية وإعداد رقمي.",
-         work_page("ar"), None),
         ("/media/", "en", "media", "/articles/", "Articles and videos — Akram Ghander",
          "Substack, Medium, and YouTube pieces listed by title with direct links.",
          media_page("en"), None),
@@ -1208,10 +1183,10 @@ def build() -> None:
          "هندسة الأوامر كما وردت في كتاب بين العلم والسحر، ونظام خريطتي الذهبية المسجّل في أكتوبر ٢٠٢٥.",
          prompts_page("ar"), None),
         ("/self-development/", "en", "self", "/self-development/", "Self-development as behavior modification — Akram Ghander",
-         "A behavior-modification service: send a question and get in touch by message. Not therapy or treatment.",
+         "A behavior-modification service: send a question and get in touch by message. Not therapy or treatment. Followed by work and studies (B.Top).",
          self_page("en"), "/assets/js/question-form.js"),
         ("/ar/self-development/", "ar", "self", "/ar/self-development/", "تطوير الذات كتعديل سلوكي — أكرم غندر",
-         "خدمة تعديل سلوكي: ابعت سؤال وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.",
+         "خدمة تعديل سلوكي: ابعت سؤال وتواصل بالرسائل. مش علاج ومش ادعاء معالجة. وبعدها أعمال ودراسات (B.Top).",
          self_page("ar"), "/assets/js/question-form.js"),
         ("/links/", "en", "links", "/links/", "Official links — Akram Ghander | مهندس الوعي",
          "Official profiles and research identifiers for Akram Ghander (مهندس الوعي).",
@@ -1245,6 +1220,9 @@ def build() -> None:
         ("/en/from-matrix-to-faith/", "/books/from-matrix-to-faith/", "From the Matrix to Faith"),
         ("/en/research/", "/research/", "Research"),
         ("/en/media/", "/media/", "Articles and videos"),
+        ("/work/", "/self-development/#work", "Work & studies (now part of Self-development & work)"),
+        ("/ar/work/", "/ar/self-development/#work", "أعمال ودراسات (جزء من تطوير الذات والأعمال)"),
+        ("/en/work/", "/self-development/#work", "Work & studies (now part of Self-development & work)"),
         ("/ask-and-solve/", "/self-development/", "Self-development as behavior modification"),
         ("/ar/ask-and-solve/", "/ar/self-development/", "تطوير الذات كتعديل سلوكي"),
         ("/en/ask-and-solve/", "/self-development/", "Self-development as behavior modification"),
@@ -1252,7 +1230,7 @@ def build() -> None:
         ("/home/", "/", "Home"),
     ]
     for src, dest, label in redirects:
-        write_page(src, redirect_page(dest, label))
+        write_page(src, redirect_page(dest, label, dest.split("#")[0]))
 
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: " + ORIGIN + "/sitemap.xml\n", encoding="utf-8")
     url_blocks = []
@@ -1281,7 +1259,8 @@ def build() -> None:
             ORIGIN + p,
             f"  <url>\n    <loc>{ORIGIN}{p}</loc>\n    <changefreq>daily</changefreq>\n  </url>",
         )
-    url_blocks.extend(kept[k] for k in sorted(kept, key=lambda u: (u not in [ORIGIN + p for p in NEWSLETTER_SITEMAP_STATIC], u)))
+    # Keep the existing file order (uploader appends new issues); static section roots go first only if new.
+    url_blocks.extend(kept.values())
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
