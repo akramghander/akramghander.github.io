@@ -1096,7 +1096,7 @@ def redirect_page(to: str, label: str, canonical: str | None = None) -> str:
   <link rel="canonical" href="{ORIGIN}{canonical or to}">
   <meta http-equiv="refresh" content="0; url={to}">
 </head>
-<body style="font-family:Outfit,Cairo,sans-serif;background:#f7f3eb;color:#1c2430;padding:2rem;text-align:center">
+<body style="font-family:Outfit,Cairo,sans-serif;background:#f1f6fb;color:#1c2430;padding:2rem;text-align:center">
   <p><a href="{to}">{esc(label)}</a></p>
 </body>
 </html>
