@@ -869,6 +869,17 @@ def prompts_page(lang: str) -> str:
         <a class="btn btn-gold" href="/ar/between-science-and-magic/">كتاب بين العلم والسحر</a>
       </div>
     </div></section>
+    <section class="section" id="three-lines"><div class="wrap prose">
+      <h2>قاعدة الـ3 سطور</h2>
+      <p>3 سطور بتتحط في البرومبت.</p>
+      <p>كل جملة تتعلّم بنوع مصدرها.</p>
+      <p>ويتكتب المصدر ده ما بيقولش إيه.</p>
+      <p>والحكم النهائي يفضل للقارئ.</p>
+      <p>الفايدة: تقدر ترجع لأصل كل جملة.</p>
+      <p>مش معناها إن الإجابة بقت أدق لوحدها.</p>
+      <p class="featured-in">اتذكرت في: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a></p>
+      <!-- reddit-post-link: add the r/PromptEngineering post link here when confirmed -->
+    </div></section>
         """
     return f"""
     <section class="page-hero"><div class="wrap">
@@ -882,6 +893,17 @@ def prompts_page(lang: str) -> str:
       <div class="btn-row">
         <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
       </div>
+    </div></section>
+    <section class="section" id="three-lines"><div class="wrap prose">
+      <h2>The 3-line rule</h2>
+      <p>Three lines added to a prompt.</p>
+      <p>Every claim is labeled with its type of support.</p>
+      <p>Each source's limits are stated.</p>
+      <p>The final judgement stays with the reader.</p>
+      <p>The gain: you can trace each claim back.</p>
+      <p>It does not make answers more accurate by itself.</p>
+      <p class="featured-in">Featured in: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></p>
+      <!-- reddit-post-link: add the r/PromptEngineering post link here when confirmed -->
     </div></section>
     """
 
