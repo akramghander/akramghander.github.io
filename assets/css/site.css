@@ -896,3 +896,72 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .icon-links { display: inline-flex; gap: 0.4rem; flex: none; }
 .icon-links a { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); color: var(--petrol, #0f4c5c); text-decoration: none; }
 .icon-links a:hover, .icon-links a:focus-visible { background: var(--petrol, #0f4c5c); color: #fff; }
+
+/* ===== Consciousness lines (V2, chosen 11 Dec 2026) =====
+   Decorative only: site palette unchanged; olive + blue-grey lines with a small gold dot.
+   Hero SVG is inline in build.py (home_page); card rings are a CSS background (no extra markup). */
+:root {
+  --cl-ol1: #3d4a2a;
+  --cl-ol2: #55663a;
+  --cl-ol3: #4a4a26;
+  --cl-blue: #7d93a8;
+  --cl-gold: #b08d3c;
+  --cl-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none'%3E%3Ccircle cx='100' cy='100' r='90' stroke='%233d4a2a' stroke-width='.9' stroke-opacity='.55'/%3E%3Ccircle cx='100' cy='100' r='66' stroke='%237d93a8' stroke-width='1' stroke-opacity='.8' stroke-dasharray='2 6'/%3E%3Ccircle cx='100' cy='100' r='42' stroke='%2355663a' stroke-width='.9' stroke-opacity='.55'/%3E%3Ccircle cx='100' cy='10' r='2.5' fill='%23b08d3c'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+.cl-lines { position: absolute; pointer-events: none; z-index: 0; }
+.cl-lines.cl-rings {
+  width: 760px; height: 760px; inset-inline-end: -200px; top: -150px;
+  opacity: 0.85; transition: opacity 0.8s, filter 0.8s;
+}
+.cl-lines.cl-waves { left: 0; right: 0; width: 100%; height: 300px; top: 300px; opacity: 0.85; }
+.cl-rot { transform-origin: 50% 50%; transform-box: view-box; animation: cl-spin 38s linear infinite; }
+.cl-rot.cl-rev { animation-duration: 52s; animation-direction: reverse; }
+.cl-drift { animation: cl-drift 26s ease-in-out infinite alternate; }
+.cl-drift.cl-d2 { animation-duration: 34s; }
+.cl-dot { animation: cl-pulse 6s ease-in-out infinite; }
+@keyframes cl-spin { to { transform: rotate(360deg); } }
+@keyframes cl-drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+@keyframes cl-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.hero:hover .cl-rings, .hero.lit .cl-rings {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cl-blue) 60%, transparent));
+}
+
+/* Card corner rings + lift/glow (home path cards and linked cards site-wide) */
+.path-card, .cards > .card { position: relative; overflow: hidden; }
+.path-card > *, .cards > .card > * { position: relative; z-index: 1; }
+.path-card::after, .cards > .card::after {
+  content: "";
+  position: absolute;
+  width: 190px; height: 190px;
+  inset-inline-end: -60px; bottom: -70px;
+  background: var(--cl-ring) center / contain no-repeat;
+  opacity: 0.38;
+  pointer-events: none;
+  z-index: 0;
+  animation: cl-spin 38s linear infinite;
+  transition: opacity 0.45s, filter 0.45s, scale 1.2s ease;
+}
+.path-card, a.card {
+  transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.path-card:hover, .path-card.lit, a.card:hover, a.card.lit {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--petrol) 35%, var(--line));
+  box-shadow: 0 12px 32px rgba(15, 76, 92, 0.10), 0 0 0 3px color-mix(in srgb, var(--cl-blue) 22%, transparent);
+}
+.path-card:hover::after, .path-card.lit::after, a.card:hover::after, a.card.lit::after {
+  opacity: 0.75;
+  scale: 1.06;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cl-blue) 70%, transparent));
+}
+@media (max-width: 860px) {
+  .cl-lines.cl-rings { width: 460px; height: 460px; inset-inline-end: -190px; top: -40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-rot, .cl-drift, .cl-dot, .path-card::after, .cards > .card::after { animation: none !important; }
+  .path-card, a.card, .path-card::after, .cards > .card::after, .cl-rings { transition: none !important; }
+  .path-card:hover, .path-card.lit, a.card:hover, a.card.lit { transform: none; }
+}

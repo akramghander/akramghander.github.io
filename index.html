@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/lines.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -194,6 +195,27 @@
   <main id="main">
     
     <section class="hero">
+      <svg class="cl-lines cl-rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <g class="cl-rot" fill="none">
+          <circle cx="200" cy="200" r="190" stroke="#3d4a2a" stroke-width=".9" stroke-opacity=".5"/>
+          <circle cx="200" cy="200" r="150" stroke="#7d93a8" stroke-width=".9" stroke-opacity=".6" stroke-dasharray="2 7"/>
+          <circle cx="200" cy="200" r="112" stroke="#55663a" stroke-width="1" stroke-opacity=".55"/>
+          <circle cx="200" cy="10" r="3.5" fill="#b08d3c" fill-opacity=".7" class="cl-dot"/>
+        </g>
+        <g class="cl-rot cl-rev" fill="none">
+          <circle cx="200" cy="200" r="170" stroke="#7d93a8" stroke-width=".6" stroke-opacity=".5" stroke-dasharray="40 12 4 12"/>
+          <circle cx="200" cy="200" r="76" stroke="#4a4a26" stroke-width="1" stroke-opacity=".55"/>
+          <circle cx="200" cy="200" r="40" stroke="#7d93a8" stroke-width=".7" stroke-opacity=".5" stroke-dasharray="3 5"/>
+          <circle cx="370" cy="200" r="2.5" fill="#7d93a8" fill-opacity=".8" class="cl-dot"/>
+        </g>
+      </svg>
+      <svg class="cl-lines cl-waves" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g fill="none">
+          <path class="cl-drift" d="M-60 140 C 140 80, 300 200, 500 140 S 860 80, 1060 140 S 1300 200, 1300 140" stroke="#3d4a2a" stroke-width=".9" stroke-opacity=".35"/>
+          <path class="cl-drift cl-d2" d="M-60 170 C 160 120, 320 230, 520 170 S 880 110, 1080 170 S 1300 220, 1300 170" stroke="#7d93a8" stroke-width=".8" stroke-opacity=".32"/>
+          <path class="cl-drift" d="M-60 110 C 120 60, 280 160, 480 110 S 840 60, 1040 110 S 1300 160, 1300 110" stroke="#55663a" stroke-width=".7" stroke-opacity=".3"/>
+        </g>
+      </svg>
       <div class="wrap hero-grid">
         <div>
           <p class="kicker">Independent researcher and author</p>
