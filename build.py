@@ -330,48 +330,48 @@ FOOTER_TAG_AR = '<div class="tag" lang="ar" dir="rtl">«اعرف المعلوم�
 FOOTER_TAG_EN = '<div class="tag" lang="en" dir="ltr">“Know where it came from. Weigh what it\'s worth.”</div>'
 
 
+def _media_item(item_id: str) -> dict:
+    return next(i for i in MEDIA["visible"] if i["id"] == item_id)
+
+
 def nwm_example(lang: str) -> str:
-    """Home: one applied NWM example (the 3-line rule). AR lead is Akram's own wording; facts as documented on /prompt-engineering/."""
+    """Home: applied NWM example. The 3 lines are Akram's article title, verbatim from data/media.json."""
     if lang == "ar":
-        return """
+        it = _media_item("substack:ai")
+        lines = it["display_title"].split(" .. ")
+        lines_html = "".join(f"<p>{esc(l)}</p>" for l in lines)
+        return f"""
     <section class="section" id="nwm-example">
       <div class="wrap">
         <h2>مثال تطبيقي: قاعدة الـ3 سطور</h2>
         <p class="intro">منهج الشاهد المحايد (NWM) في استخدام يومي مع الذكاء الاصطناعي.</p>
         <div class="cards nwm-example"><article class="card">
-          <p class="nwm-lead">«عايزين نحقن 3 سطور: اختم، والمصدر، وارسم الحافة»</p>
-          <ol class="nwm-steps">
-            <li><strong>اختم:</strong> كل جملة تتعلّم بنوع مصدرها.</li>
-            <li><strong>المصدر:</strong> نقول الجملة جاية منين.</li>
-            <li><strong>ارسم الحافة:</strong> ويتكتب المصدر ده ما بيقولش إيه.</li>
-          </ol>
-          <p>والحكم النهائي يفضل للقارئ.</p>
+          <div class="nwm-lines">{lines_html}</div>
+          <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">اقرأ المقال على Substack</a></p>
           <p>في تجربة على Claude، الجمل المعلَّمة بمصدرها طلعت من 0% لحوالي 90–100%.</p>
           <p><strong>المكسب: تقدر تعرف كل جملة جاية منين.</strong></p>
           <p>مش معناها إن الإجابة بقت أدق لوحدها.</p>
-          <p>نشرتها على <a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">r/PromptEngineering</a>، واتذكرت في <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a>.</p>
+          <p>المصدر: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a>.</p>
           <p><a class="go" href="/ar/prompt-engineering/#three-lines">التفاصيل في صفحة هندسة الأوامر →</a></p>
           <p class="nwm-stamp" aria-hidden="true">أرشيف NWM</p>
         </article></div>
       </div>
     </section>"""
-    return """
+    it = _media_item("medium:tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7")
+    lines = [l if l.endswith(".") else l + "." for l in it["display_title"].split(". ")]
+    lines_html = "".join(f"<p>{esc(l)}</p>" for l in lines)
+    return f"""
     <section class="section" id="nwm-example">
       <div class="wrap">
         <h2>An applied example: the 3-line rule</h2>
         <p class="intro">The Neutral Witness Methodology (NWM) in everyday use with AI.</p>
         <div class="cards nwm-example"><article class="card">
-          <p class="nwm-lead">“Inject 3 lines: Stamp, Source, Draw the edge.”</p>
-          <ol class="nwm-steps">
-            <li><strong>Stamp:</strong> every claim is labeled with its type of support.</li>
-            <li><strong>Source:</strong> name where the claim comes from.</li>
-            <li><strong>Draw the edge:</strong> state the source's limits, what it does not say.</li>
-          </ol>
-          <p>The final judgement stays with the reader.</p>
+          <div class="nwm-lines">{lines_html}</div>
+          <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">Read the article on Medium</a></p>
           <p>In a Claude pilot, labeled claims rose from 0% to about 90–100%.</p>
           <p><strong>The gain: you can see where each claim comes from.</strong></p>
           <p>It does not make answers more accurate by itself.</p>
-          <p>Shared on <a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">r/PromptEngineering</a> and featured in <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a>.</p>
+          <p>Source: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a>.</p>
           <p><a class="go" href="/prompt-engineering/#three-lines">Details on the prompt engineering page →</a></p>
           <p class="nwm-stamp" aria-hidden="true"><bdi lang="ar" dir="rtl">أرشيف NWM</bdi></p>
         </article></div>
@@ -513,8 +513,8 @@ def home_page(lang: str) -> str:
         <p class="intro">{esc(choose_intro)}</p>
         {path_cards(lang)}
       </div>
-    </section>
-    """  # nwm_example(lang) ON HOLD: waiting for Akram's exact 3 lines (do not render until approved)
+    </section>{nwm_example(lang)}
+    """
 
 
 def buy_buttons() -> str:

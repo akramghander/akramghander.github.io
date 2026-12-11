@@ -980,3 +980,5 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
   border: 1.5px solid #b08d3c; border-radius: 999px; color: #8a6d2c !important;
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; transform: rotate(-3deg); opacity: 0.85;
 }
+.nwm-example .nwm-lines { margin: 0 0 0.9rem; padding-inline-start: 0.9rem; border-inline-start: 3px solid #b08d3c; }
+.nwm-example .nwm-lines p { margin: 0 0 0.2rem !important; font-weight: 700; font-size: 1.2rem; color: var(--ink) !important; line-height: 1.6; }
