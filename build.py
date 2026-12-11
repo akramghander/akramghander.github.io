@@ -43,6 +43,9 @@ DOI_NWM = "https://doi.org/10.5281/zenodo.23126628"
 DOI_NWM_CONCEPT = "https://doi.org/10.5281/zenodo.22133791"
 DOI_SPACE = "https://doi.org/10.5281/zenodo.24474058"
 DOI_CR = "https://doi.org/10.5281/zenodo.22141871"
+DOI_CR_CONCEPT = "https://doi.org/10.5281/zenodo.21105529"
+DOI_CR_AR = "https://doi.org/10.5281/zenodo.21129204"  # Arabic version (concept DOI; version 21129205)
+CR_AR_TITLE = "الرنين المشروط: التقرين الكهرومغناطيسي الدقيق بين الشبكات البلورية والموجات الدماغية كدالة في الحساسية البيولوجية الفردية"
 OSF = "https://osf.io/gjxq2"
 BTOP = "https://btop-ads-coder.github.io/"
 BTOP_AR = "https://btop-ads-coder.github.io/ar/"  # confirmed HTTP 200
@@ -871,6 +874,7 @@ def research_page(lang: str) -> str:
         {paper_card("NWM v2", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والرصد غير المحسوم، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "إعادة قراءة نقوش صخرية قديمة كسجلات محتملة لظواهر بلازما (Z-pinch)، امتدادًا لفرضية بيرات (2003)، مع اقتراح بُعد سلوكي تكميلي.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "فرضية عمل: هل يحدث اقتران كهرومغناطيسي قابل للقياس بين الشبكات البلورية ونشاط الدماغ، بشروط حساسية الفرد البيولوجية؟", "10.5281/zenodo.22141871", DOI_CR)}
+        {paper_card("النسخة العربية", CR_AR_TITLE, "النسخة العربية من ورقة Conditional Resonance. نسخة أولية (preprint) على Zenodo، نُشرت في 2 يوليو 2026.", "10.5281/zenodo.21129204 (النسخة 21129205)", DOI_CR_AR)}
         <a class="card paper" href="https://doi.org/10.5281/zenodo.22798972"><span class="badge">Preprint</span><h3>Subjectively available time</h3><p>أخذ العيّنات، والمعالجة، والأحداث، والتنبؤ الحركي كقاعدة تسجيل واحدة.</p><p class="doi">10.5281/zenodo.22798972 (النسخة 22798973)</p></a>
       </div>
       <div class="btn-row">
@@ -912,6 +916,7 @@ def research_page(lang: str) -> str:
         {paper_card("v2", "Conditional Resonance", "A working hypothesis: can measurable electromagnetic coupling occur between crystal lattices and brain activity, as a function of individual biological sensitivity?", "10.5281/zenodo.22141871", DOI_CR)}
         <a class="card paper" href="https://doi.org/10.5281/zenodo.22798972"><span class="badge">Preprint</span><h3>Subjectively available time</h3><p>Sampling, processing, events, and motor prediction as one scoring rule.</p><p class="doi">10.5281/zenodo.22798972 (version 22798973)</p></a>
       </div>
+      <p class="intro">Conditional Resonance, Arabic version: <a href="{DOI_CR_AR}">10.5281/zenodo.21129204</a></p>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
         <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
@@ -1384,6 +1389,7 @@ def links_page(lang: str) -> str:
         ("DOI الجامع لمنهج الشاهد المحايد" if ar else "NWM concept DOI", DOI_NWM_CONCEPT),
         ("DOI ورقة طقس الفضاء (الإصدار 4)" if ar else "Space Weather v4 DOI", DOI_SPACE),
         ("DOI ورقة الرنين المشروط (الإصدار 2)" if ar else "Conditional Resonance v2 DOI", DOI_CR),
+        ("DOI ورقة الرنين المشروط (النسخة العربية)" if ar else "Conditional Resonance, Arabic version DOI", DOI_CR_AR),
         ("صفحة المؤلف على Amazon" if ar else "Amazon Author", "https://www.amazon.com/author/akramghander"),
         ("Goodreads", "https://www.goodreads.com/author/show/70128597.Akram_Ghander"),
         ("Substack", "https://akramghander.substack.com/"),
@@ -1618,8 +1624,20 @@ _PAGE_LD = {
     "/links/": _page_node("WebPage", "/links/", "Official links", "en"),
     "/ar/links/": _page_node("WebPage", "/ar/links/", "الروابط الرسمية", "ar"),
 }
+# Arabic Conditional Resonance paper: page-level only, on the two research pages.
+CR_AR_LD = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": DOI_CR_AR, "name": CR_AR_TITLE,
+            "inLanguage": "ar", "datePublished": "2026-07-02", "url": DOI_CR_AR,
+            "sameAs": [DOI_CR_AR, "https://doi.org/10.5281/zenodo.21129205"],
+            "author": {"@id": PERSON_ID}, "publisher": {"@type": "Organization", "name": "Zenodo"},
+            "translationOfWork": {"@id": DOI_CR_CONCEPT}}
+CR_EN_TRANSLATION_LD = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": DOI_CR_CONCEPT,
+                        "workTranslation": {"@id": DOI_CR_AR}}
+for _p in ("/research/", "/ar/research/"):
+    _PAGE_LD[_p]["hasPart"] = _PAPER_REFS + [{"@id": DOI_CR_AR}]
 for _p, _ld in _PAGE_LD.items():
     PAGE_EXTRA_HEAD[_p] = PAGE_EXTRA_HEAD.get(_p, "") + _ld_script(_ld)
+for _p in ("/research/", "/ar/research/"):
+    PAGE_EXTRA_HEAD[_p] += _ld_script(CR_AR_LD) + _ld_script(CR_EN_TRANSLATION_LD)
 PAGE_EXTRA_HEAD["/books/from-matrix-to-faith/"] = _ld_script(BOOK3_LD["en"])
 PAGE_EXTRA_HEAD["/ar/books/from-matrix-to-faith/"] = _ld_script(BOOK3_LD["ar"])
 
