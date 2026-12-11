@@ -484,6 +484,9 @@ HERO_LINES_SVG = """<svg class="cl-lines cl-rings" viewBox="0 0 400 400" aria-hi
       </svg>"""
 
 
+INTERVIEW_URL = "https://www.youtube.com/watch?v=0xOn5kWWMTU"
+
+
 def home_page(lang: str) -> str:
     nwm, bio, choose = identity_copy(lang)
     if lang == "ar":
@@ -494,11 +497,44 @@ def home_page(lang: str) -> str:
         kicker = "Independent researcher and author"
         choose_intro = "Choose the path closest to what brought you here. Each card opens that space."
         orcid_l = "ORCID"
-    # Portrait slot stays hidden until a confirmed photo is available.
+    # Author photos: real frames from the Cairo Drama Plus interview (ordinary photo edits only, no AI).
+    if lang == "ar":
+        p_alt = "أكرم غندر، صورة أبيض وأسود من لقائه على قناة كايرو دراما بلس"
+        i_alt = "أكرم غندر في استوديو برنامج «أحلى يوم» على قناة كايرو دراما بلس أثناء اللقاء، وشعار القناة في الركن"
+        i_cap = "من لقائي على كايرو دراما بلس، برنامج «أحلى يوم»"
+    else:
+        p_alt = "Akram Ghander, black-and-white portrait from his interview on Cairo Drama Plus"
+        i_alt = "Akram Ghander in the studio of «Ahla Yom» on Cairo Drama Plus during the interview, with the channel logo in the corner"
+        i_cap = "From my interview on Cairo Drama Plus, «Ahla Yom»"
+    portrait = f"""
+        <figure class="print-figure print-portrait">
+          <div class="print-photo">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/akram/akram-portrait-bw.webp">
+              <img src="/assets/img/akram/akram-portrait-bw.jpg" width="650" height="812" alt="{esc(p_alt)}" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+        </figure>"""
+    interview = f"""
+    <section class="section print-section" id="interview-photo">
+      <div class="wrap">
+        <figure class="print-figure print-landscape">
+          <div class="print-photo">
+            <a href="{INTERVIEW_URL}" target="_blank" rel="noopener noreferrer">
+              <picture>
+                <source type="image/webp" srcset="/assets/img/akram/akram-cairo-drama-interview-bw.webp">
+                <img src="/assets/img/akram/akram-cairo-drama-interview-bw.jpg" width="1215" height="810" alt="{esc(i_alt)}" loading="lazy" decoding="async">
+              </picture>
+            </a>
+          </div>
+          <figcaption><a href="{INTERVIEW_URL}" target="_blank" rel="noopener noreferrer">{esc(i_cap)}</a></figcaption>
+        </figure>
+      </div>
+    </section>"""
     return f"""
     <section class="hero">
       {HERO_LINES_SVG}
-      <div class="wrap hero-grid">
+      <div class="wrap hero-grid has-portrait">
         <div>
           <p class="kicker">{esc(kicker)}</p>
           <h1>Akram Ghander | أكرم غندر</h1>
@@ -511,7 +547,7 @@ def home_page(lang: str) -> str:
             <a class="btn btn-gold" href="{'/ar/books/' if lang=='ar' else '/books/'}">{"الكتب" if lang=='ar' else "Books"}</a>
             <a class="btn btn-ghost" href="{'/ar/research/' if lang=='ar' else '/research/'}">{"الأبحاث" if lang=='ar' else "Research"}</a>
           </div>
-        </div>
+        </div>{portrait}
       </div>
     </section>
     <section class="section" id="paths">
@@ -520,7 +556,7 @@ def home_page(lang: str) -> str:
         <p class="intro">{esc(choose_intro)}</p>
         {path_cards(lang)}
       </div>
-    </section>{nwm_example(lang)}
+    </section>{nwm_example(lang)}{interview}
     """
 
 
