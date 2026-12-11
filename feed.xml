@@ -6,8 +6,17 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:30:00 +0200</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 05:00:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل AEO وGEO حاجة غير SEO؟ .. جوجل قالت لأ، بس عن بحثها هي</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-09/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-09/</guid>
+      <pubDate>Fri, 11 Dec 2026 05:00:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <description>اتنشرت متأخر يوم 11 ديسمبر مكان عدد 9 ديسمبر. دليل جوجل الرسمي بيقول إن AEO وGEO، من وجهة نظر بحث جوجل، هما برضه SEO. بس الدليل عن بحث جوجل بس، ومش بيقول حاجة عن ChatGPT ولا Perplexity.</description>
+    </item>
     <item>
       <title>هل شهب التوأمان (Geminids) نجوم بتقع؟ .. مصدرها كويكب مش مذنب</title>
       <link>https://akramghander.github.io/ar/daily/2026-12-10/</link>
