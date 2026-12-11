@@ -1,5 +1,5 @@
 {
- "_readme": "Source of truth for the media/articles/videos lists. build.py renders pages from this file. scripts/pull_feeds.py only ADDS new items (hidden + needs_review); it never edits existing ones. Curated fields: display_title, topic, featured, featured_group, hidden, expires, lang. An item is hidden when hidden=true, or when expires (YYYY-MM-DD) is earlier than the build date. To publish a new item: set hidden=false and needs_review=false, fix display_title/topic, rebuild.",
+ "_readme": "Source of truth for the media/articles/videos lists. build.py renders pages from this file. scripts/pull_feeds.py only ADDS new items (hidden + needs_review); it never edits existing ones. Curated fields: display_title, topic, featured, featured_group, hidden, expires, lang. An item is hidden when hidden=true, or when expires (YYYY-MM-DD) is earlier than the build date. To publish a new item: set hidden=false and needs_review=false, fix display_title/topic, rebuild. Optional gloss_en / gloss_ar: a short explanatory rendering of a title in the other language, shown as a small line under the original title (gloss_en on English pages for non-English titles, gloss_ar on Arabic pages for non-Arabic titles). Empty (null) by default; a gloss is an editor's note, never Akram's title.",
  "topics": [
   "nwm",
   "ai",
@@ -45,7 +45,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "reel:Dfu4sBbPrsK",
@@ -65,7 +67,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:Vkb94k2lfYc",
@@ -81,7 +85,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "reel:DfrnVUlPMW8",
@@ -101,7 +107,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "reel:Dfk3w4YvAHI",
@@ -121,7 +129,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:38a",
@@ -137,7 +147,9 @@
    "featured_group": "agents",
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:beyond-geo-e33ae9ad708b",
@@ -153,7 +165,9 @@
    "featured_group": "agents",
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7",
@@ -169,7 +183,9 @@
    "featured_group": "nwm-method",
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:ai",
@@ -185,7 +201,9 @@
    "featured_group": "nwm-method",
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:0OrSAywWWE0",
@@ -202,7 +220,9 @@
    "hidden": true,
    "expires": "2026-10-01",
    "needs_review": false,
-   "hidden_reason": "Expired teaser (\"coming soon, first of next October\")"
+   "hidden_reason": "Expired teaser (\"coming soon, first of next October\")",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:c13yXi0o1bg",
@@ -219,7 +239,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "Expired \"coming soon\" teaser"
+   "hidden_reason": "Expired \"coming soon\" teaser",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:the-ai-era-train-is-at-its-current-station-2026-975213446804",
@@ -235,7 +257,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:ai-era",
@@ -251,7 +275,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:2d5",
@@ -267,7 +293,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:how-im-protecting-my-human-voice-as-a-writer-in-the-age-of-ai-while-still-using-it-smartly-last-3bcc58f4c189",
@@ -283,7 +311,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:f32",
@@ -299,7 +329,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:ai-wont-take-your-job-but-someone-using-it-will-e6c224c865a7",
@@ -315,7 +347,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:the-universe-doesnt-do-coincidence-6227760855fa",
@@ -331,7 +365,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:fde",
@@ -347,7 +383,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "substack:the-universe-doesnt-do-coincidence",
@@ -363,7 +401,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "medium:ca35938f6945",
@@ -379,7 +419,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:rdvg8nm0XDs",
@@ -395,7 +437,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:v3Fn4TNIhWU",
@@ -412,7 +456,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "Expired \"coming soon\" teaser"
+   "hidden_reason": "Expired \"coming soon\" teaser",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:jVomXUx6VkE",
@@ -429,7 +475,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "Untitled item (title is only a date)"
+   "hidden_reason": "Untitled item (title is only a date)",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:MKemib-nvFE",
@@ -446,7 +494,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "Untitled / cut-off \"comingsoon\" item"
+   "hidden_reason": "Untitled / cut-off \"comingsoon\" item",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:gfrwiCZ_Nl4",
@@ -462,7 +512,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:cLzmXz8Nir0",
@@ -479,7 +531,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)"
+   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:3MBbsORabvw",
@@ -495,7 +549,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:YAAf30G9J8M",
@@ -512,7 +568,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)"
+   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:K8kozMR7YoI",
@@ -529,7 +587,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)"
+   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)",
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:P5MCfMMvR8s",
@@ -545,7 +605,9 @@
    "featured_group": null,
    "hidden": false,
    "expires": null,
-   "needs_review": false
+   "needs_review": false,
+   "gloss_en": null,
+   "gloss_ar": null
   },
   {
    "id": "youtube:ZTCs7Vba-iE",
@@ -562,7 +624,9 @@
    "hidden": true,
    "expires": null,
    "needs_review": false,
-   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)"
+   "hidden_reason": "2025 clip not kept (only 3 of 7 2025 clips are shown)",
+   "gloss_en": null,
+   "gloss_ar": null
   }
  ]
 }

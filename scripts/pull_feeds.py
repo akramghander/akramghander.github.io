@@ -95,7 +95,7 @@ def main() -> int:
                 "id": iid, "kind": "video" if plat == "YouTube" else "article", "platform": plat,
                 "url": url_clean, "date": date, "lang": "ar" if AR.search(title) else "en",
                 "original_title": title, "display_title": title, "topic": "other",
-                "featured": False, "featured_group": None, "hidden": True, "expires": None, "needs_review": True,
+                "featured": False, "featured_group": None, "hidden": True, "expires": None, "needs_review": True, "gloss_en": None, "gloss_ar": None,
             }
             added.append(entry)
             known_ids.add(iid)

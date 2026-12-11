@@ -903,11 +903,22 @@ def related_tv_line(lang: str) -> str:
             f'TV interview on Cairo Drama Plus</a></p>')
 
 
+# Optional gloss lines from data/media.json (empty by default), keyed by the item's link.
+GLOSS = {(i.get("url") or i.get("urls", {}).get("instagram")): i for i in MEDIA["visible"]}
+
+
+def gloss_line(link: str | None, lang: str) -> str:
+    g = (GLOSS.get(link) or {}).get("gloss_en" if lang == "en" else "gloss_ar")
+    if not g:
+        return ""
+    return f'<p class="meta gloss" lang="{lang}">{esc(g)}</p>'
+
+
 def article_row(title: str, url: str, iso: str, platform: str, lang: str, related: bool = False) -> str:
     rel = related_tv_line(lang) if related else ""
     return (
         f'<article class="media-item"><a class="title-link" href="{esc(url)}">{title_html(title, lang)}</a>'
-        f'<p class="meta"><span class="plat">{esc(platform)}</span>{esc(fmt_date(iso, lang))}</p>{rel}</article>'
+        f'{gloss_line(url, lang)}<p class="meta"><span class="plat">{esc(platform)}</span>{esc(fmt_date(iso, lang))}</p>{rel}</article>'
     )
 
 
@@ -920,13 +931,13 @@ def video_row(title: str, iso: str, lang: str, url: str | None = None, ig: str |
     date = esc(fmt_date(iso, lang))
     if url:
         return (f'<article class="media-item"><a class="title-link" href="{esc(url)}">{title_html(title, lang)}</a>'
-                f'<p class="meta"><span class="plat">YouTube</span>{date}</p></article>')
+                f'{gloss_line(url, lang)}<p class="meta"><span class="plat">YouTube</span>{date}</p></article>')
     ig_l = "Instagram" if lang == "en" else "إنستغرام"
     fb_l = "Facebook" if lang == "en" else "فيسبوك"
     t_plain = title
     return (
         f'<article class="media-item video-row"><div class="video-main"><span class="title-text">{title_html(title, lang)}</span>'
-        f'<p class="meta"><span class="plat">Instagram</span><span class="plat">Facebook</span>{date}</p></div>'
+        f'{gloss_line(ig, lang)}<p class="meta"><span class="plat">Instagram</span><span class="plat">Facebook</span>{date}</p></div>'
         f'<span class="icon-links">'
         f'<a href="{esc(ig)}" target="_blank" rel="noopener" aria-label="{esc(ig_l)}: {esc(t_plain)}" title="{esc(ig_l)}">{ICON_IG}</a>'
         f'<a href="{esc(fb)}" target="_blank" rel="noopener" aria-label="{esc(fb_l)}: {esc(t_plain)}" title="{esc(fb_l)}">{ICON_FB}</a>'
@@ -1445,6 +1456,49 @@ PAGE_EXTRA_HEAD["/ar/articles/"] = _ld_script(TV_INTERVIEW_LD) + _ld_script(item
 PAGE_EXTRA_HEAD["/articles/"] = _ld_script(_TV_LD_EN) + _ld_script(item_list_ld("Articles", ("article",)))
 PAGE_EXTRA_HEAD["/ar/videos/"] = _ld_script(item_list_ld("الفيديوهات", ("video", "reel")))
 PAGE_EXTRA_HEAD["/videos/"] = _ld_script(item_list_ld("Videos", ("video", "reel")))
+
+
+# ---- Page-level JSON-LD nodes (one @id per language page; site-wide graph untouched) ----------------------
+def _page_node(typ: str, path: str, name: str, lang: str, **extra) -> dict:
+    node = {"@context": "https://schema.org", "@type": typ, "@id": f"{ORIGIN}{path}#webpage", "url": f"{ORIGIN}{path}",
+            "name": name, "inLanguage": lang, "about": {"@id": PERSON_ID}}
+    node.update(extra)
+    return node
+
+
+_PAPER_REFS = [{"@id": d} for d in (DOI_NWM, DOI_SPACE, DOI_CR, "https://doi.org/10.5281/zenodo.22798972")]
+BOOK3_LD = {
+    "en": {"@context": "https://schema.org", "@type": "Book", "@id": f"{ORIGIN}/books/from-matrix-to-faith/#book",
+           "name": "From the Matrix to Faith", "alternateName": "من الماتريكس للإيمان",
+           "description": "A book for understanding the physical matrix of life, through cosmic evidence and constants that do not change.",
+           "url": f"{ORIGIN}/books/from-matrix-to-faith/", "author": {"@id": PERSON_ID}},
+    "ar": {"@context": "https://schema.org", "@type": "Book", "@id": f"{ORIGIN}/ar/books/from-matrix-to-faith/#book",
+           "name": "من الماتريكس للإيمان", "alternateName": "From the Matrix to Faith",
+           "description": "إنه كتاب لفهم المصفوفة الفيزيائية للحياة، من شواهد كونية وثوابت لا تتغيّر.",
+           "url": f"{ORIGIN}/ar/books/from-matrix-to-faith/", "author": {"@id": PERSON_ID}},
+}
+_PAGE_LD = {
+    "/": _page_node("WebPage", "/", "Akram Ghander | أكرم غندر", "en", description=SITE_INTRO_EN, mainEntity={"@id": PERSON_ID}),
+    "/ar/": _page_node("WebPage", "/ar/", "أكرم غندر | Akram Ghander", "ar", description=SITE_INTRO_AR, mainEntity={"@id": PERSON_ID}),
+    "/books/": _page_node("CollectionPage", "/books/", "Books", "en", hasPart=[
+        {"@id": f"{ORIGIN}/between-science-and-magic/#book"}, {"@id": f"{ORIGIN}/anomaly-files/#book"},
+        {"@id": BOOK3_LD["en"]["@id"]}]),
+    "/ar/books/": _page_node("CollectionPage", "/ar/books/", "الكتب", "ar", hasPart=[
+        {"@id": f"{ORIGIN}/between-science-and-magic/#book"}, {"@id": f"{ORIGIN}/ar/anomaly-files/#book"},
+        {"@id": BOOK3_LD["ar"]["@id"]}]),
+    "/research/": _page_node("CollectionPage", "/research/", "Deep research & research", "en", hasPart=_PAPER_REFS),
+    "/ar/research/": _page_node("CollectionPage", "/ar/research/", "مساحة البحث العميق والأبحاث", "ar", hasPart=_PAPER_REFS),
+    "/self-development/": _page_node("WebPage", "/self-development/", "Self-development as behavior modification", "en",
+                                     mentions={"@id": DOI_NWM}),
+    "/ar/self-development/": _page_node("WebPage", "/ar/self-development/", "تطوير الذات كتعديل سلوكي", "ar",
+                                        mentions={"@id": DOI_NWM}),
+    "/links/": _page_node("WebPage", "/links/", "Official links", "en"),
+    "/ar/links/": _page_node("WebPage", "/ar/links/", "الروابط الرسمية", "ar"),
+}
+for _p, _ld in _PAGE_LD.items():
+    PAGE_EXTRA_HEAD[_p] = PAGE_EXTRA_HEAD.get(_p, "") + _ld_script(_ld)
+PAGE_EXTRA_HEAD["/books/from-matrix-to-faith/"] = _ld_script(BOOK3_LD["en"])
+PAGE_EXTRA_HEAD["/ar/books/from-matrix-to-faith/"] = _ld_script(BOOK3_LD["ar"])
 
 
 def build() -> None:
