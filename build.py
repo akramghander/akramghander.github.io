@@ -513,8 +513,8 @@ def home_page(lang: str) -> str:
         <p class="intro">{esc(choose_intro)}</p>
         {path_cards(lang)}
       </div>
-    </section>{nwm_example(lang)}
-    """
+    </section>
+    """  # nwm_example(lang) ON HOLD: waiting for Akram's exact 3 lines (do not render until approved)
 
 
 def buy_buttons() -> str:
