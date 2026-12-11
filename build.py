@@ -120,11 +120,11 @@ NAV = {
     ],
     "en": [
         ("/", "Home"),
-        ("/videos/", "مهندس الوعي"),
+        ("/videos/", "Videos"),
         ("/books/", "Books"),
         ("/articles/", "Articles"),
         ("/research/", "Deep research"),
-        ("/prompt-engineering/", "هندسة الأوامر"),
+        ("/prompt-engineering/", "Prompt engineering"),
         ("/self-development/", "Self-development & work"),
     ],
 }
@@ -254,6 +254,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
     btop_footer = (f'        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">B.Top</a>\n'
                    if footer_btop else "")
     feed_label = "النشرة (RSS)" if lang == "ar" else "Newsletter RSS"
+    feed_title = "النشرة | أكرم غندر" if lang == "ar" else "Newsletter (Arabic) | Akram Ghander"
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}" dir="{dir_attr}">
 <head>
@@ -263,7 +264,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canon)}">
-{hreflang_links}  <link rel="alternate" type="application/rss+xml" title="النشرة | أكرم غندر" href="/feed.xml">
+{hreflang_links}  <link rel="alternate" type="application/rss+xml" title="{feed_title}" href="/feed.xml">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="{og_type}">
@@ -308,7 +309,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
       <div class="tag" lang="en" dir="ltr">“You don't need magic. You need a system.”</div>
       <div class="fnav">
         <a href="{brand_href}">{home_l}</a>
-        <a href="{'/ar/videos/' if lang=='ar' else '/videos/'}">مهندس الوعي</a>
+        <a href="{'/ar/videos/' if lang=='ar' else '/videos/'}">{'مهندس الوعي' if lang=='ar' else 'Videos'}</a>
         <a href="{'/ar/links/' if lang=='ar' else '/links/'}">{links_l}</a>
         <a href="https://www.amazon.com/author/akramghander">Amazon</a>
         <a href="{ORCID}">ORCID</a>
@@ -349,11 +350,11 @@ def path_cards(lang: str) -> str:
         ]
     else:
         cards = [
-            ("Videos", "مهندس الوعي", "The videos: each one by its title, with a direct link.", "Watch the videos", "/videos/", False),
+            ("Videos", "Engineer of Consciousness", "The videos: each one by its title, with a direct link.", "Watch the videos", "/videos/", False),
             ("Books", "Books and buying", "Each book with an explanation, buy links, and links down to videos about that book.", "See the books", "/books/", False),
             ("Articles", "Articles", "Each article by its title, with a direct link.", "Read the articles", "/articles/", False),
             ("A service", "Self-development as behavior modification", "Send a question and get in touch by message. Not therapy, and not a treatment claim.", "Send a question", "/self-development/", False),
-            ("Prompt engineering", "هندسة الأوامر", "Tied to Science and Magic and to «خريطتي الذهبية».", "Enter this path", "/prompt-engineering/", False),
+            ("Prompt engineering", "Prompt engineering", "Tied to Science and Magic and to the Golden Map system.", "Enter this path", "/prompt-engineering/", False),
             ("Research", "Deep research & research", "Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.", "Enter this space", "/research/", False),
         ]
     out = []
@@ -635,7 +636,7 @@ def book1_en() -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">Available now</p>
       <h1>{esc(BOOK_EN)}</h1>
-      <p class="lede">{esc(BOOK_AR)}</p>
+      <p class="lede"><bdi lang="ar" dir="rtl">{esc(BOOK_AR)}</bdi></p>
       <p class="note">The first practical guide (no coding required) to building your own AI Cosmic Agent. A practical no-code system merging proven psychology, modern AI, and ancient symbolic tools.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
@@ -690,7 +691,7 @@ def book3_en() -> str:
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>From the Matrix to Faith</h1>
-      <p class="lede">من الماتريكس للإيمان</p>
+      <p class="lede"><bdi lang="ar" dir="rtl">من الماتريكس للإيمان</bdi></p>
       <p class="kicker">Coming soon · December 2026 — no final cover and no buy links yet</p>
     </div></section>
     <section class="section"><div class="wrap prose">
@@ -813,7 +814,7 @@ def research_page(lang: str) -> str:
       <p><a href="/articles/">All articles ←</a></p>
       <h3>Books</h3>
       <div class="cards">
-        <a class="card" href="/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p>{esc(BOOK_AR)}</p></a>
+        <a class="card" href="/between-science-and-magic/"><span class="badge">Available now</span><h3>{esc(BOOK_EN)}</h3><p><bdi lang="ar" dir="rtl">{esc(BOOK_AR)}</bdi></p></a>
         <a class="card" href="/anomaly-files/"><span class="badge">Available now</span><h3>Anomaly Files in the Matrix</h3></a>
         <a class="card soon-card" href="/books/from-matrix-to-faith/"><span class="badge soon">Coming soon · December 2026</span><h3>From the Matrix to Faith</h3></a>
       </div>
@@ -837,24 +838,54 @@ _ARABIC = re.compile(r"[\u0600-\u06FF]")
 _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9’'&.,:?!/()\- ]*[A-Za-z0-9?!.)]|[A-Za-z]")
 
 
+def _script_counts(text: str) -> tuple[int, int]:
+    return len(_ARABIC.findall(text)), len(re.findall(r"[A-Za-z]", text))
+
+
+def mixed_html(text: str, lang: str) -> str:
+    """Escape running text and isolate opposite-script runs with the right lang/dir (no wrapper)."""
+    if lang == "ar":
+        return "".join(f'<bdi dir="ltr" lang="en">{esc(p)}</bdi>' if i % 2 else esc(p)
+                       for i, p in enumerate(_split_latin(text, _LATIN_RUN_NOPAREN)))
+    return "".join(f'<bdi dir="rtl" lang="ar">{esc(p)}</bdi>' if i % 2 else esc(p)
+                   for i, p in enumerate(_split_arabic(text)))
+
+
 def title_html(title: str, lang: str) -> str:
-    """Escape a display title and isolate the opposite-direction text so mixed RTL/LTR titles render in logical order."""
-    if _ARABIC.search(title):
-        if lang == "ar":
-            return "".join(
-                f'<bdi dir="ltr">{esc(part)}</bdi>' if i % 2 else esc(part)
-                for i, part in enumerate(_split_latin(title))
-            )
-        if re.search(r"[A-Za-z]", title):
-            return f'<bdi dir="ltr">{esc(title)}</bdi>'
-        return f'<bdi dir="rtl" lang="ar">{esc(title)}</bdi>'
+    """Escape a display title; its direction follows its dominant script, opposite-script runs are isolated."""
+    ar, la = _script_counts(title)
+    if ar and ar >= la:  # mostly Arabic
+        inner = "".join(f'<bdi dir="ltr" lang="en">{esc(p)}</bdi>' if i % 2 else esc(p)
+                        for i, p in enumerate(_split_latin(title)))
+        return inner if lang == "ar" else f'<bdi dir="rtl" lang="ar">{inner}</bdi>'
+    if ar:  # mostly Latin with Arabic runs
+        inner = "".join(f'<bdi dir="rtl" lang="ar">{esc(p)}</bdi>' if i % 2 else esc(p)
+                        for i, p in enumerate(_split_arabic(title)))
+        return f'<bdi dir="ltr" lang="en">{inner}</bdi>' if lang == "ar" else inner
     return f'<bdi dir="ltr" lang="en">{esc(title)}</bdi>'
 
 
-def _split_latin(text: str) -> list[str]:
+_ARABIC_RUN = re.compile(r"[\u0600-\u06FF][\u0600-\u06FF0-9\u0660-\u0669 ،؛؟]*[\u0600-\u06FF0-9\u0660-\u0669]|[\u0600-\u06FF]")
+
+
+def _split_arabic(text: str) -> list[str]:
+    """Split into [non-Arabic, Arabic, non-Arabic, ...] so Arabic runs can be isolated on EN pages."""
+    out, last = [], 0
+    for m in _ARABIC_RUN.finditer(text):
+        out.append(text[last:m.start()])
+        out.append(m.group(0))
+        last = m.end()
+    out.append(text[last:])
+    return out
+
+
+_LATIN_RUN_NOPAREN = re.compile(r"[A-Za-z][A-Za-z0-9’'&.,:?!/\- @]*[A-Za-z0-9?!.]|[A-Za-z]")
+
+
+def _split_latin(text: str, rx: "re.Pattern[str] | None" = None) -> list[str]:
     """Split into [non-Latin, Latin, non-Latin, ...] so the Latin runs (e.g. "AI Era") can be isolated."""
     out, last = [], 0
-    for m in _LATIN_RUN.finditer(text):
+    for m in (rx or _LATIN_RUN).finditer(text):
         # Do not isolate digits-only or very short bits; only real Latin words.
         out.append(text[last:m.start()])
         out.append(m.group(0))
@@ -962,7 +993,7 @@ def tv_interview_card(lang: str) -> str:
         rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train”: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "TV interview"
-    body = "".join(f"<p>{esc(x)}</p>" for x in lines)
+    body = "".join(f"<p>{mixed_html(x, lang)}</p>" for x in lines)
     return (
         f'<article class="media-item tv-item start-item"><a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
         f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="480" height="360"><span class="tv-play" aria-hidden="true">▶</span></a>'
@@ -1040,12 +1071,12 @@ def prompts_page(lang: str) -> str:
     return f"""
     <section class="page-hero"><div class="wrap">
       <p class="kicker">Prompt engineering, from Science and Magic</p>
-      <h1>هندسة الأوامر</h1>
-      <p class="lede">This path is tied to {esc(BOOK_EN)}, and to the encoding system «خريطتي الذهبية», with no invented claims about how the system works.</p>
+      <h1>Prompt engineering</h1>
+      <p class="lede">This path is tied to {esc(BOOK_EN)}, and to the Golden Map encoding system, with no invented claims about how the system works.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
-      <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result (جودة الأمر تحدد جودة النتيجة), together with symbolic context (هندسة الأوامر والسياق الرمزي).</p>
-      <p>«خريطتي الذهبية» is a golden-map encoding system Akram created in mid-2025 and registered as intellectual property in October 2025. A fuller public description of how the system works is not on this page yet.</p>
+      <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result, together with prompt engineering and symbolic context.</p>
+      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property in October 2025. A fuller public description of how the system works is not on this page yet.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
       </div>
@@ -1063,7 +1094,7 @@ def prompts_page(lang: str) -> str:
       <p class="featured-in">Also cited by: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></p>
       <p>In short: it explains the 3 lines, tested on Claude with 3 science-myth questions.</p>
       <p>It says the gain is traceability, not higher accuracy, and that a label alone does not mean the source was checked.</p>
-      <p>It is the same idea as «الشاهد المحايد» (the Neutral Witness):</p>
+      <p>It is the same idea as the Neutral Witness Methodology (NWM):</p>
       <p>Tag the Source .. Draw the Edge .. Leave the Judgement.</p>
       <p><a href="/ar/daily/">See the witness pages (Arabic)</a></p>
     </div></section>
@@ -1218,18 +1249,19 @@ def work_section(lang: str) -> str:
 
 
 def links_page(lang: str) -> str:
+    ar = lang == "ar"
     items = [
         ("ORCID", ORCID),
-        ("NWM v2 DOI", DOI_NWM),
-        ("NWM concept DOI", DOI_NWM_CONCEPT),
-        ("Space Weather v4 DOI", DOI_SPACE),
-        ("Conditional Resonance v2 DOI", DOI_CR),
-        ("Amazon Author", "https://www.amazon.com/author/akramghander"),
+        ("DOI منهج الشاهد المحايد (الإصدار 2)" if ar else "NWM v2 DOI", DOI_NWM),
+        ("DOI الجامع لمنهج الشاهد المحايد" if ar else "NWM concept DOI", DOI_NWM_CONCEPT),
+        ("DOI ورقة طقس الفضاء (الإصدار 4)" if ar else "Space Weather v4 DOI", DOI_SPACE),
+        ("DOI ورقة الرنين المشروط (الإصدار 2)" if ar else "Conditional Resonance v2 DOI", DOI_CR),
+        ("صفحة المؤلف على Amazon" if ar else "Amazon Author", "https://www.amazon.com/author/akramghander"),
         ("Goodreads", "https://www.goodreads.com/author/show/70128597.Akram_Ghander"),
         ("Substack", "https://akramghander.substack.com/"),
         ("Medium", "https://medium.com/@akramghander5"),
         ("YouTube", "https://www.youtube.com/@AkramGhander"),
-        ("Facebook, مهندس الوعي", "https://www.facebook.com/profile.php?id=61588300691201"),
+        ("Facebook، مهندس الوعي" if ar else "Facebook, مهندس الوعي", "https://www.facebook.com/profile.php?id=61588300691201"),
         ("TikTok", "https://www.tiktok.com/@akram.ghander"),
         ("Instagram", "https://www.instagram.com/akramghander"),
         ("GitHub", "https://github.com/akramghander"),
@@ -1237,14 +1269,20 @@ def links_page(lang: str) -> str:
         ("Linktree", "https://linktr.ee/akramghander5"),
         ("Gumroad", "https://akram4life.gumroad.com/l/sbceco"),
         ("X @AkramGhander3", X_URL),
-        ("Email", "mailto:akramghander5@gmail.com"),
+        ("البريد" if ar else "Email", "mailto:akramghander5@gmail.com"),
     ]
-    links = "".join(f'<a href="{esc(u)}">{esc(n)}</a>' for n, u in items)
-    h = "الروابط الرسمية" if lang == "ar" else "Official links"
+    links = "".join(f'<a href="{esc(u)}">{mixed_html(n, lang)}</a>' for n, u in items)
+    h = "الروابط الرسمية" if ar else "Official links"
+    if ar:
+        lede = ('أكرم غندر | مهندس الوعي | <bdi dir="ltr" lang="en">Akram Ghander</bdi><br>'
+                'باحث مستقل وكاتب، صاحب منهج الشاهد المحايد (NWM)')
+    else:
+        lede = ('Akram Ghander | <bdi lang="ar" dir="rtl">أكرم غندر</bdi> | <bdi lang="ar" dir="rtl">مهندس الوعي</bdi><br>'
+                'Independent researcher and author, founder of the Neutral Witness Methodology (NWM)')
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h)}</h1>
-      <p class="lede">Akram Ghander | أكرم غندر | مهندس الوعي<br>Independent researcher and author, founder of the Neutral Witness Methodology (NWM)</p>
+      <p class="lede">{lede}</p>
     </div></section>
     <section class="section"><div class="wrap">
       <div class="links-list">
@@ -1437,7 +1475,7 @@ def build() -> None:
         ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث — أكرم غندر",
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
-        ("/videos/", "en", "videos", "/videos/", "مهندس الوعي — videos — Akram Ghander",
+        ("/videos/", "en", "videos", "/videos/", "Videos — Akram Ghander (مهندس الوعي)",
          "Short videos by Akram Ghander on YouTube, Instagram and Facebook.",
          videos_page("en"), None),
         ("/ar/videos/", "ar", "videos", "/ar/videos/", "مهندس الوعي — الفيديوهات — أكرم غندر",
@@ -1449,8 +1487,8 @@ def build() -> None:
         ("/ar/articles/", "ar", "articles", "/ar/articles/", "المقالات — أكرم غندر",
          "مقالات أكرم غندر على Substack وMedium، ومعاها مقابلته التلفزيونية على كايرو دراما بلس، مرتبة بالموضوع.",
          articles_page("ar"), None),
-        ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering — خريطتي الذهبية — Akram Ghander",
-         "Prompt engineering as framed in Science and Magic, and the golden-map system registered in October 2025.",
+        ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering — The Golden Map — Akram Ghander",
+         "Prompt engineering as framed in Science and Magic, and the Golden Map system registered in October 2025.",
          prompts_page("en"), None),
         ("/ar/prompt-engineering/", "ar", "prompts", "/ar/prompt-engineering/", "هندسة الأوامر — خريطتي الذهبية — أكرم غندر",
          "هندسة الأوامر كما وردت في كتاب بين العلم والسحر، ونظام خريطتي الذهبية المسجّل في أكتوبر ٢٠٢٥.",
