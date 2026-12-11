@@ -988,3 +988,9 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .nwm-chain dt { min-width: 5.5rem; font-size: 0.88rem; }
 .nwm-chain dd { margin: 0; font-size: 0.92rem; }
 .nwm-chain .edge { border-style: solid; border-color: #b08d3c66; background: #fbf8f1; }
+
+/* AI-made cinematic posters (figure with caption) */
+.poster-figure{margin:0 auto 1.5rem;max-width:420px;text-align:center}
+.poster-figure img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 28px rgba(15,30,50,.18)}
+.poster-figure figcaption{margin-top:.55rem;font-size:.85rem;line-height:1.6;color:var(--muted)}
+@media (max-width:600px){.poster-figure{max-width:100%}}

@@ -678,6 +678,32 @@ def bsm_article(lang: str) -> str:
       </article>"""
 
 
+POSTERS = {
+    # key: (width, height, Arabic work name, English work name) — AI-made cinematic posters, credits cropped off.
+    "knowledge-series": (869, 1200, "«سلسلة المعرفة»", "“The Knowledge Series”"),
+    "between-science-and-magic": (884, 1200, "«بين العلم والسحر»", "“Between Science & Magic”"),
+    "between-words": (942, 1200, "«بين الكلمات»", "“Between Words”"),
+    "neutral-witness": (992, 1200, "«الشاهد المحايد»", "“The Neutral Witness”"),
+}
+POSTER_CAPTION_AR = "بوستر إيحائي للرحلة الفكرية بشكل سينمائي، اتعمل بالذكاء الاصطناعي."
+POSTER_CAPTION_EN = "A cinematic-style poster evoking the intellectual journey, made with AI."
+
+
+def poster_figure(key: str, lang: str) -> str:
+    w, h, name_ar, name_en = POSTERS[key]
+    if lang == "ar":
+        alt, cap = f"بوستر إيحائي لـ{name_ar}", POSTER_CAPTION_AR
+    else:
+        alt, cap = f"Evocative poster for {name_en}", POSTER_CAPTION_EN
+    src = f"/assets/img/posters/{key}"
+    return (
+        f'<figure class="poster-figure"><picture>'
+        f'<source srcset="{src}.webp" type="image/webp">'
+        f'<img src="{src}.jpg" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+        f'</picture><figcaption>{esc(cap)}</figcaption></figure>'
+    )
+
+
 def books_hub(lang: str) -> str:
     viewer = book_viewer(lang)
     if lang == "ar":
@@ -688,6 +714,7 @@ def books_hub(lang: str) -> str:
       <p class="lede">كتابان متاحان الآن. الكتاب الثالث قريبًا.</p>
     </div></section>
     <section class="section"><div class="wrap">
+      {poster_figure("knowledge-series", "ar")}
       {bsm_article("ar")}
       <div style="margin-top:1rem">{anomaly_article("ar")}</div>
       <div class="cards" style="grid-template-columns:1fr;margin-top:1rem">
@@ -707,6 +734,7 @@ def books_hub(lang: str) -> str:
       <p class="lede">Two books are available now. The third is coming soon.</p>
     </div></section>
     <section class="section"><div class="wrap">
+      {poster_figure("knowledge-series", "en")}
       {bsm_article("en")}
       <div style="margin-top:1rem">{anomaly_article("en")}</div>
       <div class="cards" style="grid-template-columns:1fr;margin-top:1rem">
@@ -870,6 +898,7 @@ def research_page(lang: str) -> str:
     <section class="section"><div class="wrap">
       <h2>الأبحاث</h2>
       <p class="intro">{esc(NWM_SUMMARY_AR)}</p>
+      {poster_figure("neutral-witness", "ar")}
       <div class="cards">
         {paper_card("NWM v2", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والرصد غير المحسوم، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "إعادة قراءة نقوش صخرية قديمة كسجلات محتملة لظواهر بلازما (Z-pinch)، امتدادًا لفرضية بيرات (2003)، مع اقتراح بُعد سلوكي تكميلي.", "10.5281/zenodo.24474058", DOI_SPACE)}
@@ -910,6 +939,7 @@ def research_page(lang: str) -> str:
     <section class="section"><div class="wrap">
       <h2>Research</h2>
       <p class="intro">{esc(NWM_SUMMARY_EN)}</p>
+      {poster_figure("neutral-witness", "en")}
       <div class="cards">
         {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003), and proposing a complementary behavioral dimension.", "10.5281/zenodo.24474058", DOI_SPACE)}
@@ -1262,6 +1292,7 @@ def articles_page(lang: str) -> str:
       <p class="lede">{lede_html}</p>
     </div></section>
     <section class="section"><div class="wrap">
+      {poster_figure("between-words", lang)}
       {start_here(lang)}
       {topic_groups(lang, include_start=False, with_reels=False, with_youtube=False, related_once=True)}
     </div></section>
