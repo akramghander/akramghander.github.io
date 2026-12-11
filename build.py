@@ -1269,7 +1269,7 @@ def prompts_page(lang: str) -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">Prompt engineering, from Science and Magic</p>
       <h1>Prompt engineering</h1>
-      <p class="lede">This path is tied to {esc(BOOK_EN)}, and to the Golden Map encoding system, with no invented claims about how the system works.</p>
+      <p class="lede">This path is tied to the book and to the Golden Map encoding system.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result, together with prompt engineering and symbolic context.</p>
