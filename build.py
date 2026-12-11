@@ -163,53 +163,51 @@ TOPIC_HEADINGS = {
 }
 TOPIC_ORDER = ["nwm", "ai", "aware", "other"]
 
-# (display title, url, ISO date, topic)
-SUBSTACK = [
-    ("كيف تُهيئ بنيتك الرقمية لعصر الوكلاء الأذكياء", "https://akramghander.substack.com/p/38a", "2026-10-22", "ai"),
-    ("أختم المصدر .. أرسم الحافة .. أترك الحكم", "https://akramghander.substack.com/p/ai", "2026-10-10", "nwm"),
-    ("قطار AI Era في محطته الحالية", "https://akramghander.substack.com/p/ai-era", "2026-07-10", "ai"),
-    ("لماذا يؤثر الحجر في شخص ولا يؤثر في آخر؟", "https://akramghander.substack.com/p/2d5", "2026-07-02", "aware"),
-    ("الذكاء الاصطناعي مش هياخد شغلك", "https://akramghander.substack.com/p/f32", "2026-06-22", "ai"),
-    ("«الكون لا يحتمل الصدفة»", "https://akramghander.substack.com/p/fde", "2026-06-20", "aware"),
-    ("“The Universe Doesn’t Do Coincidence”", "https://akramghander.substack.com/p/the-universe-doesnt-do-coincidence", "2026-06-20", "aware"),
-]
-# The Medium piece at beyond-geo-e33ae9ad708b is the English version of the Substack piece /p/38a
-# (its own text says it was first published in Arabic on Substack; same date). Real title: "What's Beyond GEO..."
-# with the subtitle "Prepare Your Digital Infrastructure for ADO & ARO".
-BEYOND_GEO_TITLE = "What’s Beyond GEO? Prepare Your Digital Infrastructure for ADO & ARO"
-MEDIUM = [
-    (BEYOND_GEO_TITLE, "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b", "2026-10-22", "ai"),
-    ("Tag the Source. Draw the Edge. Leave the Judgement.", "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7", "2026-10-13", "nwm"),
-    ("The AI Era Train Is at Its Current Station 2026", "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804", "2026-08-03", "ai"),
-    ("How I’m Protecting My Human Voice as a Writer in the Age of AI (While Still Using It Smartly)", "https://medium.com/@akramghander5/how-im-protecting-my-human-voice-as-a-writer-in-the-age-of-ai-while-still-using-it-smartly-last-3bcc58f4c189", "2026-06-24", "ai"),
-    ("AI Won’t Take Your Job — But Someone Using It Will", "https://medium.com/@akramghander5/ai-wont-take-your-job-but-someone-using-it-will-e6c224c865a7", "2026-06-22", "ai"),
-    ("“The Universe Doesn’t Do Coincidence”", "https://medium.com/@akramghander5/the-universe-doesnt-do-coincidence-6227760855fa", "2026-06-21", "aware"),
-    ("«الكون لا يحتمل الصدفة»", "https://medium.com/@akramghander5/%D8%A7%D9%84%D9%83%D9%88%D9%86-%D9%84%D8%A7-%D9%8A%D8%AD%D8%AA%D9%85%D9%84-%D8%A7%D9%84%D8%B5%D8%AF%D9%81%D8%A9-ca35938f6945", "2026-06-20", "aware"),
-]
-# YouTube shorts kept. Removed on 2026-12-11: expired "coming soon" teasers and untitled/meaningless items
-# (see the commit message). From 2025 only the three closest to the current topics are kept.
-YOUTUBE = [
-    ("لو اللي بيتكلم مجنون… فالمستمع عاقل | تقرير تزييف الوعي", "https://www.youtube.com/shorts/8vG35HF5u-U", "2026-11-14", "aware"),
-    ("تفتكروا إحنا فعلًا بنستخدم 10% بس من مخنا؟ لما تسأل أي ذكاء اصطناعي، هيطلعلك ٢٧ معلومة وصفر مصادر", "https://www.youtube.com/shorts/Vkb94k2lfYc", "2026-11-13", "nwm"),
-    ("إزاي تملك التكنولوجيا والذكاء الاصطناعي قبل ما هي تملكك؟ هندسة الوعي بدأت", "https://www.youtube.com/shorts/rdvg8nm0XDs", "2026-05-24", "ai"),
-    ("القلب جهاز إرسال واستقبال", "https://www.youtube.com/shorts/gfrwiCZ_Nl4", "2025-11-25", "aware"),
-    ("المرجعية وسط العصر الرقمي هي العلم والدين", "https://www.youtube.com/shorts/3MBbsORabvw", "2025-11-20", "nwm"),
-    ("المنطقة الرمادية بين التوعية والتشتيت", "https://www.youtube.com/shorts/P5MCfMMvR8s", "2025-11-20", "aware"),
-]
-# One row per video, two small icon links (Instagram, Facebook). Titles describe the topic (not fetched from the platforms).
+# ---- Media data layer -------------------------------------------------------------------------------
+# data/media.json is the single source of truth for every article, video and reel listed on the site
+# (display_title, topic, featured, hidden, expires...). Pages are only rendered from it. The feed puller
+# (scripts/pull_feeds.py) can only ADD new items, hidden and flagged needs_review, and never edits curated ones.
+MEDIA_JSON = ROOT / "data" / "media.json"
+
+
+def load_media(today: str | None = None) -> dict:
+    import datetime as _dt
+    doc = json.loads(MEDIA_JSON.read_text(encoding="utf-8"))
+    today = today or _dt.date.today().isoformat()
+    ids = set()
+    visible = []
+    for it in doc["items"]:
+        if it["id"] in ids:
+            raise SystemExit(f"data/media.json: duplicate id {it['id']}")
+        ids.add(it["id"])
+        if it["topic"] not in doc["topics"]:
+            raise SystemExit(f"data/media.json: bad topic for {it['id']}")
+        if it.get("hidden") or it.get("needs_review"):
+            continue
+        if it.get("expires") and it["expires"] < today:  # auto-hide once the date has passed
+            continue
+        visible.append(it)
+    doc["visible"] = sorted(visible, key=lambda x: x["date"], reverse=True)  # stable: file order breaks ties
+    return doc
+
+
+MEDIA = load_media()
+BEYOND_GEO_TITLE = "What’s Beyond GEO? Prepare Your Digital Infrastructure for ADO & ARO"  # same as its display_title in the data file
+
+
+def _lst(platform: str) -> list[tuple[str, str, str, str]]:
+    return [(i["display_title"], i["url"], i["date"], i["topic"]) for i in MEDIA["visible"] if i["platform"] == platform]
+
+
+# (display title, url, ISO date, topic) -- same shapes as before, now derived from data/media.json
+SUBSTACK = _lst("Substack")
+MEDIUM = _lst("Medium")
+YOUTUBE = _lst("YouTube")
 # (display title, instagram url, facebook url, ISO date, topic)
-REELS = [
-    ("تقرير تزييف الوعي", "https://www.instagram.com/akramghander/reel/Dfu4sBbPrsK/", "https://www.facebook.com/share/v/1CaBqt8zgA/", "2026-11-14", "aware"),
-    ("منهج الشاهد المحايد", "https://www.instagram.com/reel/DfrnVUlPMW8/", "https://www.facebook.com/reel/1103736289152455", "2026-11-13", "nwm"),
-    ("كتاب بين العلم والسحر", "https://www.instagram.com/akramghander/reel/Dfk3w4YvAHI/", "https://www.facebook.com/reel/1610999273626478", "2026-11-10", "other"),
-]
-# Shown in the "Start here" block on the Media page (and so not repeated in the topic groups there).
-START_URLS = {
-    "https://akramghander.substack.com/p/38a",
-    "https://akramghander.substack.com/p/ai",
-    "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b",
-    "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7",
-}
+REELS = [(i["display_title"], i["urls"]["instagram"], i["urls"]["facebook"], i["date"], i["topic"])
+         for i in MEDIA["visible"] if i["kind"] == "reel"]
+# Featured items (shown in the "Start here" block, so not repeated in the topic groups there)
+START_URLS = {i["url"] for i in MEDIA["visible"] if i.get("featured") and i.get("url")}
 
 
 def page_shell(*, lang: str, pair: str | None, path: str, title: str, description: str,
@@ -989,29 +987,22 @@ def _start_links(entries: list[tuple[str, str, str, str, str]], lang: str) -> st
 
 
 def start_here(lang: str) -> str:
-    SUB = {u: (t, d) for t, u, d, _ in SUBSTACK}
-    MED = {u: (t, d) for t, u, d, _ in MEDIUM}
-    m_ar, m_en = "https://akramghander.substack.com/p/ai", "https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7"
-    a_ar, a_en = "https://akramghander.substack.com/p/38a", "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"
-    if lang == "ar":
-        h = "ابدأ من هنا"
-        k1, d1 = "منهج الشاهد المحايد", "شرح المنهج: كل معلومة تتوسم بمصدرها، وتتحط حافة بين الأنواع، والحكم يفضل للقارئ."
-        k3, d3 = "مقال الوكلاء الأذكياء", "بعد GEO: إزاي تجهّز بنيتك الرقمية لوقت ما الوكيل الذكي هو اللي يختار نيابة عن المستخدم."
-        note_en = "النسخة الإنجليزية"
-    else:
-        h = "Start here"
-        k1, d1 = "The Neutral Witness Method", "The method explained: each claim is tagged by its source, the edge between types is drawn, and the judgment is left to the reader."
-        k3, d3 = "The intelligent-agents article", "What comes after GEO: preparing your digital infrastructure for the time an AI agent chooses on the user’s behalf."
-        note_en = "English version"
-    note_ar = "" if lang == "ar" else "Arabic original"
-    c1 = (f'<article class="media-item start-item"><p class="kicker-sm">{esc(k1)}</p><p>{esc(d1)}</p>'
-          + _start_links([(SUB[m_ar][0], m_ar, "Substack", SUB[m_ar][1], note_ar),
-                          (MED[m_en][0], m_en, "Medium", MED[m_en][1], note_en)], lang) + '</article>')
-    c3 = (f'<article class="media-item start-item"><p class="kicker-sm">{esc(k3)}</p><p>{esc(d3)}</p>'
-          + _start_links([(SUB[a_ar][0], a_ar, "Substack", SUB[a_ar][1], note_ar),
-                          (MED[a_en][0], a_en, "Medium", MED[a_en][1], note_en)], lang) + '</article>')
+    """'Start here' block: featured groups from data/media.json (by order), the TV interview card after the first."""
+    groups = sorted(MEDIA["featured_groups"].items(), key=lambda kv: kv[1]["order"])
+    h = "ابدأ من هنا" if lang == "ar" else "Start here"
+    notes = {"Substack": ("", "Arabic original"), "Medium": ("النسخة الإنجليزية", "English version")}
+    cards = []
+    for gid, g in groups:
+        members = [i for i in MEDIA["visible"] if i.get("featured_group") == gid]
+        members.sort(key=lambda i: 0 if i["platform"] == "Substack" else 1)
+        entries = [(i["display_title"], i["url"], i["platform"], i["date"], notes[i["platform"]][0 if lang == "ar" else 1])
+                   for i in members]
+        cards.append(f'<article class="media-item start-item"><p class="kicker-sm">{esc(g["title"][lang])}</p>'
+                     f'<p>{esc(g["description"][lang])}</p>{_start_links(entries, lang)}</article>')
+        if len(cards) == 1:
+            cards.append(tv_interview_card(lang))
     return (f'<div class="media-group start-here"><h2>{esc(h)}</h2><div class="media-list">'
-            f'{c1}{tv_interview_card(lang)}{c3}</div></div>')
+            f'{"".join(cards)}</div></div>')
 
 
 def media_page(lang: str) -> str:
