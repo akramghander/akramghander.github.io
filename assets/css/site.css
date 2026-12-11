@@ -982,3 +982,9 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 }
 .nwm-example .nwm-lines { margin: 0 0 0.9rem; padding-inline-start: 0.9rem; border-inline-start: 3px solid #b08d3c; }
 .nwm-example .nwm-lines p { margin: 0 0 0.2rem !important; font-weight: 700; font-size: 1.2rem; color: var(--ink) !important; line-height: 1.6; }
+.nwm-example .chain-k, .nwm-chain dt { font-weight: 700; color: var(--petrol, #0f4c5c); }
+.nwm-chain { margin: 0.4rem 0 0.8rem; display: grid; gap: 0.35rem; }
+.nwm-chain > div { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; padding: 0.45rem 0.7rem; border: 1px dashed #c9d6e3; border-radius: 12px; background: #f7fafc; }
+.nwm-chain dt { min-width: 5.5rem; font-size: 0.88rem; }
+.nwm-chain dd { margin: 0; font-size: 0.92rem; }
+.nwm-chain .edge { border-style: solid; border-color: #b08d3c66; background: #fbf8f1; }

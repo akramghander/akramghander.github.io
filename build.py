@@ -347,11 +347,13 @@ def nwm_example(lang: str) -> str:
         <p class="intro">منهج الشاهد المحايد (NWM) في استخدام يومي مع الذكاء الاصطناعي.</p>
         <div class="cards nwm-example"><article class="card">
           <div class="nwm-lines">{lines_html}</div>
-          <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">اقرأ المقال على Substack</a></p>
+          <dl class="nwm-chain">
+            <div><dt>الأصل</dt><dd><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">بوستي على Reddit في r/PromptEngineering (22 نوفمبر 2026)</a></dd></div>
+            <div><dt>التضخيم</dt><dd><a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a></dd></div>
+            <div class="edge"><dt>الحافة</dt><dd>تقدر تعرف كل جملة جاية منين، مش إن الإجابة بقت أدق لوحدها.</dd></div>
+          </dl>
           <p>في تجربة على Claude، الجمل المعلَّمة بمصدرها طلعت من 0% لحوالي 90–100%.</p>
-          <p><strong>المكسب: تقدر تعرف كل جملة جاية منين.</strong></p>
-          <p>مش معناها إن الإجابة بقت أدق لوحدها.</p>
-          <p>المصدر: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a>.</p>
+          <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">اقرأ المقال على Substack</a></p>
           <p><a class="go" href="/ar/prompt-engineering/#three-lines">التفاصيل في صفحة هندسة الأوامر →</a></p>
           <p class="nwm-stamp" aria-hidden="true">أرشيف NWM</p>
         </article></div>
@@ -367,11 +369,13 @@ def nwm_example(lang: str) -> str:
         <p class="intro">The Neutral Witness Methodology (NWM) in everyday use with AI.</p>
         <div class="cards nwm-example"><article class="card">
           <div class="nwm-lines">{lines_html}</div>
-          <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">Read the article on Medium</a></p>
+          <dl class="nwm-chain">
+            <div><dt>Origin</dt><dd><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">Akram's post on Reddit, r/PromptEngineering (Nov 22, 2026)</a></dd></div>
+            <div><dt>Amplification</dt><dd><a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></dd></div>
+            <div class="edge"><dt>Edge</dt><dd>You can see where each claim comes from; it does not make answers more accurate by itself.</dd></div>
+          </dl>
           <p>In a Claude pilot, labeled claims rose from 0% to about 90–100%.</p>
-          <p><strong>The gain: you can see where each claim comes from.</strong></p>
-          <p>It does not make answers more accurate by itself.</p>
-          <p>Source: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a>.</p>
+          <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">Read the article on Medium</a></p>
           <p><a class="go" href="/prompt-engineering/#three-lines">Details on the prompt engineering page →</a></p>
           <p class="nwm-stamp" aria-hidden="true"><bdi lang="ar" dir="rtl">أرشيف NWM</bdi></p>
         </article></div>
