@@ -137,7 +137,6 @@ PAIRS = {
     "book3": ("/ar/books/from-matrix-to-faith/", "/books/from-matrix-to-faith/"),
     "ask": ("/ar/ask-and-solve/", "/ask-and-solve/"),
     "research": ("/ar/research/", "/research/"),
-    "media": ("/ar/media/", "/media/"),
     "videos": ("/ar/videos/", "/videos/"),
     "articles": ("/ar/articles/", "/articles/"),
     "prompts": ("/ar/prompt-engineering/", "/prompt-engineering/"),
@@ -1005,23 +1004,6 @@ def start_here(lang: str) -> str:
             f'{"".join(cards)}</div></div>')
 
 
-def media_page(lang: str) -> str:
-    if lang == "ar":
-        h1, lede = "المقالات والفيديوهات", "مقالات وفيديوهات ومقابلة تلفزيونية، مرتبة بالموضوع."
-    else:
-        h1, lede = "Articles and videos", "Articles, videos and a TV interview, grouped by topic."
-    return f"""
-    <section class="page-hero"><div class="wrap">
-      <h1>{esc(h1)}</h1>
-      <p class="lede">{esc(lede)}</p>
-    </div></section>
-    <section class="section"><div class="wrap">
-      {start_here(lang)}
-      {topic_groups(lang, include_start=False)}
-    </div></section>
-    """
-
-
 def prompts_page(lang: str) -> str:
     if lang == "ar":
         return f"""
@@ -1108,16 +1090,18 @@ def videos_page(lang: str) -> str:
 
 def articles_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede = "المقالات", "مقالاتي على Substack وMedium، مرتبة بالموضوع."
+        h1, lede = "المقالات", "مقالاتي على Substack وMedium، ومعاها المقابلة التلفزيونية، مرتبة بالموضوع."
     else:
-        h1, lede = "Articles", "My articles on Substack and Medium, grouped by topic."
+        h1, lede = "Articles", "My articles on Substack and Medium, plus a TV interview, grouped by topic."
+    lede_html = esc(lede).replace("Substack", '<bdi dir="ltr">Substack</bdi>').replace("Medium", '<bdi dir="ltr">Medium</bdi>')
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h1)}</h1>
-      <p class="lede">{esc(lede)}</p>
+      <p class="lede">{lede_html}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      {topic_groups(lang, include_start=True, with_reels=False, with_youtube=False, related_once=True)}
+      {start_here(lang)}
+      {topic_groups(lang, include_start=False, with_reels=False, with_youtube=False, related_once=True)}
     </div></section>
     """
 
@@ -1384,8 +1368,45 @@ _TV_LD_EN = dict(TV_INTERVIEW_LD)
 _TV_LD_EN["name"] = TV_TITLE_EN
 _TV_LD_EN["description"] = ("The show «أحلى يوم 1», episode 1. The segment «الصدفة جمعتنا» is hosted by Marwa El-Hag (مروة الحاج) with Akram Ghander. "
                             "Program manager: هبة شاهين. It aired on Cairo Drama Plus (كايرو دراما بلس). The YouTube copy was uploaded by مصر الحدث.")
-for _p, _ld in (("/ar/media/", TV_INTERVIEW_LD), ("/media/", _TV_LD_EN)):
-    PAGE_EXTRA_HEAD[_p] = '\n  <script type="application/ld+json">\n' + json.dumps(_ld, ensure_ascii=False, indent=2) + '\n  </script>'
+
+
+def _ld_script(ld: dict) -> str:
+    return '\n  <script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n  </script>'
+
+
+PLATFORM_PUBLISHER = {
+    "Substack": {"@type": "Organization", "name": "Substack", "url": SUBSTACK_HOME},
+    "Medium": {"@type": "Organization", "name": "Medium", "url": "https://medium.com/@akramghander5"},
+    "YouTube": {"@type": "Organization", "name": "YouTube", "url": "https://www.youtube.com/"},
+}
+
+
+def _media_node(i: dict) -> dict:
+    """One page-level node per data item. Only real fields from data/media.json; no thumbnails for Instagram/Facebook."""
+    if i["kind"] == "article":
+        return {"@type": "Article", "headline": i["display_title"], "url": i["url"], "datePublished": i["date"],
+                "inLanguage": i["lang"], "author": {"@id": PERSON_ID}, "publisher": PLATFORM_PUBLISHER[i["platform"]]}
+    if i["kind"] == "video":
+        vid = i["url"].rsplit("/", 1)[-1]
+        return {"@type": "VideoObject", "name": i["display_title"], "url": i["url"], "uploadDate": i["date"],
+                "inLanguage": i["lang"], "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                "embedUrl": f"https://www.youtube.com/embed/{vid}", "author": {"@id": PERSON_ID},
+                "publisher": PLATFORM_PUBLISHER["YouTube"]}
+    return {"@type": "VideoObject", "name": i["display_title"], "url": i["urls"]["instagram"], "uploadDate": i["date"],
+            "inLanguage": i["lang"], "sameAs": [i["urls"]["facebook"]], "author": {"@id": PERSON_ID}}
+
+
+def item_list_ld(name: str, kinds: tuple[str, ...]) -> dict:
+    nodes = [_media_node(i) for i in MEDIA["visible"] if i["kind"] in kinds]
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(nodes),
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "itemListElement": [{"@type": "ListItem", "position": n, "item": nd} for n, nd in enumerate(nodes, 1)]}
+
+
+PAGE_EXTRA_HEAD["/ar/articles/"] = _ld_script(TV_INTERVIEW_LD) + _ld_script(item_list_ld("المقالات", ("article",)))
+PAGE_EXTRA_HEAD["/articles/"] = _ld_script(_TV_LD_EN) + _ld_script(item_list_ld("Articles", ("article",)))
+PAGE_EXTRA_HEAD["/ar/videos/"] = _ld_script(item_list_ld("الفيديوهات", ("video", "reel")))
+PAGE_EXTRA_HEAD["/videos/"] = _ld_script(item_list_ld("Videos", ("video", "reel")))
 
 
 def build() -> None:
@@ -1416,12 +1437,6 @@ def build() -> None:
         ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث — أكرم غندر",
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
-        ("/media/", "en", "media", "/articles/", "Articles and videos — Akram Ghander",
-         "Articles, videos and a TV interview by Akram Ghander, grouped by topic: the Neutral Witness Method, the AI era, and consciousness.",
-         media_page("en"), None),
-        ("/ar/media/", "ar", "media", "/ar/articles/", "المقالات والفيديوهات — أكرم غندر",
-         "مقالات وفيديوهات ومقابلة تلفزيونية لأكرم غندر، مرتبة بالموضوع: منهج الشاهد المحايد، وعصر الـ AI، والوعي.",
-         media_page("ar"), None),
         ("/videos/", "en", "videos", "/videos/", "مهندس الوعي — videos — Akram Ghander",
          "Short videos by Akram Ghander on YouTube, Instagram and Facebook.",
          videos_page("en"), None),
@@ -1429,10 +1444,10 @@ def build() -> None:
          "فيديوهات قصيرة لأكرم غندر على يوتيوب وإنستغرام وفيسبوك.",
          videos_page("ar"), None),
         ("/articles/", "en", "articles", "/articles/", "Articles — Akram Ghander",
-         "Articles by Akram Ghander on Substack and Medium, grouped by topic.",
+         "Articles by Akram Ghander on Substack and Medium, plus a TV interview on Cairo Drama Plus, grouped by topic.",
          articles_page("en"), None),
         ("/ar/articles/", "ar", "articles", "/ar/articles/", "المقالات — أكرم غندر",
-         "مقالات أكرم غندر على Substack وMedium، مرتبة بالموضوع.",
+         "مقالات أكرم غندر على Substack وMedium، ومعاها مقابلته التلفزيونية على كايرو دراما بلس، مرتبة بالموضوع.",
          articles_page("ar"), None),
         ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering — خريطتي الذهبية — Akram Ghander",
          "Prompt engineering as framed in Science and Magic, and the golden-map system registered in October 2025.",
@@ -1478,7 +1493,9 @@ def build() -> None:
         ("/ar/books/between-science-and-magic/", "/ar/between-science-and-magic/", "بين العلم والسحر"),
         ("/en/from-matrix-to-faith/", "/books/from-matrix-to-faith/", "From the Matrix to Faith"),
         ("/en/research/", "/research/", "Research"),
-        ("/en/media/", "/media/", "Articles and videos"),
+        ("/media/", "/articles/", "Articles"),
+        ("/ar/media/", "/ar/articles/", "المقالات"),
+        ("/en/media/", "/articles/", "Articles"),
         ("/work/", "/self-development/#work", "Work & studies (now part of Self-development & work)"),
         ("/ar/work/", "/ar/self-development/#work", "أعمال ودراسات (جزء من تطوير الذات والأعمال)"),
         ("/en/work/", "/self-development/#work", "Work & studies (now part of Self-development & work)"),

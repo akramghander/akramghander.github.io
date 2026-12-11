@@ -1,0 +1,52 @@
+name: Weekly external link check
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC (09:00 Cairo)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the report, do not open or update an issue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check external links
+        run: python3 scripts/check_links.py
+      - name: Show report
+        run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the issue
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TITLE="Broken external links (weekly check)"
+          BROKEN=$(cat broken.count)
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title==\"$TITLE\")][0].number // empty")
+          BODY="Checked on $(date -u +%Y-%m-%d) (UTC) by .github/workflows/link-check.yml.
+
+          $(cat link-report.md)"
+          if [ "$BROKEN" -gt 0 ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body "$BODY"
+              gh issue comment "$EXISTING" --body "Re-checked: $BROKEN broken link(s) still listed in the issue body."
+            else
+              gh issue create --title "$TITLE" --body "$BODY"
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "All external links are fine now (or only bot-wall sites refuse the check). Closing."
+            gh issue close "$EXISTING"
+          fi

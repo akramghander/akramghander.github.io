@@ -3,3 +3,6 @@ _preview/
 __pycache__/
 *.pyc
 .idea/
+link-report.md
+broken.count
+shots/
