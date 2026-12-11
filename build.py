@@ -387,7 +387,7 @@ def home_page(lang: str) -> str:
           <p class="intro-para">{esc(SITE_INTRO_AR if lang == "ar" else SITE_INTRO_EN)}</p>
           <p class="lede">{esc(bio)}</p>
           <p class="lede">{esc(nwm)}</p>
-          <p class="orcid">{orcid_l}: <a href="{ORCID}">{ORCID_ID}</a></p>
+          <p class="orcid">{orcid_l}: <a href="{ORCID}" dir="ltr">{ORCID_ID}</a></p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="{'/ar/books/' if lang=='ar' else '/books/'}">{"الكتب" if lang=='ar' else "Books"}</a>
             <a class="btn btn-ghost" href="{'/ar/research/' if lang=='ar' else '/research/'}">{"الأبحاث" if lang=='ar' else "Research"}</a>
