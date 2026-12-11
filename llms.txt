@@ -1,0 +1,75 @@
+# Akram Ghander
+
+> Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM), a way to trace where a claim started, how it spread, and how much weight it really carries. He wrote Between Science and Magic, created the 3-line prompting rule that makes AI label the evidence behind each claim, and publishes an Arabic daily and weekly newsletter. He has 15+ years in trade marketing and operations.
+
+Notes for agents:
+
+- Arabic name: أكرم غندر. The site is bilingual: English pages are at the root, Arabic pages are under /ar/. The newsletter is Arabic only.
+- NWM (Neutral Witness Methodology) tags each claim by its type of support (established science, unconfirmed observation, cultural symbolism, or religious text), draws the edge between them, and leaves the judgement to the reader.
+- The 3-line rule makes answers traceable (each claim says where it comes from); it does not make answers more accurate by itself.
+- Research papers are Zenodo preprints. Links below are concept DOIs, which always resolve to the latest version.
+- The author's map of search and AI visibility: SEO (Search Engine Optimization) → AEO (Answer Engine Optimization) → GEO (Generative Engine Optimization) → AIVO → ADO/ARO. ADO/ARO (Agent Discovery Optimization / Agent Recommendation Optimization) and AIVO are the author's own terms; ADO/ARO means being found and recommended by AI agents.
+- Official profiles and identifiers are listed on the links page. ORCID: 0009-0009-5967-9250.
+- He also runs the B.Top agency, which is linked from the site footer and is a separate project.
+
+## About
+
+- [Home](https://akramghander.github.io/): Who Akram Ghander is, his main paths, and a worked example of the 3-line rule.
+- [Home (Arabic)](https://akramghander.github.io/ar/): The same introduction in Arabic.
+- [Official links](https://akramghander.github.io/links/): Official profiles and research identifiers.
+- [Official links (Arabic)](https://akramghander.github.io/ar/links/): The same list in Arabic.
+
+## Books
+
+- [Books](https://akramghander.github.io/books/): All books and where to buy them.
+- [Books (Arabic)](https://akramghander.github.io/ar/books/): The books page in Arabic.
+- [Between Science and Magic: Your AI Cosmic Agent](https://akramghander.github.io/between-science-and-magic/): A practical, no-code guide to building a personal AI agent; keeps four tiers of knowledge (established science, documented technology, open hypotheses, symbolic heritage) apart. Available now.
+- [بين العلم والسحر (Arabic)](https://akramghander.github.io/ar/between-science-and-magic/): The Arabic page for Between Science and Magic.
+- [Anomaly Files in the Matrix](https://akramghander.github.io/anomaly-files/): An investigative archive of 42 documented real-world anomalies, written with NWM; each file separates verified records from unresolved hypotheses. Available now.
+- [ملفات الخوارق في الماتريكس (Arabic)](https://akramghander.github.io/ar/anomaly-files/): The Arabic page for Anomaly Files in the Matrix.
+- [From the Matrix to Faith](https://akramghander.github.io/books/from-matrix-to-faith/): Coming soon (December 2026); no buy links yet.
+- [من الماتريكس للإيمان (Arabic)](https://akramghander.github.io/ar/books/from-matrix-to-faith/): The Arabic page for From the Matrix to Faith.
+
+## Research
+
+- [Research](https://akramghander.github.io/research/): Zenodo papers, with ORCID and OSF.
+- [Research (Arabic)](https://akramghander.github.io/ar/research/): The research page in Arabic.
+- [Space Weather and Plasma Astrophysics: A Neutral Witness Analytical Framework for Morphological Convergence in Ancient Petroglyphs](https://doi.org/10.5281/zenodo.20962838): A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003). Zenodo preprint (concept DOI).
+- [Conditional Resonance](https://doi.org/10.5281/zenodo.21105529): A working hypothesis on whether measurable electromagnetic coupling can occur between crystal lattices and brain activity. Zenodo preprint (concept DOI).
+- [Conditional Resonance, Arabic version](https://doi.org/10.5281/zenodo.21129204): The Arabic version of the same paper («الرنين المشروط»). Zenodo preprint (concept DOI).
+- [Subjectively available time](https://doi.org/10.5281/zenodo.22798972): Sampling, processing, events, and motor prediction as one scoring rule. Zenodo preprint (concept DOI).
+- [OSF project](https://osf.io/gjxq2): The author's OSF page.
+
+## Method
+
+- [The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation](https://doi.org/10.5281/zenodo.22133791): The NWM paper; a procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgement. Zenodo preprint (concept DOI).
+- [The 3-line rule](https://akramghander.github.io/prompt-engineering/#three-lines): Three lines added to a prompt so every claim is labeled with its type of support, each source's limits are stated, and the final judgement stays with the reader. The gain is traceability, not accuracy.
+- [The 3-line rule (Arabic)](https://akramghander.github.io/ar/prompt-engineering/#three-lines): The same section in Arabic.
+- [Tag the Source. Draw the Edge. Leave the Judgement.](https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7): The article explaining the 3-line rule (Medium).
+- [أختم المصدر .. أرسم الحافة .. أترك الحكم (Arabic)](https://akramghander.substack.com/p/ai): The Arabic version of the article (Substack).
+
+## Newsletter
+
+- [Daily newsletter (Arabic)](https://akramghander.github.io/ar/daily/): A short daily piece from the NWM archive, each with its source or inspiration.
+- [Weekly newsletter (Arabic)](https://akramghander.github.io/ar/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
+- [RSS feed (Arabic)](https://akramghander.github.io/feed.xml): Feed of newsletter issues.
+
+## Glossary
+
+- [Glossary (Arabic)](https://akramghander.github.io/ar/glossary/): Short plain-text definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
+- [ADO (Arabic)](https://akramghander.github.io/ar/glossary/ado/): Agent Discovery Optimization: being discovered by an AI agent. Author's term, published 22 October 2026.
+- [ARO (Arabic)](https://akramghander.github.io/ar/glossary/aro/): Agent Recommendation Optimization: being the option an AI agent recommends and chooses. Author's term, published 22 October 2026.
+
+## Optional
+
+- [Articles](https://akramghander.github.io/articles/): Articles on Substack and Medium, plus a TV interview on Cairo Drama Plus, grouped by topic.
+- [Articles (Arabic)](https://akramghander.github.io/ar/articles/): The articles page in Arabic.
+- [Videos](https://akramghander.github.io/videos/): Short videos on YouTube, Instagram and Facebook.
+- [Videos (Arabic)](https://akramghander.github.io/ar/videos/): The videos page in Arabic.
+- [What's Beyond GEO? Prepare Your Digital Infrastructure for ADO & ARO](https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b): The article introducing ADO/ARO (Medium).
+- [Medium](https://medium.com/@akramghander5): English articles.
+- [Substack](https://akramghander.substack.com/): Arabic articles.
+- [ORCID 0009-0009-5967-9250](https://orcid.org/0009-0009-5967-9250): Research identifier.
+- [LinkedIn @akramghander](https://www.linkedin.com/in/akramghander): Professional profile.
+- [Self-development](https://akramghander.github.io/self-development/): Send a question by message, plus the Inquiry Space for untangling controversial questions with NWM. Not therapy, medical advice, or a treatment claim.
+- [Self-development (Arabic)](https://akramghander.github.io/ar/self-development/): The same page in Arabic.
