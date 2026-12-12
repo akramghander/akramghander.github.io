@@ -85,3 +85,18 @@ window.GL_TERMS = {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
   window.addEventListener('scroll', function () { if (Date.now() - shownAt > 400) hide(); }, { passive: true });
 })();
+/* «مفتاح المصطلحات» chip (<details class="nl-glossary"> in the issue meta line).
+   Closed by default. Mouse hover opens it (and closes on leave); a click/tap toggles and pins it.
+   Outside click/tap or Esc closes it. The glossary text itself is plain HTML, so it works and is readable without JS. */
+(function () {
+  var d = document.querySelector('details.nl-glossary');
+  if (!d) return;
+  var s = d.querySelector('summary'), hoverOpen = false, t = null;
+  function sync() { s.setAttribute('aria-expanded', d.open ? 'true' : 'false'); if (!d.open) hoverOpen = false; }
+  d.addEventListener('toggle', sync); sync();
+  d.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(t); if (!d.open) { hoverOpen = true; d.open = true; } });
+  d.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse' || !hoverOpen) return; clearTimeout(t); t = setTimeout(function () { if (hoverOpen) d.open = false; }, 300); });
+  s.addEventListener('click', function (e) { if (hoverOpen) { e.preventDefault(); hoverOpen = false; clearTimeout(t); } });
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; s.focus(); } });
+})();

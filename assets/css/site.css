@@ -851,13 +851,23 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .gl-tip-label { display: block; color: #a9cdf5; font-size: 0.78rem; letter-spacing: 0.01em; margin-bottom: 0.15rem; }
 .gl-tip-link { display: block; margin-top: 0.35rem; color: #9fe0ee; font-weight: 600; text-decoration: underline; }
 .gl-tip[hidden] { display: none; }
-.nl-glossary { background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--petrol, #0f4c5c); border-radius: 18px; padding: 0.9rem 1.15rem; margin: 0 0 1.6rem; }
-.nl-glossary h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+/* «مفتاح المصطلحات»: compact chip in the issue meta line, opens a popover on hover/tap (2026-12-12) */
+.nl-article .nl-meta { position: relative; align-items: center; }
+.nl-glossary { display: inline-block; }
+.nl-glossary > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.12rem 0.75rem; border: 1px solid var(--line, #d8e0e2); border-radius: 999px; background: var(--card, #fbfdff); color: var(--petrol, #0f4c5c); font-weight: 700; font-size: 0.85rem; line-height: 1.6; user-select: none; -webkit-tap-highlight-color: transparent; }
+.nl-glossary > summary::-webkit-details-marker { display: none; }
+.nl-glossary > summary::marker { content: ""; }
+.nl-glossary > summary::after { content: "\25BE"; font-size: 0.8em; transition: transform 0.15s ease; }
+.nl-glossary[open] > summary { background: #eef3f4; }
+.nl-glossary[open] > summary::after { transform: rotate(180deg); }
+.nl-glossary > summary:hover { background: #eef3f4; }
+.nl-glossary > summary:focus-visible { outline: 2px solid var(--petrol, #0f4c5c); outline-offset: 2px; }
+.nl-gl-panel { position: absolute; inset-inline: 0; top: calc(100% + 0.35rem); z-index: 40; background: var(--card, #fbfdff); border: 1px solid var(--line, #d8e0e2); border-inline-start: 4px solid var(--petrol, #0f4c5c); border-radius: 14px; padding: 0.85rem 1.05rem; box-shadow: 0 12px 32px rgba(15, 40, 50, 0.14); max-height: min(70vh, 34rem); overflow: auto; color: var(--ink, #1d2a30); font-size: 1rem; text-align: start; }
 .nl-glossary dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.9rem; align-items: baseline; }
 .nl-glossary dt { font-weight: 700; color: var(--petrol); direction: ltr; text-align: end; }
 .nl-glossary dd { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
-.nl-glossary .meta { margin: 0.6rem 0 0; font-size: 0.85rem; }
-@media (max-width: 560px) { .nl-glossary dl { grid-template-columns: 1fr; } .nl-glossary dt { text-align: start; } .nl-glossary dd { margin-bottom: 0.4rem; } }
+.nl-glossary .meta { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 560px) { .nl-glossary dl { grid-template-columns: 1fr; gap: 0.15rem; } .nl-glossary dt { text-align: start; } .nl-glossary dd { margin-bottom: 0.45rem; } .nl-gl-panel { padding: 0.75rem 0.85rem; max-height: 65vh; } }
 
 /* glossary label + inline definition + glossary pages (2026-12-06) */
 .gl-label { color: var(--orange, #c8742c); font-size: 0.82rem; margin-inline-end: 0.3rem; }
