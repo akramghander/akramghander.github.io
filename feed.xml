@@ -6,7 +6,7 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:30:00 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 13:05:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
     <item>
       <title>هل البنتاجون بيخبّي ملفات الأطباق الطائرة (UFO)؟ .. بينشر دفعات، والستة تقارير لسه سؤال</title>
@@ -88,6 +88,15 @@
       <dc:creator>أكرم غندر</dc:creator>
       <category>الأسبوعي</category>
       <description>العدد 49: دليل جوجل (مايو 2026) يعتبر AEO وGEO جزءًا من SEO في بحث جوجل هي، والقياس يكشف اقتباسًا متقلبًا وبلا اسم، بينما توسّع OpenAI وجوجل وكلاء الخلفية لمستخدمين أكتر.</description>
+    </item>
+    <item>
+      <title>هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار</title>
+      <link>https://akramghander.github.io/ar/weekly/2026-W50/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W50/</guid>
+      <pubDate>Sat, 12 Dec 2026 13:05:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>الأسبوعي</category>
+      <description>العدد 50: الذكر مش توصية (22.8% ذكر مقابل 14.2% توصية في 113,556 إجابة)، والتعديل العام ما بيحرّك الاقتباس كتير في تجربة معملية، بينما جوجل وAWS وAnthropic بيقرّبوا الوكيل من الدفع، وجلسات الوكلاء لسه نادرًا ما بتنتهي بشراء.</description>
     </item>
   </channel>
 </rss>

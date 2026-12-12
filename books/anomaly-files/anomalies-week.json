@@ -1,104 +1,121 @@
 {
-  "week": "2026-W49",
-  "updated": "2026-12-05",
+  "week": "2026-W50",
+  "updated": "2026-12-12",
   "items": [
     {
-      "id": "talca-lights",
-      "date": "2026-12-04",
-      "title_ar": "أضواء تالكا في تشيلي .. لها تفسير رسمي",
-      "title_en": "Chile's Talca lights get an official explanation",
-      "text_ar": [
-        "فيديو ليلي من تالكا أظهر أضواء بيضاء على السحب وأشكالًا لامعة داخل الصورة.",
-        "مكتب SEFAA الرسمي حلّل 3,087 إطارًا من التسجيل في الحالة 2305."
-      ],
-      "text_en": [
-        "A night video from Talca showed white lights on the clouds and bright shapes inside the frame.",
-        "Chile's official SEFAA office analysed 3,087 frames in case 2305."
-      ],
-      "rational_ar": "ضوء أرضي مُسلّط على طبقات السحب، وانعكاسات عدسة من أعمدة الإنارة. من شغّل الأضواء لم يُحدَّد.",
-      "rational_en": "Ground-based light projected onto cloud layers, plus lens reflections from streetlights. Who ran the lights was not identified.",
-      "source_name": "Dark Fires / SEFAA",
-      "source_url": "https://darkfires.org/chile-traced-the-talca-lights-to-beams-projected-onto-clouds/",
-      "update_of": "daily",
-      "update_url": "/ar/daily/2026-12-05/"
-    },
-    {
-      "id": "oregon-fireball",
-      "date": "2026-12-02",
-      "title_ar": "كرة نارية فوق أوريغون",
-      "title_en": "A fireball over Oregon",
-      "text_ar": [
-        "نحو 2:17 فجرًا ظهر وميض ساطع رآه شهود من سان خوسيه حتى فانكوفر.",
-        "جمعية الشهب الأمريكية تلقت 50 بلاغًا، وظهر الجسم على رادار الطقس."
-      ],
-      "text_en": [
-        "Around 2:17 a.m. a bright flash was seen from San Jose to Vancouver.",
-        "The American Meteor Society received 50 reports, and the object showed up on weather radar."
-      ],
-      "rational_ar": "الأرجح نيزك ساطع (Bolide) على ارتفاع عالٍ، مع احتمال بديل لقمر Starlink يعود للغلاف الجوي.",
-      "rational_en": "Most likely a large bolide meteor high up; a re-entering Starlink satellite remains the alternative.",
-      "source_name": "UPI",
-      "source_url": "https://www.upi.com/Odd_News/2026/12/03/fireball-meteor-oregon-bolide-satellite/8281796323802",
-      "update_of": "weekly",
-      "update_url": "/ar/weekly/2026-W49/"
-    },
-    {
       "id": "dia-six-reports",
-      "date": "2026-12-04",
-      "title_ar": "ستة تقارير UFO يطلبها الكونجرس",
-      "title_en": "Six UFO reports Congress wants to see",
+      "date": "2026-12-11",
+      "status": "updated",
+      "title_ar": "ستة تقارير UFO يطلبها الكونجرس .. والموعد عدّى من غير رد علني",
+      "title_en": "Six UFO reports sought by Congress: the deadline passed with no public reply",
       "text_ar": [
-        "خمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير غائبة عن إصدارات البنتاجون، وحددوا 4 ديسمبر موعدًا للرد.",
-        "تقريران عن مزاعم «مثلث أسود» فوق كولورادو، وأربعة عن مواد روسية."
+        "خمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير استخباراتية قبل 4 ديسمبر.",
+        "لحد 11 ديسمبر ما لقيش مركز Center for Anomalous Research أي رد علني من الوكالة."
       ],
       "text_en": [
-        "Five House members asked the Defense Intelligence Agency for six reports missing from Pentagon releases, with a 4 December deadline.",
-        "Two concern alleged black-triangle encounters over Colorado; four relate to Russian UFO material."
+        "Five House members asked the Defense Intelligence Agency (DIA) for six intelligence reports by 4 December.",
+        "As of 11 December the Center for Anomalous Research found no public reply from the agency."
       ],
-      "rational_ar": "الطلب عن سجلات لا عن أجسام مؤكدة. البنتاجون قال إن بحثه لم يجد فيديو كولورادو المزعوم.",
-      "rational_en": "The request is about records, not confirmed craft. The Pentagon says its search did not find the alleged Colorado footage.",
-      "source_name": "The Darkives",
-      "source_url": "https://thedarkives.org/news/story/lawmakers-seek-answers-over-six-ufo-reports-absent-from-pentagon-releases",
+      "update_ar": "وزارة الحرب نشرت الدفعة التاسعة يوم 11 ديسمبر، وبيانها ما بيذكرش التقارير الستة.",
+      "update_en": "The Department of War published its ninth release on 11 December; its statement does not mention the six reports.",
+      "rational_ar": "الطلب عن سجلات، مش عن أجسام مؤكدة. لا رد علني من DIA، ورد خاص للنواب ممكن يكون حصل.",
+      "rational_en": "The request is for records, not for confirmed objects. No public DIA reply; a private reply to the members cannot be ruled out.",
+      "source_name": "Center for Anomalous Research, Briefing #4 (11 Dec 2026)",
+      "source_url": "https://centerforanomalousresearch.com/briefing-4-december-11-2026/",
+      "extra_sources": [
+        {
+          "name": "New York Post (28 Nov 2026)",
+          "url": "https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/"
+        },
+        {
+          "name": "U.S. Department of War (11 Dec 2026)",
+          "url": "https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/"
+        }
+      ],
+      "update_of": "weekly",
+      "update_url": "/ar/weekly/2026-W50/"
+    },
+    {
+      "id": "aaro-smoke-object",
+      "date": "2026-12-11",
+      "status": "new",
+      "title_ar": "«جسم زي الدخان» في ملفات البنتاجون الجديدة",
+      "title_en": "A «smoke-like object» in the Pentagon's new files",
+      "text_ar": [
+        "شاهدان من العاملين الاتحاديين وصفا كتلة دخانية رمادية شبه شفافة على ارتفاع 3-4 أقدام فوق موقف سيارات.",
+        "محققو AARO وFBI قدّروا أنها قطعت 200-300 قدم في نحو 5 ثوانٍ، من غير ظل."
+      ],
+      "text_en": [
+        "Two federal personnel described a translucent grey-white smoky mass 3-4 feet above a parking lot.",
+        "AARO and FBI investigators estimated it covered 200-300 feet in about five seconds, with no shadow."
+      ],
+      "rational_ar": "لا تفسير رسمي حتى الآن. AARO ترى أن الحالة تستحق تحقيقًا أكثر، والمكان وهويات الشاهدين محجوبة.",
+      "rational_en": "No official explanation yet. AARO says the case warrants further investigation; the location and the witnesses' identities are redacted.",
+      "source_name": "CBS News (11 Dec 2026)",
+      "source_url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/",
       "update_of": "",
       "update_url": ""
     },
     {
-      "id": "trelew-triangle",
-      "date": "2026-11-25",
-      "title_ar": "تسعة أضواء في شكل مثلث فوق تريليو",
-      "title_en": "Nine lights in a triangle over Trelew",
+      "id": "imap-heliosphere",
+      "date": "2026-12-08",
+      "status": "new",
+      "title_ar": "كتلتان لامعتان في ذيل الهيليوسفير ما كانتش متوقعتين",
+      "title_en": "Two unexpected bright clumps in the heliosphere's tail",
       "text_ar": [
-        "حارس أمن في تريليو بالأرجنتين قال إنه رأى تسعة أضواء على هيئة مثلث قرب مطار Almirante Zar لمدة ثلاث ساعات على الأقل.",
-        "الأضواء كانت تخفت وتلمع، حتى غطتها السحب."
+        "مسبار IMAP التابع لناسا رصد خيطًا ملتفًّا على حافة الهيليوسفير، وكتلتين لامعتين من الجسيمات بين فصوص الذيل.",
+        "عرض الفريق أول ستة أشهر من الرصد في اجتماع AGU يوم 8 ديسمبر."
       ],
       "text_en": [
-        "A security guard in Trelew, Argentina, said he watched nine lights in a triangle near Almirante Zar Airport for at least three hours.",
-        "The lights dimmed and brightened until cloud hid them."
+        "NASA's IMAP probe spotted a curling filament at the heliosphere's edge and two bright clumps of particles between the tail's lobes.",
+        "The team presented its first six months of data at the AGU meeting on 8 December."
       ],
-      "rational_ar": "لا تفسير رسمي حتى الآن. الصور وحدها لا تثبت أن الأضواء جسم واحد ولا أنها ثابتة طوال الوقت.",
-      "rational_en": "No official explanation yet. Photos alone do not show the lights were one object, or that they stayed still the whole time.",
-      "source_name": "The Darkives",
-      "source_url": "https://thedarkives.org/news/story/nine-lights-reported-holding-triangular-formation-for-hours-near-trelew-airport",
+      "rational_ar": "الخيط متوقع نظريًا (دوامات)، وهيتأكد لو اتحرك ناحية الذيل خلال سنة تقريبًا. الكتلتان: لا تفسير منشور حتى الآن.",
+      "rational_en": "The filament was predicted by models (vortices) and should migrate toward the tail within about a year. The clumps: no published interpretation yet.",
+      "source_name": "New Scientist (10 Dec 2026)",
+      "source_url": "https://www.newscientist.com/article/2603644-astronomers-have-found-something-weird-at-the-edge-of-our-solar-system/",
       "update_of": "",
       "update_url": ""
     },
     {
-      "id": "caspr2-oscillopsia",
-      "date": "2026-12-03",
-      "title_ar": "نوبات يهتز فيها العالم أمام العينين",
-      "title_en": "Spells where the world shakes before the eyes",
+      "id": "pareidolia-seizures",
+      "date": "2026-12-09",
+      "status": "new",
+      "title_ar": "أكياس بلاستيك بتبان قطط .. وسببها نوبات صرع",
+      "title_en": "Plastic bags that looked like cats: the cause was seizures",
       "text_ar": [
-        "حالة نادرة في مجلة Neurology: رجل عمره 73 عامًا كانت تأتيه 5 إلى 6 نوبات في الساعة يرى فيها ما حوله يهتز (Oscillopsia).",
-        "التحاليل وجدت أجسامًا مضادة من نوع anti-CASPR2 في الدم."
+        "رجل عمره 36 سنة في تركيا كان بيشوف أكياس بلاستيك على شكل قطط في نوبات بتدوم 20 إلى 60 ثانية.",
+        "الأطباء لقوا تشوّهًا وعائيًا كهفيًا نحو 10 × 7 مم، وبعد استئصاله اختفت الأوهام."
       ],
       "text_en": [
-        "A rare case in Neurology: a 73-year-old man had 5 to 6 spells an hour in which his surroundings seemed to shake (oscillopsia).",
-        "Tests found anti-CASPR2 antibodies in his serum."
+        "A 36-year-old man in Turkey saw plastic bags as cats during episodes lasting 20 to 60 seconds.",
+        "Doctors found a cavernous malformation of about 10 x 7 mm; the illusions stopped after it was removed."
       ],
-      "rational_ar": "تفسير مناعي: تحسّن مع الكورتيزون، وعادت النوبات حين توقف العلاج، ثم هدأت باستئنافه.",
-      "rational_en": "An immune explanation: he improved on steroids, the spells returned when treatment stopped, and settled again when it resumed.",
-      "source_name": "Neurology",
-      "source_url": "https://www.neurology.org/doi/full/10.1212/WNL.0000000000218885",
+      "rational_ar": "تفسير الأطباء فرضية: التفريغ الكهربائي أربك مسار «ما هذا؟» في الرؤية. حالة واحدة، ومتابعتها أقل من 12 شهرًا.",
+      "rational_en": "The doctors' explanation is a hypothesis: seizure discharges disrupted the visual «what» pathway. One case, with under 12 months of follow-up.",
+      "source_name": "Medical Daily (9 Dec 2026), on a case in Journal of Neurosurgery: Case Lessons",
+      "source_url": "https://www.medicaldaily.com/seizures-plastic-bags-cats-brain-lesion-482218",
+      "update_of": "",
+      "update_url": ""
+    },
+    {
+      "id": "missing-xenon",
+      "date": "2026-12-10",
+      "status": "open",
+      "title_ar": "90% من الزينون اللي المفروض يكون في غلاف الأرض مفقود",
+      "title_en": "About 90% of the xenon Earth should have is missing",
+      "text_ar": [
+        "مقارنةً بنيازك الكوندريت، حوالي 90% من الزينون المتوقع في غلاف الأرض الجوي مش موجود، والغازات الأخف موجودة.",
+        "نفس النقص ظاهر في المريخ، وربما الزهرة."
+      ],
+      "text_en": [
+        "Compared with chondrite meteorites, about 90% of the xenon expected in Earth's atmosphere is unaccounted for, while lighter noble gases remain.",
+        "Mars shows the same shortfall, and possibly Venus."
+      ],
+      "rational_ar": "أفضل فرضية حالية: أيونات زينون تهرب للفضاء مع الهيدروجين. تحتاج «ضبطًا دقيقًا» حسب Bekaert، ولم تُحسم.",
+      "rational_en": "Leading hypothesis: ionised xenon escaped to space with hydrogen. It needs «quite a lot of fine-tuning» (Bekaert) and is not settled.",
+      "source_name": "New Scientist (10 Dec 2026)",
+      "source_url": "https://www.newscientist.com/article/2590417-the-great-xenon-paradox-that-has-puzzled-scientists-for-decades/",
       "update_of": "",
       "update_url": ""
     }
