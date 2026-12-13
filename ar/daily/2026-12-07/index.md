@@ -4,6 +4,12 @@
 
 ٧ ديسمبر ٢٠٢٦ · 2 دقائق قراءة · NWM, صفحة الشاهد, العزيف, Necronomicon, Lovecraft
 
+<!-- NL:IMG -->
+![الصفحة الأولى من مخطوطة لافكرافت «History of the Necronomicon» بخط إيده، وفي أولها: Original title Al Azif](cover.jpg)
+
+_المصدر: مخطوطة H. P. Lovecraft عبر Wikimedia Commons — ملكية عامة_
+<!-- /NL:IMG -->
+
 **تقارير NWM**
 
 _صفحة يومية من أرشيف NWM: مش آخر خبر، لكن قطعة من صورة أكبر بنكمّلها يوم بيوم._
