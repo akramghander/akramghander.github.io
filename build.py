@@ -369,7 +369,7 @@ def nwm_example(lang: str) -> str:
             <div><dt>التضخيم</dt><dd><a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a></dd></div>
             <div class="edge"><dt>الحافة</dt><dd>تقدر تعرف كل جملة جاية منين، مش إن الإجابة بقت أدق لوحدها.</dd></div>
           </dl>
-          <p>في تجربة على Claude، الجمل المعلَّمة بمصدرها طلعت من 0% لحوالي 90–100%.</p>
+          <p>في تجربة أولية على Claude، نسبة الجمل المعلَّمة بمصدرها طلعت من 0% لحوالي 90%.</p>
           <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">اقرأ المقال على Substack</a></p>
           <p><a class="go" href="/ar/prompt-engineering/#three-lines">التفاصيل في صفحة هندسة الأوامر →</a></p>
           <p class="nwm-stamp" aria-hidden="true">أرشيف NWM</p>
@@ -391,7 +391,7 @@ def nwm_example(lang: str) -> str:
             <div><dt>Amplification</dt><dd><a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></dd></div>
             <div class="edge"><dt>Edge</dt><dd>You can see where each claim comes from; it does not make answers more accurate by itself.</dd></div>
           </dl>
-          <p>In a Claude pilot, labeled claims rose from 0% to about 90–100%.</p>
+          <p>In an early pilot with Claude, the share of claims labeled with their source rose from 0% to about 90%.</p>
           <p><a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">Read the article on Medium</a></p>
           <p><a class="go" href="/prompt-engineering/#three-lines">Details on the prompt engineering page →</a></p>
           <p class="nwm-stamp" aria-hidden="true"><bdi lang="ar" dir="rtl">أرشيف NWM</bdi></p>
@@ -677,7 +677,7 @@ def anomaly_article(lang: str) -> str:
           <div>
             <span class="badge">متاح الآن</span>
             <h2>ملفات الخوارق في الماتريكس</h2>
-            <p>أرشيف تحقيقي لـ 42 حالة موثّقة.</p>
+            <p>أرشيف تحقيقي لـ 42 حالة متتبَّعة المصدر.</p>
             <div class="btn-row">
               <a class="btn btn-ink" href="/ar/anomaly-files/">صفحة الكتاب</a>
               <a class="btn btn-gold" href="{ANOMALY_AR_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle بالعربي على أمازون</a>
@@ -693,7 +693,7 @@ def anomaly_article(lang: str) -> str:
             <span class="badge">Available now</span>
             <h2>Anomaly Files in the Matrix</h2>
             <p>ملفات الخوارق في الماتريكس</p>
-            <p>An investigative archive of 42 documented real-world anomalies.</p>
+            <p>An investigative archive of 42 source-traced cases.</p>
             <div class="btn-row">
               <a class="btn btn-ink" href="/anomaly-files/">Book page</a>
               <a class="btn btn-gold" href="{ANOMALY_EN_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle on Amazon</a>

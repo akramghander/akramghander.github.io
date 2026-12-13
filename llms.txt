@@ -26,7 +26,7 @@ Notes for agents:
 - [Books (Arabic)](https://akramghander.github.io/ar/books/): The books page in Arabic.
 - [Between Science and Magic: Your AI Cosmic Agent](https://akramghander.github.io/between-science-and-magic/): A practical, no-code guide to building a personal AI agent; keeps four tiers of knowledge (established science, documented technology, open hypotheses, symbolic heritage) apart. Available now.
 - [بين العلم والسحر (Arabic)](https://akramghander.github.io/ar/between-science-and-magic/): The Arabic page for Between Science and Magic.
-- [Anomaly Files in the Matrix](https://akramghander.github.io/anomaly-files/): An investigative archive of 42 documented real-world anomalies, written with NWM; each file separates verified records from unresolved hypotheses. Available now.
+- [Anomaly Files in the Matrix](https://akramghander.github.io/anomaly-files/): An investigative archive of 42 source-traced cases, written with NWM; each file separates verified records from unresolved hypotheses. Available now.
 - [ملفات الخوارق في الماتريكس (Arabic)](https://akramghander.github.io/ar/anomaly-files/): The Arabic page for Anomaly Files in the Matrix.
 - [From the Matrix to Faith](https://akramghander.github.io/books/from-matrix-to-faith/): Coming soon (December 2026); no buy links yet.
 - [من الماتريكس للإيمان (Arabic)](https://akramghander.github.io/ar/books/from-matrix-to-faith/): The Arabic page for From the Matrix to Faith.
