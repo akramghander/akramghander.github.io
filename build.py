@@ -436,7 +436,7 @@ def inquiry_space(lang: str) -> str:
 def identity_copy(lang: str) -> tuple[str, str, str]:
     if lang == "ar":
         return NWM_SUMMARY_AR, (
-            "باحث مستقل وكاتب، أشتغل عند تقاطع الذكاء الاصطناعي والوعي وسلوك الإنسان. "
+            "أشتغل عند تقاطع الذكاء الاصطناعي والوعي وسلوك الإنسان. "
             "أضع ما يُقاس وما يُقال على طاولة واحدة، من غير ما أخلط الأنواع."
         ), "إيه اللي جاي بسببه؟"
     return NWM_SUMMARY_EN, (
