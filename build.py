@@ -1241,7 +1241,7 @@ def topic_groups(lang: str, **kw) -> str:
 
 
 def tv_interview_card(lang: str) -> str:
-    """The full TV interview card (first item on the videos page)."""
+    """The full TV interview card (videos page, in date order)."""
     if lang == "ar":
         title, alt = TV_TITLE, "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
         lines = [
@@ -1370,18 +1370,19 @@ def prompts_page(lang: str) -> str:
 
 def videos_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede, gh = "مهندس الوعي", "فيديوهات قصيرة على يوتيوب وإنستغرام وفيسبوك.", "الفيديوهات"
+        h1, lede, gh = "مهندس الوعي", "مقابلة تلفزيونية وفيديوهات قصيرة على يوتيوب وإنستغرام وفيسبوك.", "الفيديوهات"
     else:
-        h1, lede, gh = "مهندس الوعي", "Short videos on YouTube, Instagram and Facebook.", "Videos"
+        h1, lede, gh = "مهندس الوعي", "A TV interview and short videos on YouTube, Instagram and Facebook.", "Videos"
     rows = topic_items(lang, include_start=True, articles=False)
-    items = sorted((x for k in TOPIC_ORDER for x in rows[k]), key=lambda x: x[0], reverse=True)
+    items = [x for k in TOPIC_ORDER for x in rows[k]] + [(TV_UPLOAD_ISO, tv_interview_card(lang))]  # interview in date order
+    items = sorted(items, key=lambda x: x[0], reverse=True)
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>{esc(h1)}</h1>
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      <div class="media-group"><h2>{esc(gh)}</h2><div class="media-list">{tv_interview_card(lang)}{"".join(h for _, h in items)}</div></div>
+      <div class="media-group"><h2>{esc(gh)}</h2><div class="media-list">{"".join(h for _, h in items)}</div></div>
     </div></section>
     """
 
@@ -1707,8 +1708,9 @@ def _media_node(i: dict) -> dict:
 
 def item_list_ld(name: str, kinds: tuple[str, ...], lead: dict | None = None) -> dict:
     nodes = [_media_node(i) for i in MEDIA["visible"] if i["kind"] in kinds]
-    if lead is not None:  # featured item first (e.g. the TV interview on the videos page)
-        nodes.insert(0, {k: v for k, v in lead.items() if k != "@context"})
+    if lead is not None:  # extra item (the TV interview on the videos page), placed by date, newest first
+        nodes.append({k: v for k, v in lead.items() if k != "@context"})
+        nodes.sort(key=lambda n: n.get("uploadDate") or n.get("datePublished") or "", reverse=True)
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(nodes),
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "itemListElement": [{"@type": "ListItem", "position": n, "item": nd} for n, nd in enumerate(nodes, 1)]}
