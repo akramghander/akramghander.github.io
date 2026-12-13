@@ -269,6 +269,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
 <html lang="{html_lang}" dir="{dir_attr}">
 <head>
   <meta charset="utf-8">
+  <meta name="google-site-verification" content="_K-vgP65lkPvAeruTeXYQ9M4Zilnv3rNxq7S_HDvg38" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>{esc(title)}</title>
