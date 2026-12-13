@@ -1,5 +1,5 @@
 {
- "_readme": "Source of truth for the media/articles/videos lists. build.py renders pages from this file. scripts/pull_feeds.py only ADDS new items (hidden + needs_review); it never edits existing ones. Curated fields: display_title, topic, featured, featured_group, hidden, expires, lang. An item is hidden when hidden=true, or when expires (YYYY-MM-DD) is earlier than the build date. To publish a new item: set hidden=false and needs_review=false, fix display_title/topic, rebuild. Optional gloss_en / gloss_ar: a short explanatory rendering of a title in the other language, shown as a small line under the original title (gloss_en on English pages for non-English titles, gloss_ar on Arabic pages for non-Arabic titles). Empty (null) by default; a gloss is an editor's note, never Akram's title.",
+ "_readme": "Source of truth for the media/articles/videos lists. build.py renders pages from this file. scripts/pull_feeds.py only ADDS new items (hidden + needs_review); it never edits existing ones. Curated fields: display_title, topic, featured, featured_group, hidden, expires, lang. An item is hidden when hidden=true, or when expires (YYYY-MM-DD) is earlier than the build date. To publish a new item: set hidden=false and needs_review=false, fix display_title/topic, rebuild. Optional gloss_en / gloss_ar: a short explanatory rendering of a title in the other language, shown as a small line under the original title (gloss_en on English pages for non-English titles, gloss_ar on Arabic pages for non-Arabic titles). Empty (null) by default; a gloss is an editor's note, never Akram's title. Optional idea: a shared key for the same piece on several platforms or in both languages; the articles lists render items with the same idea as one row (a line per language with linked platform chips).",
  "topics": [
   "nwm",
   "ai",
@@ -259,7 +259,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "ai-era-train"
   },
   {
    "id": "substack:ai-era",
@@ -277,7 +278,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "ai-era-train"
   },
   {
    "id": "substack:2d5",
@@ -331,7 +333,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "ai-wont-take-your-job"
   },
   {
    "id": "medium:ai-wont-take-your-job-but-someone-using-it-will-e6c224c865a7",
@@ -349,7 +352,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "ai-wont-take-your-job"
   },
   {
    "id": "medium:the-universe-doesnt-do-coincidence-6227760855fa",
@@ -367,7 +371,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "universe-coincidence"
   },
   {
    "id": "substack:fde",
@@ -385,7 +390,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "universe-coincidence"
   },
   {
    "id": "substack:the-universe-doesnt-do-coincidence",
@@ -403,7 +409,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "universe-coincidence"
   },
   {
    "id": "medium:ca35938f6945",
@@ -421,7 +428,8 @@
    "expires": null,
    "needs_review": false,
    "gloss_en": null,
-   "gloss_ar": null
+   "gloss_ar": null,
+   "idea": "universe-coincidence"
   },
   {
    "id": "youtube:rdvg8nm0XDs",

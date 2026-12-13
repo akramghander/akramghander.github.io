@@ -741,7 +741,7 @@ def poster_figure(key: str, lang: str) -> str:
 
 
 def books_hub(lang: str) -> str:
-    viewer = book_viewer(lang)
+    viewer = ""  # page viewer hidden until real page scans exist (book_viewer() and the placeholder images are kept)
     if lang == "ar":
         return f"""
     <section class="page-hero"><div class="wrap">
@@ -757,7 +757,6 @@ def books_hub(lang: str) -> str:
         <a class="card soon-card" href="/ar/books/from-matrix-to-faith/">
           <span class="badge soon">قريبًا · ديسمبر ٢٠٢٦</span>
           <h3>من الماتريكس للإيمان</h3>
-          <p>مفيش غلاف نهائي ولا روابط شراء لسه.</p>
         </a>
       </div>
       {viewer}
@@ -777,7 +776,6 @@ def books_hub(lang: str) -> str:
         <a class="card soon-card" href="/books/from-matrix-to-faith/">
           <span class="badge soon">Coming soon · December 2026</span>
           <h3>From the Matrix to Faith</h3>
-          <p>No final cover and no buy links yet.</p>
         </a>
       </div>
       {viewer}
@@ -859,7 +857,7 @@ def book3_ar() -> str:
     return f"""
     <section class="page-hero"><div class="wrap">
       <h1>من الماتريكس للإيمان</h1>
-      <p class="kicker">قريبًا · ديسمبر ٢٠٢٦ — مفيش غلاف نهائي ولا روابط شراء لسه</p>
+      <p class="kicker">قريبًا · ديسمبر ٢٠٢٦</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>إنه كتاب لفهم المصفوفة الفيزيائية للحياة، من شواهد كونية وثوابت لا تتغيّر.</p>
@@ -874,7 +872,7 @@ def book3_en() -> str:
     <section class="page-hero"><div class="wrap">
       <h1>From the Matrix to Faith</h1>
       <p class="lede"><bdi lang="ar" dir="rtl">من الماتريكس للإيمان</bdi></p>
-      <p class="kicker">Coming soon · December 2026 — no final cover and no buy links yet</p>
+      <p class="kicker">Coming soon · December 2026</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>A book for understanding the physical matrix of life, through cosmic evidence and constants that do not change.</p>
@@ -1108,6 +1106,25 @@ def article_row(title: str, url: str, iso: str, platform: str, lang: str, relate
     )
 
 
+def idea_row(members: list[dict], lang: str, related: bool = False) -> str:
+    """One row for one idea: a line per language (page language first), title + linked platform chips."""
+    other_note = {"ar": "النسخة الإنجليزية", "en": "Arabic original"}
+    by_lang: dict[str, list[dict]] = {}
+    for m in sorted(members, key=lambda m: (0 if m["platform"] == "Substack" else 1, m["date"])):
+        by_lang.setdefault(m.get("lang") or lang, []).append(m)
+    lines = []
+    for l in sorted(by_lang, key=lambda l: 0 if l == lang else 1):
+        ms = by_lang[l]
+        first = ms[0]
+        chips = "".join(f'<a class="plat" href="{esc(m["url"])}">{esc(m["platform"])}</a>' for m in ms)
+        note = f'<span class="plat">{esc(other_note[lang])}</span>' if l != lang else ""
+        lines.append(f'<p class="start-link"><a class="title-link" href="{esc(first["url"])}">{title_html(first["display_title"], lang)}</a>'
+                     f'{gloss_line(first["url"], lang)}'
+                     f'<span class="meta">{chips}{note}{esc(fmt_date(min(m["date"] for m in ms), lang))}</span></p>')
+    rel = related_tv_line(lang) if related else ""
+    return f'<article class="media-item idea-item">{"".join(lines)}{rel}</article>'
+
+
 ICON_IG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>'
            '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>')
 ICON_FB = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.5V21z"/></svg>')
@@ -1137,14 +1154,25 @@ def topic_items(lang: str, include_start: bool, with_reels: bool = True, with_yo
     rows: dict[str, list[tuple[str, str]]] = {k: [] for k in TOPIC_ORDER}
     seen_related = False
     if articles:
-        for platform, lst in (("Substack", SUBSTACK), ("Medium", MEDIUM)):
-            for title, url, iso, topic in lst:
-                if not include_start and url in START_URLS:
-                    continue
-                rel = False
-                if related_once and url == AI_ERA_SUBSTACK and not seen_related:
-                    rel, seen_related = True, True
-                rows[topic].append((iso, article_row(title, url, iso, platform, lang, related=rel)))
+        # Items sharing an "idea" key in data/media.json (same piece on several platforms / in both languages)
+        # are rendered as ONE row; items without it stay single rows.
+        ideas: dict[str, list[dict]] = {}
+        for i in MEDIA["visible"]:
+            if i.get("kind") != "article" or i["platform"] not in ("Substack", "Medium"):
+                continue
+            if not include_start and i["url"] in START_URLS:
+                continue
+            ideas.setdefault(i.get("idea") or i["url"], []).append(i)
+        for members in ideas.values():
+            rel = False
+            if related_once and not seen_related and any(m["url"] == AI_ERA_SUBSTACK for m in members):
+                rel, seen_related = True, True
+            iso = max(m["date"] for m in members)
+            if len(members) == 1:
+                m = members[0]
+                rows[m["topic"]].append((iso, article_row(m["display_title"], m["url"], m["date"], m["platform"], lang, related=rel)))
+            else:
+                rows[members[0]["topic"]].append((iso, idea_row(members, lang, related=rel)))
     if with_youtube:
         for title, url, iso, topic in YOUTUBE:
             rows[topic].append((iso, video_row(title, iso, lang, url=url)))
@@ -1175,7 +1203,6 @@ def tv_interview_card(lang: str) -> str:
             "اتذاعت على كايرو دراما بلس (Cairo Drama Plus)، والنسخة على يوتيوب من رفع موقع مصر الحدث.",
         ]
         watch, full = "شاهد الفقرة (8:40)", "الحلقة كاملة (22:33)"
-        meta = f"اترفعت على يوتيوب يوم {fmt_date(TV_UPLOAD_ISO, 'ar')}"
         rel = (f'<p class="tv-related">اتكلمت فيها عن نفس فكرة مقال قطار <bdi dir="ltr">AI Era</bdi>: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "المقابلة التلفزيونية"
@@ -1186,7 +1213,6 @@ def tv_interview_card(lang: str) -> str:
             "It aired on Cairo Drama Plus (كايرو دراما بلس). The YouTube copy was uploaded by مصر الحدث.",
         ]
         watch, full = "Watch the segment (8:40)", "Full episode (22:33)"
-        meta = f"Uploaded to YouTube on {fmt_date(TV_UPLOAD_ISO, 'en')}"
         rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train”: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "TV interview"
@@ -1194,12 +1220,12 @@ def tv_interview_card(lang: str) -> str:
     return (
         f'<article class="media-item tv-item start-item"><a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
         f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="480" height="360"><span class="tv-play" aria-hidden="true">▶</span></a>'
-        f'<div class="tv-text"><p class="kicker-sm">{esc(label)}</p>'
+        f'<div class="tv-text"><h3 class="kicker-sm">{esc(label)}</h3>'
         f'<a class="title-link" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{title_html(title, lang)}</a>'
         f'{body}{rel}'
         f'<p class="tv-links"><a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(watch)}</a> · '
         f'<a href="{TV_EPISODE_URL}" target="_blank" rel="noopener">{esc(full)}</a></p>'
-        f'<p class="meta">{esc(meta)}</p></div></article>'
+        f'<p class="meta"><span class="plat">YouTube</span>{esc(fmt_date(TV_UPLOAD_ISO, lang))}</p></div></article>'
     )
 
 
@@ -1224,7 +1250,7 @@ def start_here(lang: str) -> str:
         members.sort(key=lambda i: 0 if i["platform"] == "Substack" else 1)
         entries = [(i["display_title"], i["url"], i["platform"], i["date"], notes[i["platform"]][0 if lang == "ar" else 1])
                    for i in members]
-        cards.append(f'<article class="media-item start-item"><p class="kicker-sm">{esc(g["title"][lang])}</p>'
+        cards.append(f'<article class="media-item start-item"><h3 class="kicker-sm">{esc(g["title"][lang])}</h3>'
                      f'<p>{esc(g["description"][lang])}</p>{_start_links(entries, lang)}</article>')
         if len(cards) == 1:
             cards.append(tv_interview_card(lang))
@@ -1723,10 +1749,10 @@ def build() -> None:
          home_page("ar"), None),
         ("/books/", "en", "books", "/books/", "Books — Akram Ghander | مهندس الوعي",
          "BETWEEN SCIENCE AND MAGIC and Anomaly Files in the Matrix are available now. From the Matrix to Faith is coming soon.",
-         books_hub("en"), "/assets/js/book-viewer.js"),
+         books_hub("en"), None),
         ("/ar/books/", "ar", "books", "/ar/books/", "الكتب — أكرم غندر | مهندس الوعي",
          "بين العلم والسحر وملفات الخوارق في الماتريكس متاحان الآن. من الماتريكس للإيمان قريبًا.",
-         books_hub("ar"), "/assets/js/book-viewer.js"),
+         books_hub("ar"), None),
         ("/books/from-matrix-to-faith/", "en", "book3", "/books/", "From the Matrix to Faith — coming soon",
          "A book for understanding the physical matrix of life. Coming in December 2026.", book3_en(), None),
         ("/ar/books/from-matrix-to-faith/", "ar", "book3", "/ar/books/", "من الماتريكس للإيمان — قريبًا",

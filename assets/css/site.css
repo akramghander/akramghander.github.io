@@ -1033,3 +1033,8 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
   .print-photo { padding: 8px 8px 22px; }
   .print-section { padding: 1.6rem 0 3rem; }
 }
+
+/* Start-here labels are h3 now (same look as before); idea rows: linked platform chips */
+h3.kicker-sm { line-height: 1.4; }
+a.plat { text-decoration: none; }
+a.plat:hover { color: var(--petrol, #0f4c5c); border-color: var(--petrol, #0f4c5c); }
