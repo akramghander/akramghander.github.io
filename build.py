@@ -24,11 +24,11 @@ SITE_INTRO_EN = "Akram Ghander (مهندس الوعي) is an independent researc
 
 NWM_SUMMARY_AR = (
     "منهج الشاهد المحايد (NWM, Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها "
-    "(علم مؤكد، ملاحظة غير مؤكدة، رمزية ثقافية، أو نص ديني)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
+    "(علم مؤكد، علم تجريبي / قيد البحث، رمزية ثقافية، أو نص ديني)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ."
 )
 NWM_SUMMARY_EN = (
     "The Neutral Witness Methodology (NWM) tags each claim by its source (established science, "
-    "unconfirmed observation, cultural symbolism, or religious text), draws the edge between them, and leaves the judgment to the reader."
+    "experimental science / ongoing research, cultural symbolism, or religious text), draws the edge between them, and leaves the judgment to the reader."
 )
 
 NWM_TITLE = "The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation"
@@ -961,7 +961,7 @@ def research_page(lang: str) -> str:
       <p class="intro">{esc(NWM_SUMMARY_AR)}</p>
       {poster_figure("neutral-witness", "ar")}
       <div class="cards">
-        {paper_card("NWM v2", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والرصد غير المحسوم، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
+        {paper_card("NWM v2", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والعلم التجريبي / قيد البحث، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "إعادة قراءة نقوش صخرية قديمة كسجلات محتملة لظواهر بلازما (Z-pinch)، امتدادًا لفرضية بيرات (2003)، مع اقتراح بُعد سلوكي تكميلي.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "فرضية عمل: هل يحدث اقتران كهرومغناطيسي قابل للقياس بين الشبكات البلورية ونشاط الدماغ، بشروط حساسية الفرد البيولوجية؟", "10.5281/zenodo.22141871", DOI_CR)}
         {paper_card("النسخة العربية", CR_AR_TITLE, "النسخة العربية من ورقة Conditional Resonance. نسخة أولية (preprint) على Zenodo، نُشرت في 2 يوليو 2026.", "10.5281/zenodo.21129204 (النسخة 21129205)", DOI_CR_AR)}
@@ -1002,7 +1002,7 @@ def research_page(lang: str) -> str:
       <p class="intro">{esc(NWM_SUMMARY_EN)}</p>
       {poster_figure("neutral-witness", "en")}
       <div class="cards">
-        {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
+        {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003), and proposing a complementary behavioral dimension.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "A working hypothesis: can measurable electromagnetic coupling occur between crystal lattices and brain activity, as a function of individual biological sensitivity?", "10.5281/zenodo.22141871", DOI_CR)}
         <a class="card paper" href="https://doi.org/10.5281/zenodo.22798972"><span class="badge">Preprint</span><h3>Subjectively available time</h3><p>Sampling, processing, events, and motor prediction as one scoring rule.</p><p class="doi">10.5281/zenodo.22798972 (version 22798973)</p></a>

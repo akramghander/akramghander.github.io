@@ -5,7 +5,7 @@
 Notes for agents:
 
 - Arabic name: أكرم غندر. The site is bilingual: English pages are at the root, Arabic pages are under /ar/. The newsletter is Arabic only.
-- NWM (Neutral Witness Methodology) tags each claim by its type of support (established science, unconfirmed observation, cultural symbolism, or religious text), draws the edge between them, and leaves the judgement to the reader.
+- NWM (Neutral Witness Methodology) tags each claim by its type of support (established science, experimental science / ongoing research, cultural symbolism, or religious text), draws the edge between them, and leaves the judgement to the reader.
 - The 3-line rule makes answers traceable (each claim says where it comes from); it does not make answers more accurate by itself.
 - Research papers are Zenodo preprints. Links below are concept DOIs, which always resolve to the latest version.
 - The author's map of search and AI visibility: SEO (Search Engine Optimization) → AEO (Answer Engine Optimization) → GEO (Generative Engine Optimization) → AIVO → ADO/ARO. ADO/ARO (Agent Discovery Optimization / Agent Recommendation Optimization) and AIVO are the author's own terms; ADO/ARO means being found and recommended by AI agents.
@@ -43,7 +43,7 @@ Notes for agents:
 
 ## Method
 
-- [The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation](https://doi.org/10.5281/zenodo.22133791): The NWM paper; a procedure for presenting evidence from confirmed science, unconfirmed observation, cultural symbolism, and religious text without merging them or issuing a judgement. Zenodo preprint (concept DOI).
+- [The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation](https://doi.org/10.5281/zenodo.22133791): The NWM paper; a procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgement. Zenodo preprint (concept DOI).
 - [The 3-line rule](https://akramghander.github.io/prompt-engineering/#three-lines): Three lines added to a prompt so every claim is labeled with its type of support, each source's limits are stated, and the final judgement stays with the reader. The gain is traceability, not accuracy.
 - [The 3-line rule (Arabic)](https://akramghander.github.io/ar/prompt-engineering/#three-lines): The same section in Arabic.
 - [Tag the Source. Draw the Edge. Leave the Judgement.](https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7): The article explaining the 3-line rule (Medium).
