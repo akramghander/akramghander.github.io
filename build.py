@@ -34,7 +34,7 @@ NWM_SUMMARY_EN = (
 NWM_TITLE = "The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation"
 SPACE_TITLE = "Space Weather and Plasma Astrophysics: A Neutral Witness Analytical Framework for Morphological Convergence in Ancient Petroglyphs"
 CR_TITLE = "Conditional Resonance ..... Micro-Electromagnetic Coupling Between Crystal Lattices and Human Brainwaves as a Function of Individual Biological Sensitivity"
-BOOK_EN = "BETWEEN SCIENCE AND MAGIC: Your AI Cosmic Agent: The Personal Intelligence"
+BOOK_EN = "Between Science and Magic: Your AI Cosmic Agent"
 BOOK_AR = "بين العلم والسحر"
 ASIN_EN = "B0H1Z54YFD"
 ASIN_AR = "B0GX2SM22Z"
@@ -126,6 +126,7 @@ NAV = {
         ("/videos/", "Videos"),
         ("/books/", "Books"),
         ("/articles/", "Articles"),
+        ("/ar/daily/", "Newsletter (Arabic)"),
         ("/research/", "Deep research"),
         ("/prompt-engineering/", "Prompt engineering"),
         ("/self-development/", "Self-development & work"),
@@ -688,7 +689,7 @@ def bsm_article(lang: str) -> str:
             <span class="badge">متاح الآن</span>
             <h2>{esc(BOOK_AR)}</h2>
             <p>{esc(BOOK_EN)}</p>
-            <p>الدليل العملي الأول — بدون أكواد — لبناء وكيلك الكوني الذكي.</p>
+            <p>دليل عملي — بدون أكواد — لبناء وكيلك الكوني الذكي.</p>
             <div class="btn-row">
               <a class="btn btn-ink" href="/ar/between-science-and-magic/">صفحة الكتاب</a>
               <a class="btn btn-gold" href="{BSM_AR_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle بالعربي على أمازون</a>
@@ -704,7 +705,7 @@ def bsm_article(lang: str) -> str:
             <span class="badge">Available now</span>
             <h2>{esc(BOOK_EN)}</h2>
             <p>{esc(BOOK_AR)}</p>
-            <p>The first practical no-code guide to building your AI Cosmic Agent.</p>
+            <p>A practical no-code guide to building your AI Cosmic Agent.</p>
             <div class="btn-row">
               <a class="btn btn-ink" href="/between-science-and-magic/">Book page</a>
               <a class="btn btn-gold" href="{BSM_EN_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle on Amazon</a>
@@ -788,8 +789,8 @@ def book1_ar() -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">متاح الآن</p>
       <h1>{esc(BOOK_AR)}</h1>
-      <p class="lede">Your AI Cosmic Agent: The Personal Intelligence</p>
-      <p class="note">الدليل العملي الأول (بدون أكواد برمجية) لبناء وكيلك الكوني الذكي.</p>
+      <p class="lede">Your AI Cosmic Agent</p>
+      <p class="note">دليل عملي (بدون أكواد برمجية) لبناء وكيلك الكوني الذكي.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <blockquote class="quote">«أي تكنولوجيا متقدمة بما يكفي — لا تختلف عن السحر»<cite>آرثر سي. كلارك</cite></blockquote>
@@ -817,7 +818,7 @@ def book1_en() -> str:
       <p class="kicker">Available now</p>
       <h1>{esc(BOOK_EN)}</h1>
       <p class="lede"><bdi lang="ar" dir="rtl">{esc(BOOK_AR)}</bdi></p>
-      <p class="note">The first practical guide (no coding required) to building your own AI Cosmic Agent. A practical no-code system merging proven psychology, modern AI, and ancient symbolic tools.</p>
+      <p class="note">A practical guide (no coding required) to building your own AI Cosmic Agent. A practical no-code system merging proven psychology, modern AI, and ancient symbolic tools.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <blockquote class="quote">“Any sufficiently advanced technology is indistinguishable from magic.”<cite>Arthur C. Clarke</cite></blockquote>
