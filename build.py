@@ -1106,12 +1106,31 @@ def _split_latin(text: str, rx: "re.Pattern[str] | None" = None) -> list[str]:
 
 
 def related_tv_line(lang: str) -> str:
-    """Small related line under an AI Era article, pointing to the TV segment (same time and topic). Max one per page."""
+    """Small related line under an AI Era article, pointing to the TV segment (research pages). Max one per page."""
     if lang == "ar":
         return (f'<p class="meta related">ومعاها: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
                 f'المقابلة التلفزيونية على كايرو دراما بلس</a></p>')
     return (f'<p class="meta related">Related: <a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
             f'TV interview on Cairo Drama Plus</a></p>')
+
+
+def tv_pointer(lang: str) -> str:
+    """Compact TV-interview pointer inside the AI Era article card (articles page). Max one per page.
+    The full card lives first on the videos page."""
+    if lang == "ar":
+        title, line = TV_TITLE, "اتكلمت فيها عن نفس فكرة المقال، على كايرو دراما بلس (Cairo Drama Plus)."
+        more, href, label = "النسخة الكاملة في صفحة الفيديوهات ←", "/ar/videos/", "المقابلة التلفزيونية"
+        alt = "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
+    else:
+        title, line = TV_TITLE_EN, "I talked about the same idea as this article, on Cairo Drama Plus (كايرو دراما بلس)."
+        more, href, label = "Full card on the videos page →", "/videos/", "TV interview"
+        alt = "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
+    return (f'<div class="tv-pointer"><a class="tv-mini" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
+            f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="120" height="68"><span class="tv-play" aria-hidden="true">▶</span></a>'
+            f'<div class="tv-pointer-text"><span class="kicker-sm">{esc(label)}</span>'
+            f'<a class="tv-pointer-title" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{title_html(title, lang)}</a>'
+            f'<p class="meta">{mixed_html(line, lang)}</p>'
+            f'<p class="meta"><a class="tv-pointer-more" href="{href}">{esc(more)}</a></p></div></div>')
 
 
 # Optional gloss lines from data/media.json (empty by default), keyed by the item's link.
@@ -1125,15 +1144,15 @@ def gloss_line(link: str | None, lang: str) -> str:
     return f'<p class="meta gloss" lang="{lang}">{esc(g)}</p>'
 
 
-def article_row(title: str, url: str, iso: str, platform: str, lang: str, related: bool = False) -> str:
-    rel = related_tv_line(lang) if related else ""
+def article_row(title: str, url: str, iso: str, platform: str, lang: str, related: bool = False, pointer: bool = False) -> str:
+    rel = tv_pointer(lang) if pointer else (related_tv_line(lang) if related else "")
     return (
         f'<article class="media-item"><a class="title-link" href="{esc(url)}">{title_html(title, lang)}</a>'
         f'{gloss_line(url, lang)}<p class="meta"><span class="plat">{esc(platform)}</span>{esc(fmt_date(iso, lang))}</p>{rel}</article>'
     )
 
 
-def idea_row(members: list[dict], lang: str, related: bool = False) -> str:
+def idea_row(members: list[dict], lang: str, related: bool = False, pointer: bool = False) -> str:
     """One row for one idea: a line per language (page language first), title + linked platform chips."""
     other_note = {"ar": "النسخة الإنجليزية", "en": "Arabic original"}
     by_lang: dict[str, list[dict]] = {}
@@ -1148,7 +1167,7 @@ def idea_row(members: list[dict], lang: str, related: bool = False) -> str:
         lines.append(f'<p class="start-link"><a class="title-link" href="{esc(first["url"])}">{title_html(first["display_title"], lang)}</a>'
                      f'{gloss_line(first["url"], lang)}'
                      f'<span class="meta">{chips}{note}{esc(fmt_date(min(m["date"] for m in ms), lang))}</span></p>')
-    rel = related_tv_line(lang) if related else ""
+    rel = tv_pointer(lang) if pointer else (related_tv_line(lang) if related else "")
     return f'<article class="media-item idea-item">{"".join(lines)}{rel}</article>'
 
 
@@ -1197,9 +1216,9 @@ def topic_items(lang: str, include_start: bool, with_reels: bool = True, with_yo
             iso = max(m["date"] for m in members)
             if len(members) == 1:
                 m = members[0]
-                rows[m["topic"]].append((iso, article_row(m["display_title"], m["url"], m["date"], m["platform"], lang, related=rel)))
+                rows[m["topic"]].append((iso, article_row(m["display_title"], m["url"], m["date"], m["platform"], lang, pointer=rel)))
             else:
-                rows[members[0]["topic"]].append((iso, idea_row(members, lang, related=rel)))
+                rows[members[0]["topic"]].append((iso, idea_row(members, lang, pointer=rel)))
     if with_youtube:
         for title, url, iso, topic in YOUTUBE:
             rows[topic].append((iso, video_row(title, iso, lang, url=url)))
@@ -1222,7 +1241,7 @@ def topic_groups(lang: str, **kw) -> str:
 
 
 def tv_interview_card(lang: str) -> str:
-    """The TV interview card (Start here block on the articles page; first item on the videos page)."""
+    """The full TV interview card (first item on the videos page)."""
     if lang == "ar":
         title, alt = TV_TITLE, "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
         lines = [
@@ -1267,7 +1286,7 @@ def _start_links(entries: list[tuple[str, str, str, str, str]], lang: str) -> st
 
 
 def start_here(lang: str) -> str:
-    """'Start here' block: featured groups from data/media.json (by order), the TV interview card after the first."""
+    """'Start here' block: featured groups from data/media.json (by order). The TV interview is a compact pointer in the AI Era group."""
     groups = sorted(MEDIA["featured_groups"].items(), key=lambda kv: kv[1]["order"])
     h = "ابدأ من هنا" if lang == "ar" else "Start here"
     notes = {"Substack": ("", "Arabic original"), "Medium": ("النسخة الإنجليزية", "English version")}
@@ -1279,8 +1298,6 @@ def start_here(lang: str) -> str:
                    for i in members]
         cards.append(f'<article class="media-item start-item"><h3 class="kicker-sm">{esc(g["title"][lang])}</h3>'
                      f'<p>{esc(g["description"][lang])}</p>{_start_links(entries, lang)}</article>')
-        if len(cards) == 1:
-            cards.append(tv_interview_card(lang))
     return (f'<div class="media-group start-here"><h2>{esc(h)}</h2><div class="media-list">'
             f'{"".join(cards)}</div></div>')
 
