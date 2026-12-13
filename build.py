@@ -516,10 +516,14 @@ def home_page(lang: str) -> str:
         p_alt = "أكرم غندر، صورة أبيض وأسود من لقائه على قناة كايرو دراما بلس"
         i_alt = "أكرم غندر في استوديو برنامج «أحلى يوم» على قناة كايرو دراما بلس أثناء اللقاء، وشعار القناة في الركن"
         i_cap = "من لقائي على كايرو دراما بلس، برنامج «أحلى يوم»"
+        beach_alt = "أكرم غندر على صخور البحر"
+        beach_cap = "أكرم غندر"
     else:
         p_alt = "Akram Ghander, black-and-white portrait from his interview on Cairo Drama Plus"
         i_alt = "Akram Ghander in the studio of «Ahla Yom» on Cairo Drama Plus during the interview, with the channel logo in the corner"
         i_cap = "From my interview on Cairo Drama Plus, «Ahla Yom»"
+        beach_alt = "Akram Ghander on the rocks by the sea"
+        beach_cap = "Akram Ghander"
     portrait = f"""
         <figure class="print-figure print-portrait">
           <div class="print-photo">
@@ -542,6 +546,15 @@ def home_page(lang: str) -> str:
             </a>
           </div>
           <figcaption><a href="{INTERVIEW_URL}" target="_blank" rel="noopener noreferrer">{esc(i_cap)}</a></figcaption>
+        </figure>
+        <figure class="print-figure" style="max-width:420px;margin:2rem auto 0">
+          <div class="print-photo">
+            <picture>
+              <source type="image/webp" srcset="/assets/img/akram/akram-beach-color.webp">
+              <img src="/assets/img/akram/akram-beach-color.jpg" width="900" height="1167" alt="{esc(beach_alt)}" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption>{esc(beach_cap)}</figcaption>
         </figure>
       </div>
     </section>"""
