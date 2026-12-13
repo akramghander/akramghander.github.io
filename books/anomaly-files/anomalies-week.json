@@ -145,5 +145,91 @@
       "update_of": "",
       "update_url": ""
     }
+  ],
+  "archive": [
+    {
+      "id": "oregon-fireball",
+      "date": "2026-12-02",
+      "status": "",
+      "title_ar": "كرة نارية فوق أوريغون .. نيزك ساطع ولا قمر Starlink؟",
+      "title_en": "A fireball over Oregon: a bolide or a returning Starlink satellite?",
+      "text_ar": [
+        "فجر الأربعاء 2 ديسمبر، نحو 2:17 صباحًا بالتوقيت المحلي، أضاءت كرة نارية سماء أوريغون.",
+        "جمعية الشهب الأمريكية تلقت 50 بلاغًا من سان خوسيه جنوبًا حتى فانكوفر شمالًا، وظهر الجسم على رادار الطقس."
+      ],
+      "text_en": [
+        "Before dawn on Wednesday 2 December, around 2:17 a.m. local time, a fireball lit up the Oregon sky.",
+        "The American Meteor Society received 50 reports from San Jose to Vancouver, and the object showed on weather radar."
+      ],
+      "update_en": "Jim Todd (Oregon Museum of Science and Industry): most likely a bolide exploding perhaps 90-100 miles up; a re-entering Starlink satellite is the alternative. The many reports conflicted.",
+      "rational_ar": "الأرجح عند Jim Todd من متحف أوريغون للعلوم والصناعة: نيزك ساطع (Bolide) انفجر على ارتفاع ربما 90 إلى 100 ميل، مع احتمال بديل أنه قمر Starlink يعود إلى الغلاف الجوي.",
+      "rational_en": "Most likely, per Jim Todd of the Oregon Museum of Science and Industry: a bolide that exploded perhaps 90 to 100 miles up; the alternative is a Starlink satellite re-entering the atmosphere.",
+      "source_name": "UPI (3 Dec 2026)",
+      "source_url": "https://www.upi.com/Odd_News/2026/12/03/fireball-meteor-oregon-bolide-satellite/8281796323802",
+      "extra_sources": [
+        {
+          "name": "Rogue Valley Times / The Oregonian (4 Dec 2026)",
+          "url": "https://rv-times.com/2026/12/04/a-bright-flash-lit-up-the-oregon-night-sky-what-was-it/"
+        }
+      ],
+      "update_of": "",
+      "update_md_ar": [
+        "فجر الأربعاء 2 ديسمبر، نحو 2:17 صباحًا بالتوقيت المحلي،\nأضاءت كرة نارية سماء أوريغون.",
+        "جمعية الشهب الأمريكية تلقت 50 بلاغًا من سان خوسيه جنوبًا حتى فانكوفر شمالًا،\nوظهر الجسم على رادار الطقس،\nوتحدث شهود عن دويّ صوتي.",
+        "التفسير الأرجح عند Jim Todd من متحف أوريغون للعلوم والصناعة:\nنيزك ساطع (Bolide) انفجر على ارتفاع ربما 90 إلى 100 ميل،\nمع احتمال بديل أنه قمر Starlink يعود إلى الغلاف الجوي.\nوالطريف أن كثرة الشهادات لم تحسم الأمر،\nلأن البلاغات جاءت متضاربة كما قال."
+      ],
+      "update_sources": [
+        {
+          "name": "UPI: Mysterious fireball erupts in the night sky over Oregon (3 ديسمبر 2026)",
+          "url": "https://www.upi.com/Odd_News/2026/12/03/fireball-meteor-oregon-bolide-satellite/8281796323802"
+        },
+        {
+          "name": "Rogue Valley Times / The Oregonian: A bright flash lit up the Oregon night sky (4 ديسمبر 2026)",
+          "url": "https://rv-times.com/2026/12/04/a-bright-flash-lit-up-the-oregon-night-sky-what-was-it/"
+        }
+      ]
+    },
+    {
+      "id": "talca-lights",
+      "date": "2026-12-04",
+      "status": "explained",
+      "title_ar": "أضواء تالكا في تشيلي .. ضوء أرضي على السحب",
+      "title_en": "The Talca lights in Chile: ground beams on the clouds",
+      "text_ar": [
+        "في 31 أكتوبر صوّر شخص في مدينة تالكا التشيلية أضواء بيضاء تتحرك على السحب، ومعها أشكال لامعة داخل الصورة.",
+        "مكتب SEFAA التابع لهيئة الطيران المدني في تشيلي حلّل 3,087 إطارًا من الفيديو، وراجع رصد السحب وحركة الطيران القريبة."
+      ],
+      "text_en": [
+        "On 31 October someone in Talca, Chile, filmed white lights moving across the clouds, with bright shapes in the frame.",
+        "SEFAA, part of Chile's civil aviation authority, analysed 3,087 video frames and checked cloud data and nearby air traffic."
+      ],
+      "update_en": "SEFAA case 2305 (published 4 December): a ground light projected onto cloud layers plus lens reflections from street lamps; the report does not name who ran the lights.",
+      "rational_ar": "خلاصة SEFAA في الحالة 2305 (نُشرت 4 ديسمبر): ضوء أرضي مُسلّط على طبقات السحب، وانعكاسات عدسة من أعمدة الإنارة. التقرير لا يحدد من شغّل الأضواء.",
+      "rational_en": "SEFAA case 2305 (published 4 December): a ground light projected onto the cloud layers, plus lens reflections from street lamps. The report does not say who ran the lights.",
+      "source_name": "SEFAA (DGAC Chile), case 2305",
+      "source_url": "https://sefaa.dgac.gob.cl/2026/12/04/casos-noviembre-2026/",
+      "extra_sources": [
+        {
+          "name": "Dark Fires",
+          "url": "https://darkfires.org/chile-traced-the-talca-lights-to-beams-projected-onto-clouds/"
+        }
+      ],
+      "update_of": "",
+      "update_md_ar": [
+        "في 31 أكتوبر صوّر شخص في مدينة تالكا التشيلية أضواء بيضاء تتحرك على السحب،\nومعها أشكال لامعة داخل الصورة.",
+        "مكتب SEFAA التابع لهيئة الطيران المدني في تشيلي حلّل 3,087 إطارًا من الفيديو،\nوحدّد مكان الكاميرا،\nوراجع رصد السحب من محطة General Freire وحركة الطيران القريبة.",
+        "الخلاصة في الحالة 2305 (نُشرت 4 ديسمبر):\nضوء أرضي مُسلّط على طبقات السحب،\nوانعكاسات عدسة من أعمدة الإنارة.\nلكن التقرير لا يحدد من شغّل الأضواء ولا أي جهاز استُخدم ..\nالضوء ظهر، وصاحبه بقي بلا اسم."
+      ],
+      "update_sources": [
+        {
+          "name": "Dark Fires: Chile Traced the Talca Lights to Beams Projected Onto Clouds",
+          "url": "https://darkfires.org/chile-traced-the-talca-lights-to-beams-projected-onto-clouds/"
+        },
+        {
+          "name": "SEFAA (DGAC Chile): Casos Noviembre 2026، الحالة 2305",
+          "url": "https://sefaa.dgac.gob.cl/2026/12/04/casos-noviembre-2026/"
+        }
+      ]
+    }
   ]
 }

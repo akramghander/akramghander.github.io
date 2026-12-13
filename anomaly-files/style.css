@@ -477,6 +477,8 @@ footer a:hover{color:var(--text)}
 .afx-gal img{display:block;width:100%;height:auto;aspect-ratio:800/1159}
 .afx-gal figcaption{margin-top:14px;font-size:14px;color:var(--muted)}
 .afx-gal figcaption b{display:block;color:var(--paper);font-size:15px;font-weight:600}
+.afx-past-h{margin:44px 0 0;font-size:18px;color:var(--brass)}
+.afx-week.afx-past{margin-top:16px}
 .afx-week{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:40px}
 .afx-card{background:linear-gradient(180deg,#1d1c19,#171614);border:1px solid var(--line-d);border-radius:16px;padding:22px 22px 18px;position:relative;display:flex;flex-direction:column;gap:8px}
 .afx-card::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:56px;height:3px;background:var(--seal)}
