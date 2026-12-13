@@ -1118,7 +1118,7 @@ def tv_pointer(lang: str) -> str:
     """Compact TV-interview pointer inside the AI Era article card (articles page). Max one per page.
     The full card lives first on the videos page."""
     if lang == "ar":
-        title, line = TV_TITLE, "اتكلمت فيها عن نفس فكرة المقال، على كايرو دراما بلس (Cairo Drama Plus)."
+        title, line = TV_TITLE, "اتكلمت فيها عن نفس فكرة المقال، على قناة كايرو دراما بلس."
         more, href, label = "النسخة الكاملة في صفحة الفيديوهات ←", "/ar/videos/", "المقابلة التلفزيونية"
         alt = "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
     else:
