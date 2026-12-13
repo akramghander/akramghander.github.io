@@ -53,7 +53,8 @@ BTOP_AR = "https://btop-ads-coder.github.io/ar/"  # confirmed HTTP 200
 SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
 
-X_URL = "https://x.com/AkramGhander3"
+X_URL = "https://x.com/akramghander"  # main X account (approved 2026-12-13)
+X_OLD_URL = "https://x.com/AkramGhander3"  # older account, kept in sameAs only
 BSM_AR_KINDLE = f"https://www.amazon.com/dp/{ASIN_AR}"
 BSM_EN_KINDLE = f"https://www.amazon.com/dp/{ASIN_EN}"
 ANOMALY_AR_KINDLE = "https://www.amazon.com/dp/B0HB2BZNWW"
@@ -92,8 +93,13 @@ def load_schema() -> dict:
                 node["url"] = ORIGIN + "/"
             same = list(node.get("sameAs") or [])
             if X_URL not in same:
-                # Keep LinkedIn in schema only, as previously agreed; insert X if missing.
-                same.append(X_URL)
+                # Main X account goes first, right before the older one (both stay in sameAs).
+                if X_OLD_URL in same:
+                    same.insert(same.index(X_OLD_URL), X_URL)
+                else:
+                    same.append(X_URL)
+            if X_OLD_URL not in same:
+                same.append(X_OLD_URL)
             node["sameAs"] = same
             desc = node.get("description")
             if isinstance(desc, str):
@@ -291,7 +297,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   <meta name="twitter:description" content="{esc(description)}">
   <meta name="twitter:image" content="{esc(OG_IMAGE)}">
   <meta name="twitter:image:alt" content="{esc(og_img_alt)}">
-  <meta name="twitter:site" content="@AkramGhander3">
+  <meta name="twitter:site" content="@akramghander">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -326,7 +332,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
         <a href="https://www.amazon.com/author/akramghander">Amazon</a>
         <a href="{ORCID}">ORCID</a>
 {btop_footer}        <a href="{SUBSTACK_HOME}" target="_blank" rel="noopener noreferrer">Substack</a>
-        <a href="{X_URL}">X @AkramGhander3</a>
+        <a href="{X_URL}">X @akramghander</a>
         <a href="/feed.xml">{feed_label}</a>
       </div>
       <small>© 2026 Akram Ghander | أكرم غندر</small>
@@ -1503,7 +1509,7 @@ def links_page(lang: str) -> str:
         ("Reddit", "https://www.reddit.com/user/Akram-Ghander/"),
         ("Linktree", "https://linktr.ee/akramghander5"),
         ("Gumroad", "https://akram4life.gumroad.com/l/sbceco"),
-        ("X @AkramGhander3", X_URL),
+        ("X @akramghander", X_URL),
         ("البريد" if ar else "Email", "mailto:akramghander5@gmail.com"),
     ]
     links = "".join(f'<a href="{esc(u)}">{mixed_html(n, lang)}</a>' for n, u in items)

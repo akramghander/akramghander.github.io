@@ -72,5 +72,6 @@ Notes for agents:
 - [Substack](https://akramghander.substack.com/): Arabic articles.
 - [ORCID 0009-0009-5967-9250](https://orcid.org/0009-0009-5967-9250): Research identifier.
 - [LinkedIn @akramghander](https://www.linkedin.com/in/akramghander): Professional profile.
+- [X @akramghander](https://x.com/akramghander): Main X account.
 - [Self-development](https://akramghander.github.io/self-development/): Send a question by message, plus the Inquiry Space for untangling controversial questions with NWM. Not therapy, medical advice, or a treatment claim.
 - [Self-development (Arabic)](https://akramghander.github.io/ar/self-development/): The same page in Arabic.
