@@ -565,7 +565,7 @@ def home_page(lang: str) -> str:
         <div>
           <p class="kicker">{esc(kicker)}</p>
           <h1>Akram Ghander | أكرم غندر</h1>
-          <p class="alias">مهندس الوعي</p>
+          <p class="alias">{"باحث مستقل · مهندس الوعي" if lang == "ar" else "Independent Researcher · مهندس الوعي"}</p>
           <p class="intro-para">{esc(SITE_INTRO_AR if lang == "ar" else SITE_INTRO_EN)}</p>
           <p class="lede">{esc(bio)}</p>
           <p class="lede">{esc(nwm)}</p>
