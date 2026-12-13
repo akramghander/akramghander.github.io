@@ -1222,7 +1222,7 @@ def topic_groups(lang: str, **kw) -> str:
 
 
 def tv_interview_card(lang: str) -> str:
-    """The single TV interview card (shown once, inside the Start here block)."""
+    """The TV interview card (Start here block on the articles page; first item on the videos page)."""
     if lang == "ar":
         title, alt = TV_TITLE, "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
         lines = [
@@ -1364,7 +1364,7 @@ def videos_page(lang: str) -> str:
       <p class="lede">{esc(lede)}</p>
     </div></section>
     <section class="section"><div class="wrap">
-      <div class="media-group"><h2>{esc(gh)}</h2><div class="media-list">{"".join(h for _, h in items)}</div></div>
+      <div class="media-group"><h2>{esc(gh)}</h2><div class="media-list">{tv_interview_card(lang)}{"".join(h for _, h in items)}</div></div>
     </div></section>
     """
 
@@ -1688,8 +1688,10 @@ def _media_node(i: dict) -> dict:
             "inLanguage": i["lang"], "sameAs": [i["urls"]["facebook"]], "author": {"@id": PERSON_ID}}
 
 
-def item_list_ld(name: str, kinds: tuple[str, ...]) -> dict:
+def item_list_ld(name: str, kinds: tuple[str, ...], lead: dict | None = None) -> dict:
     nodes = [_media_node(i) for i in MEDIA["visible"] if i["kind"] in kinds]
+    if lead is not None:  # featured item first (e.g. the TV interview on the videos page)
+        nodes.insert(0, {k: v for k, v in lead.items() if k != "@context"})
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(nodes),
             "itemListOrder": "https://schema.org/ItemListOrderDescending",
             "itemListElement": [{"@type": "ListItem", "position": n, "item": nd} for n, nd in enumerate(nodes, 1)]}
@@ -1697,8 +1699,8 @@ def item_list_ld(name: str, kinds: tuple[str, ...]) -> dict:
 
 PAGE_EXTRA_HEAD["/ar/articles/"] = _ld_script(TV_INTERVIEW_LD) + _ld_script(item_list_ld("المقالات", ("article",)))
 PAGE_EXTRA_HEAD["/articles/"] = _ld_script(_TV_LD_EN) + _ld_script(item_list_ld("Articles", ("article",)))
-PAGE_EXTRA_HEAD["/ar/videos/"] = _ld_script(item_list_ld("الفيديوهات", ("video", "reel")))
-PAGE_EXTRA_HEAD["/videos/"] = _ld_script(item_list_ld("Videos", ("video", "reel")))
+PAGE_EXTRA_HEAD["/ar/videos/"] = _ld_script(item_list_ld("الفيديوهات", ("video", "reel"), lead=TV_INTERVIEW_LD))
+PAGE_EXTRA_HEAD["/videos/"] = _ld_script(item_list_ld("Videos", ("video", "reel"), lead=_TV_LD_EN))
 
 
 # ---- Page-level JSON-LD nodes (one @id per language page; site-wide graph untouched) ----------------------
