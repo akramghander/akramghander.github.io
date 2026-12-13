@@ -16,7 +16,6 @@
         "Five House members asked the Defense Intelligence Agency (DIA) for six intelligence reports by 4 December.",
         "As of 11 December the Center for Anomalous Research found no public reply from the agency."
       ],
-      "update_ar": "وزارة الحرب نشرت الدفعة التاسعة يوم 11 ديسمبر، وبيانها ما بيذكرش التقارير الستة.",
       "update_en": "The Department of War published its ninth release on 11 December; its statement does not mention the six reports.",
       "rational_ar": "الطلب عن سجلات، مش عن أجسام مؤكدة. لا رد علني من DIA، ورد خاص للنواب ممكن يكون حصل.",
       "rational_en": "The request is for records, not for confirmed objects. No public DIA reply; a private reply to the members cannot be ruled out.",
@@ -32,8 +31,35 @@
           "url": "https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/"
         }
       ],
-      "update_of": "weekly",
-      "update_url": "/ar/weekly/2026-W50/"
+      "update_of": "",
+      "update_md_ar": [
+        "**الأصل:** يوم 28 نوفمبر نشرت [New York Post](https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/) خطابين بتاريخ 20 نوفمبر.\nخمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير استخباراتية عن أجسام غامضة،\nوحددوا 4 ديسمبر للرد.",
+        "**الجديد:** الموعد عدّى،\nولحد 11 ديسمبر [Center for Anomalous Research](https://centerforanomalousresearch.com/briefing-4-december-11-2026/) ما لقيش أي رد علني من DIA ([تقريرهم يوم 5 ديسمبر](https://centerforanomalousresearch.com/dia-deadline-passed-in-silence-december-5-2026/)).\nوهم نفسهم بيقولوا إن رد خاص للنواب ممكن يكون حصل.\nوفي 11 ديسمبر [وزارة الحرب](https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/) نشرت الدفعة التاسعة من ملفات UAP، و[CBS](https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/) بتقول إنها 81 ملف.\nبيان الوزارة ما بيذكرش التقارير الستة،\nوما فحصناش ملفات الدفعة واحد واحد.\nالحالة: لسه مفتوحة، ومفيش رد رسمي معلن.",
+        "**السؤال المفتوح:** هل هتظهر التقارير الستة في دفعة جاية، ولا هييجي رد علني يشرح ليه لأ؟\nبين نشر دفعات وطلب لسه من غير رد ..\nمحتاجين نفصل الاتنين في الحكم."
+      ],
+      "update_sources": [
+        {
+          "name": "New York Post (28 نوفمبر 2026)",
+          "url": "https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/"
+        },
+        {
+          "name": "Center for Anomalous Research (5 ديسمبر 2026)",
+          "url": "https://centerforanomalousresearch.com/dia-deadline-passed-in-silence-december-5-2026/"
+        },
+        {
+          "name": "Center for Anomalous Research، Briefing #4 (11 ديسمبر 2026)",
+          "url": "https://centerforanomalousresearch.com/briefing-4-december-11-2026/"
+        },
+        {
+          "name": "U.S. Department of War (11 ديسمبر 2026)",
+          "url": "https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/"
+        },
+        {
+          "name": "CBS News (11 ديسمبر 2026)",
+          "url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/"
+        }
+      ],
+      "update_url": ""
     },
     {
       "id": "aaro-smoke-object",

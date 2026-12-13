@@ -1038,3 +1038,62 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 h3.kicker-sm { line-height: 1.4; }
 a.plat { text-decoration: none; }
 a.plat:hover { color: var(--petrol, #0f4c5c); border-color: var(--petrol, #0f4c5c); }
+
+/* ---- Newsletter sections + collapsed update box (2026-12-13) ---- */
+.nl-sec { display: inline-block; font-size: 0.78rem; font-weight: 700; line-height: 1.6; padding: 0.02rem 0.7rem; border-radius: var(--pill); border: 1px solid currentColor; text-decoration: none; white-space: nowrap; background: var(--card); }
+.nl-sec:hover { background: #fff; text-decoration: none; }
+.nl-sec-tech { color: var(--blue); }
+.nl-sec-anomalies { color: #b4531a; }
+.nl-sec-witness { color: var(--petrol); }
+.nl-article .nl-meta .nl-sec { font-size: 0.82rem; }
+.nl-hub [hidden], .nl-list [hidden] { display: none !important; }
+.nl-hub .nl-h { font-size: 1.2rem; margin: 2rem 0 0.8rem; }
+.nl-lead { background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--petrol); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin: 0 0 1.6rem; box-shadow: var(--shadow-soft); }
+.nl-lead .nl-k { margin: 0 0 0.3rem; color: var(--petrol); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; }
+.nl-lead h2 { font-size: 1.3rem; line-height: 1.65; margin: 0 0 0.4rem; }
+.nl-lead h2 a { color: var(--ink); text-decoration: none; }
+.nl-lead h2 a:hover { color: var(--petrol); }
+.nl-lead p { margin: 0.4rem 0 0; color: var(--ink-soft); }
+.nl-lead .meta, .nl-item .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem; }
+.nl-lead .nl-go { margin-top: 0.9rem; }
+.nl-secgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1rem; margin: 0 0 1.6rem; }
+.nl-seccard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.nl-seccard picture, .nl-seccard .nl-secimg { display: block; width: 100%; }
+.nl-seccard .nl-secimg { height: 8.5rem; object-fit: cover; object-position: center 25%; }
+.nl-seccard-b { padding: 0.95rem 1.05rem 1.05rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.nl-seccard .nl-sec-name { margin: 0; font-weight: 800; font-size: 1.05rem; }
+.nl-seccard-tech .nl-sec-name a { color: var(--blue); }
+.nl-seccard-anomalies .nl-sec-name a { color: #b4531a; }
+.nl-seccard-witness .nl-sec-name a { color: var(--petrol); }
+.nl-seccard .nl-sec-blurb { margin: 0 0 0.35rem; font-size: 0.88rem; color: var(--muted); }
+.nl-seccard .title-link { line-height: 1.65; }
+.nl-seccard .meta { margin: 0.3rem 0 0; font-size: 0.85rem; }
+.nl-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.nl-filter[hidden] { display: none; }
+.nl-filter button { font: inherit; font-size: 0.92rem; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink-soft); border-radius: var(--pill); padding: 0.3rem 1rem; }
+.nl-filter button[aria-pressed="true"] { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.nl-filter button:focus-visible { outline: 2px solid var(--petrol); outline-offset: 2px; }
+/* «نشرة اليوم» block on section pages */
+.nlx .nlx-k { margin: 0 0 0.2rem; font-size: 0.85rem; font-weight: 700; color: var(--petrol); }
+.nlx h2 { margin: 0 0 0.7rem; font-size: 1.3rem; }
+.nlx-lead { background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--petrol); border-radius: 16px; padding: 0.95rem 1.1rem; }
+.nlx-lead .nlx-t { display: block; font-weight: 750; line-height: 1.7; color: var(--ink); text-decoration: none; }
+.nlx-lead .nlx-t:hover { color: var(--petrol); }
+.nlx-lead .nlx-m { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.nlx-lead .nlx-x { margin: 0.45rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.nlx .nlx-h { margin: 1.1rem 0 0.4rem; font-size: 1rem; }
+.nlx-list { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; }
+.nlx-list time { color: var(--muted); font-size: 0.82rem; margin-inline-start: 0.4rem; white-space: nowrap; }
+.nlx .nlx-all { margin: 0.9rem 0 0; font-weight: 700; }
+.nlx-anomalies .nlx-k { color: #b4531a; }
+/* «تحديث المعلومة»: collapsed, opens on tap/click (details/summary; the text stays in the HTML) */
+.nl-update { background: var(--gold-bg, #e8f0f7); border: 1px solid var(--line); border-inline-start: 4px solid var(--orange, #c8742c); border-radius: 18px; margin: 2.2rem 0 1rem; }
+.nl-update > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.8rem 1.25rem; font-weight: 700; font-size: 1.05rem; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.nl-update > details > summary::-webkit-details-marker { display: none; }
+.nl-update > details > summary::marker { content: ""; }
+.nl-update > details > summary::after { content: "\25BE"; font-size: 0.9em; transition: transform 0.15s ease; }
+.nl-update > details[open] > summary::after { transform: rotate(180deg); }
+.nl-update > details > summary:focus-visible { outline: 2px solid var(--petrol); outline-offset: 2px; border-radius: 14px; }
+.nl-update .nl-upd-body { padding: 0 1.25rem 1.1rem; }
+.nl-update .nl-upd-story { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--muted); }
+

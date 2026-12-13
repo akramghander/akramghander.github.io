@@ -140,28 +140,6 @@ SEO ← AEO ← GEO ← AIVO ← ADO/ARO
 - حافظ على بيانات المنتج والأسعار والإرجاع صح ومتسقة.
 - قرّر موقفك من الوكلاء: تفتح ولا تقفل، واختبر الاتنين.
 
-## تحديث المعلومة
-
-**الأصل:** يوم 28 نوفمبر نشرت [New York Post](https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/) خطابين بتاريخ 20 نوفمبر.
-خمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير استخباراتية عن أجسام غامضة،
-وحددوا 4 ديسمبر للرد.
-
-**الجديد:** الموعد عدّى،
-ولحد 11 ديسمبر [Center for Anomalous Research](https://centerforanomalousresearch.com/briefing-4-december-11-2026/) ما لقيش أي رد علني من DIA ([تقريرهم يوم 5 ديسمبر](https://centerforanomalousresearch.com/dia-deadline-passed-in-silence-december-5-2026/)).
-وهم نفسهم بيقولوا إن رد خاص للنواب ممكن يكون حصل.
-وفي 11 ديسمبر [وزارة الحرب](https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/) نشرت الدفعة التاسعة من ملفات UAP، و[CBS](https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/) بتقول إنها 81 ملف.
-بيان الوزارة ما بيذكرش التقارير الستة،
-وما فحصناش ملفات الدفعة واحد واحد.
-الحالة: لسه مفتوحة، ومفيش رد رسمي معلن.
-
-**السؤال المفتوح:** هل هتظهر التقارير الستة في دفعة جاية، ولا هييجي رد علني يشرح ليه لأ؟
-بين نشر دفعات وطلب لسه من غير رد ..
-محتاجين نفصل الاتنين في الحكم.
-
-المصدر: [New York Post (28 نوفمبر 2026)](https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/)، [Center for Anomalous Research (5 ديسمبر 2026)](https://centerforanomalousresearch.com/dia-deadline-passed-in-silence-december-5-2026/)، [Center for Anomalous Research، Briefing #4 (11 ديسمبر 2026)](https://centerforanomalousresearch.com/briefing-4-december-11-2026/)، [U.S. Department of War (11 ديسمبر 2026)](https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/)، [CBS News (11 ديسمبر 2026)](https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/)
-
-[وقد نجدها في ملف الخوارق؟](https://akramghander.github.io/ar/books/anomaly-files/)
-
 ## المصادر
 
 - [Search Engine Land: Kevin Indig، Everything we ever wanted to know about AI clicks on Google (9 ديسمبر 2026)](https://searchengineland.com/ai-clicks-google-everything-503915)
