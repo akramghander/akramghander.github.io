@@ -255,7 +255,13 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
             f'  <link rel="alternate" hreflang="ar" href="{esc(ORIGIN + ar_url)}">\n'
             f'  <link rel="alternate" hreflang="x-default" href="{esc(ORIGIN + en_url)}">\n'
         )
-    btop_footer = (f'        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">B.Top</a>\n'
+    # Home pages only: quiet founder mention on the footer B.Top link (NWM stays the hero focus).
+    if path in ("/", "/ar/"):
+        btop_label = ("مؤسس B.Top — خدمات متكاملة للبيزنس أونلاين" if lang == "ar"
+                      else "Founder of B.Top — integrated online-business services")
+    else:
+        btop_label = "B.Top"
+    btop_footer = (f'        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">{esc(btop_label)}</a>\n'
                    if footer_btop else "")
     feed_label = "النشرة (RSS)" if lang == "ar" else "Newsletter RSS"
     feed_title = "النشرة | أكرم غندر" if lang == "ar" else "Newsletter (Arabic) | Akram Ghander"
