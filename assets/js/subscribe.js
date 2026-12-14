@@ -11,7 +11,7 @@
    ===================================================================================== */
 (function () {
   var EMAIL_FORM = {
-    action: "",              // <-- THE ONE PLACE: paste the form action URL here
+    action: "https://app.kit.com/forms/10332224/subscriptions", // Kit form "Newsletter site" (uid 3a8332124a)
     method: "post",
     field: "email_address",  // Kit's default field name for the address
     hidden: {}               // extra hidden fields the service asks for, e.g. { "some_name": "value" }
