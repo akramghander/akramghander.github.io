@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/subscribe.js" defer></script>
   <script src="/assets/js/lines.js" defer></script>
   <script type="application/ld+json">
 {
@@ -263,6 +264,18 @@
         <a href="https://akramghander.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
         <a href="https://x.com/akramghander">X @akramghander</a>
         <a href="/feed.xml">Newsletter RSS</a>
+        <div class="sub-menu sub-foot" data-sub-menu>
+          <button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-panel-foot">Subscribe</button>
+          <div class="sub-panel" id="sub-panel-foot" role="group" aria-label="Ways to subscribe">
+            <ul>
+              <!-- EMAIL SLOT: placeholder until Kit is connected. Not a form. To enable, set EMAIL_FORM.action in /assets/js/subscribe.js (single place); the script turns this item into the real form. -->
+              <li class="sub-soon" data-sub-email aria-disabled="true"><span class="sub-t">By email<span class="sub-badge">Coming soon</span></span><span class="sub-h">Email subscription is coming soon.</span></li>
+              <li><a href="/feed.xml"><span class="sub-t">RSS</span><span class="sub-h">Follow in any news reader</span></a></li>
+              <li><a href="https://akramghander.substack.com/" target="_blank" rel="noopener noreferrer"><span class="sub-t">Substack</span><span class="sub-h">Subscribe there and get new posts by email</span></a></li>
+              <li><a href="https://medium.com/@akramghander5" target="_blank" rel="noopener noreferrer"><span class="sub-t">Medium</span><span class="sub-h">Follow my articles on Medium</span></a></li>
+            </ul>
+          </div>
+        </div>
       </div>
       <small>© 2026 Akram Ghander | أكرم غندر</small>
     </div>

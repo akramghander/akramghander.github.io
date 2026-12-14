@@ -41,7 +41,7 @@ One post per day. Folder name = date (YYYY-MM-DD, Africa/Cairo date). This name 
 
 3. DELETE the line that starts with <meta name="robots" content="noindex, nofollow"> (it is only for the template),
    and delete the HTML comment at the top of <article> that begins "TEMPLATE for".
-   Keep the author block, the signature «أ.غ — أرشيف NWM» and the disabled subscribe form as they are.
+   Keep the author block, the signature «أ.غ — أرشيف NWM» and the subscribe menu («اشترك» card, nl-sub-card) as they are.
 
 4. Add the post to ar/daily/posts.json. It is a JSON array; the page sorts newest first by "date".
    Add one object per post:
@@ -136,7 +136,7 @@ C. Rules and notes
 - Dates: use the Africa/Cairo date. posts.json "date" and the folder name must match.
 - To fix or remove a post: edit or delete its folder, then update posts.json / issues.json, feed.xml and
   sitemap.xml to match.
-- The email subscribe form is disabled on purpose until Akram connects a provider. Leave it.
+- The subscribe menu keeps «بالإيميل» as «قريبًا» until Akram connects Kit; the single wiring point is EMAIL_FORM.action in assets/js/subscribe.js. Leave the block as it is.
 - Author schema (Person «أكرم غندر», ORCID) is already in the templates. Do not change it.
 
 ---------------------------------------------------------------------------

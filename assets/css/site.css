@@ -1148,3 +1148,38 @@ html[dir="rtl"] .page-hero.hero-bg {
   .page-hero.hero-bg { padding: 2.4rem 0 2rem; }
   .page-hero.hero-bg.hb-tech, .page-hero.hero-bg.hb-witness { background-position: 50% 50%; }
 }
+
+/* ---- Subscribe menu («اشترك» / Subscribe). Markup + behaviour: assets/js/subscribe.js ---- */
+.sub-menu { position: relative; display: inline-block; }
+.sub-btn { font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1.15rem; border-radius: var(--pill); border: 1px solid var(--petrol); background: var(--petrol); color: #fff; font-weight: 650; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+.sub-btn::after { content: "\25BE"; font-size: 0.8em; transition: transform 0.15s ease; }
+.sub-open > .sub-btn::after { transform: rotate(180deg); }
+.sub-btn:hover { background: var(--petrol-soft); border-color: var(--petrol-soft); }
+.sub-btn:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 3px; }
+.sub-panel { position: absolute; inset-inline-start: 0; top: calc(100% + 0.45rem); z-index: 60; width: min(19rem, calc(100vw - 1.5rem)); background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 34px rgba(15, 40, 50, 0.16); padding: 0.35rem; text-align: start; }
+.sub-panel[hidden] { display: none; }
+.sub-up > .sub-panel { top: auto; bottom: calc(100% + 0.45rem); }
+.sub-panel ul { list-style: none; margin: 0; padding: 0; }
+.sub-panel li { margin: 0; }
+.sub-panel a, .site-footer .sub-panel a { display: block; padding: 0.6rem 0.8rem; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.sub-panel a:hover, .site-footer .sub-panel a:hover { background: var(--gold-bg); color: var(--ink); }
+.sub-panel a:focus-visible { outline: 2px solid var(--petrol); outline-offset: -2px; }
+.sub-t { display: block; font-weight: 700; color: var(--ink); font-size: 0.98rem; line-height: 1.6; }
+.sub-h { display: block; color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
+.sub-soon { padding: 0.6rem 0.8rem; opacity: 0.8; }
+.sub-badge { display: inline-block; margin-inline-start: 0.5rem; padding: 0 0.6rem; border: 1px solid var(--line); border-radius: var(--pill); font-size: 0.74rem; font-weight: 600; color: var(--petrol); background: var(--paper); vertical-align: 0.1em; }
+.sub-email-form { display: grid; gap: 0.4rem; padding: 0.6rem 0.8rem; }
+.sub-email-row { display: flex; gap: 0.4rem; }
+.sub-email-row input { flex: 1 1 auto; min-width: 0; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.6rem; background: #fff; color: var(--ink); }
+.sub-email-row button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 0.45rem 0.9rem; background: var(--petrol); color: #fff; font-weight: 600; }
+/* without JS the list is simply shown under the button */
+.sub-menu:not(.sub-js) .sub-panel { position: static; width: auto; margin-top: 0.5rem; box-shadow: none; }
+.sub-menu:not(.sub-js) .sub-btn { display: none; }
+/* card on newsletter pages */
+.nl-sub-card .sub-menu { margin-top: 0.8rem; }
+.nl-article .nl-sub-card h2, .nl-sub-card h2 { margin-top: 0; }
+/* footer variant: quiet outlined pill, opens upward */
+.sub-foot .sub-btn { background: transparent; color: #eef3f9; border-color: #6f94a8; padding: 0.05rem 0.9rem; font-weight: 600; }
+.sub-foot .sub-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #9ec5f2; }
+.sub-foot .sub-btn:focus-visible { outline-color: #9ec5f2; }
+.sub-foot .sub-panel { color: var(--ink); }

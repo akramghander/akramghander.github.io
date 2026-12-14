@@ -64,6 +64,35 @@ ANOMALY_EN_KINDLE = "https://www.amazon.co.uk/dp/B0H8L2TPM7"
 #   anomaly-files/ and ar/anomaly-files/
 #   between-science-and-magic/ and ar/between-science-and-magic/
 #   ar/daily/ and ar/weekly/ (newsletter trees, see HAND_MAINTAINED_TREES; feed.xml is also hand-maintained)
+# ---- Subscribe menu (free «اشترك» / Subscribe), footer variant. Markup is mirrored on the hand-maintained newsletter trees
+# (ar/daily, ar/weekly use the card variant from their _template.html). Behaviour: assets/js/subscribe.js.
+# EMAIL SLOT: the «By email / بالإيميل» entry is a placeholder until Kit is connected; set EMAIL_FORM.action in assets/js/subscribe.js.
+_SUB_T = {
+    "ar": dict(btn="اشترك", label="طرق الاشتراك", email="بالإيميل", soon="قريبًا", email_h="هنفعّل الاشتراك بالإيميل قريبًا.",
+               rss_h="تابع في أي قارئ أخبار", sub_h="اشترك هناك وتوصلك المقالات على إيميلك", med_h="تابع مقالاتي على Medium"),
+    "en": dict(btn="Subscribe", label="Ways to subscribe", email="By email", soon="Coming soon", email_h="Email subscription is coming soon.",
+               rss_h="Follow in any news reader", sub_h="Subscribe there and get new posts by email", med_h="Follow my articles on Medium"),
+}
+
+
+def sub_menu_footer(lang, ind="        "):
+    t = _SUB_T[lang]
+    lines = [
+        '<div class="sub-menu sub-foot" data-sub-menu>',
+        f'  <button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-panel-foot">{t["btn"]}</button>',
+        f'  <div class="sub-panel" id="sub-panel-foot" role="group" aria-label="{t["label"]}">',
+        '    <ul>',
+        '      <!-- EMAIL SLOT: placeholder until Kit is connected. Not a form. To enable, set EMAIL_FORM.action in /assets/js/subscribe.js (single place); the script turns this item into the real form. -->',
+        f'      <li class="sub-soon" data-sub-email aria-disabled="true"><span class="sub-t">{t["email"]}<span class="sub-badge">{t["soon"]}</span></span><span class="sub-h">{t["email_h"]}</span></li>',
+        f'      <li><a href="/feed.xml"><span class="sub-t">RSS</span><span class="sub-h">{t["rss_h"]}</span></a></li>',
+        f'      <li><a href="https://akramghander.substack.com/" target="_blank" rel="noopener noreferrer"><span class="sub-t">Substack</span><span class="sub-h">{t["sub_h"]}</span></a></li>',
+        f'      <li><a href="https://medium.com/@akramghander5" target="_blank" rel="noopener noreferrer"><span class="sub-t">Medium</span><span class="sub-h">{t["med_h"]}</span></a></li>',
+        '    </ul>',
+        '  </div>',
+        '</div>']
+    return ("\n" + ind).join(lines)
+
+
 SUBSTACK_HOME = "https://akramghander.substack.com/"  # verified HTTP 200 and canonical, 4 Dec 2026
 OG_IMAGE = f"{ORIGIN}/assets/img/og-share.jpg"
 
@@ -302,6 +331,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/subscribe.js" defer></script>
   <script src="/assets/js/lines.js" defer></script>
   <script type="application/ld+json">
 {schema_json}
@@ -334,6 +364,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
 {btop_footer}        <a href="{SUBSTACK_HOME}" target="_blank" rel="noopener noreferrer">Substack</a>
         <a href="{X_URL}">X @akramghander</a>
         <a href="/feed.xml">{feed_label}</a>
+        {sub_menu_footer(lang)}
       </div>
       <small>© 2026 Akram Ghander | أكرم غندر</small>
     </div>
