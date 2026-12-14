@@ -1109,3 +1109,42 @@ a.plat:hover { color: var(--petrol, #0f4c5c); border-color: var(--petrol, #0f4c5
 .tv-pointer-title:hover { text-decoration: underline; }
 .tv-pointer .meta { margin: 0.2rem 0 0; }
 .tv-pointer-more { color: var(--petrol, #0f4c5c); font-weight: 600; }
+
+/* ---- Section hero backgrounds (2026-12-14): image as background + dark overlay for readable white text ---- */
+.page-hero.hero-bg {
+  --hb-img: none;
+  position: relative;
+  padding: 3.4rem 0 2.8rem;
+  margin-bottom: 0.4rem;
+  color: #fff;
+  background-color: #0b1630;
+  background-image: linear-gradient(90deg, rgba(8,16,34,0.88) 0%, rgba(8,16,34,0.68) 55%, rgba(8,16,34,0.5) 100%), var(--hb-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+html[dir="rtl"] .page-hero.hero-bg {
+  background-image: linear-gradient(270deg, rgba(8,16,34,0.88) 0%, rgba(8,16,34,0.68) 55%, rgba(8,16,34,0.5) 100%), var(--hb-img);
+}
+.page-hero.hero-bg.hb-tech { background-position: center 70%; --hb-img: url("/assets/img/sections/hero-tech.jpg"); --hb-img: image-set(url("/assets/img/sections/hero-tech.webp") type("image/webp"), url("/assets/img/sections/hero-tech.jpg") type("image/jpeg")); }
+.page-hero.hero-bg.hb-witness { background-position: center 30%; --hb-img: url("/assets/img/sections/hero-witness.jpg"); --hb-img: image-set(url("/assets/img/sections/hero-witness.webp") type("image/webp"), url("/assets/img/sections/hero-witness.jpg") type("image/jpeg")); }
+.page-hero.hero-bg h1,
+.page-hero.hero-bg .lede {
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  animation: none;
+  text-shadow: 0 1px 14px rgba(0,0,0,0.45);
+}
+.page-hero.hero-bg .lede { color: #e8eef6; -webkit-text-fill-color: #e8eef6; }
+.page-hero.hero-bg .kicker {
+  background: none;
+  color: #f0cf8e;
+  -webkit-text-fill-color: #f0cf8e;
+  animation: none;
+}
+.page-hero.hero-bg h1::after { background: #f0cf8e; animation: none; }
+@media (max-width: 640px) {
+  .page-hero.hero-bg { padding: 2.4rem 0 2rem; }
+  .page-hero.hero-bg.hb-tech, .page-hero.hero-bg.hb-witness { background-position: 50% 50%; }
+}
