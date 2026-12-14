@@ -1169,8 +1169,8 @@ html[dir="rtl"] .page-hero.hero-bg {
 .sub-soon { padding: 0.6rem 0.8rem; opacity: 0.8; }
 .sub-badge { display: inline-block; margin-inline-start: 0.5rem; padding: 0 0.6rem; border: 1px solid var(--line); border-radius: var(--pill); font-size: 0.74rem; font-weight: 600; color: var(--petrol); background: var(--paper); vertical-align: 0.1em; }
 .sub-email-form { display: grid; gap: 0.4rem; padding: 0.6rem 0.8rem; }
-.sub-email-row { display: flex; gap: 0.4rem; }
-.sub-email-row input { flex: 1 1 auto; min-width: 0; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.6rem; background: #fff; color: var(--ink); }
+.sub-email-row { display: flex; gap: 0.4rem; min-width: 0; }
+.sub-email-row input { flex: 1 1 0; width: 0; min-width: 0; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.6rem; background: #fff; color: var(--ink); }
 .sub-email-row button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 0.45rem 0.9rem; background: var(--petrol); color: #fff; font-weight: 600; }
 /* without JS the list is simply shown under the button */
 .sub-menu:not(.sub-js) .sub-panel { position: static; width: auto; margin-top: 0.5rem; box-shadow: none; }
