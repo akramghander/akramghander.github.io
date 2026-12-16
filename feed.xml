@@ -6,8 +6,18 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:45:00 +0200</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:45:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل Anthropic عندها 8 وكلاء (AI Agents) لكل موظف؟ .. الرقم صح، بس القسمة بتضلّل</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-16/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-16/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:45:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>تكنولوجيا</category>
+      <description>تقرير NWM: تقرير Anthropic قال إن حوالي 43 ألف وكيل كانوا شغالين في نفس اللحظة مقابل حوالي 5,300 موظف. قسمة «8 لكل موظف» من عند الناس، والتقرير نفسه قال إن الموظفين ما قلّوش وإن عدد الرسايل والكود بيبالغ في الإنتاجية.</description>
+    </item>
     <item>
       <title>هل جوجل «نقلت ريحة» لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت</title>
       <link>https://akramghander.github.io/ar/daily/2026-12-15/</link>
