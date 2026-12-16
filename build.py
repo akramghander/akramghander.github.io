@@ -1284,6 +1284,7 @@ def tv_interview_card(lang: str) -> str:
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "المقابلة التلفزيونية"
         quote = (f'<blockquote class="quote tv-quote"><p>«اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة»</p>'
+                 f'<figure class="tv-quote-clip"><video controls playsinline preload="none" poster="/assets/video/interview-quote.jpg" width="640" height="360" title="أكرم غندر يقول الجملة في لقاء كايرو دراما بلس"><source src="/assets/video/interview-quote.mp4" type="video/mp4"></video><figcaption>اسمع الجملة بصوتي (٧ ثواني من اللقاء)</figcaption></figure>'
                  f'<cite>من لقائي على كايرو دراما بلس · <a href="{TV_SEGMENT_URL}&amp;t=323s" target="_blank" rel="noopener">5:23</a></cite></blockquote>')
     else:
         title, alt = TV_TITLE_EN, "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
@@ -1297,6 +1298,7 @@ def tv_interview_card(lang: str) -> str:
         label = "TV interview"
         quote = (f'<blockquote class="quote tv-quote"><p lang="ar" dir="rtl">«اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة»</p>'
                  f'<p class="tv-quote-en">“Whoever can take 50 ideas from AI and come out with just one excellent idea.” <span class="tv-quote-note">(translation)</span></p>'
+                 f'<figure class="tv-quote-clip"><video controls playsinline preload="none" poster="/assets/video/interview-quote.jpg" width="640" height="360" title="Akram Ghander saying the line in the Cairo Drama Plus interview"><source src="/assets/video/interview-quote.mp4" type="video/mp4"></video><figcaption>Hear it in my voice (7 seconds from the interview)</figcaption></figure>'
                  f'<cite>From my interview on Cairo Drama Plus (<bdi dir="rtl" lang="ar">كايرو دراما بلس</bdi>) · <a href="{TV_SEGMENT_URL}&amp;t=323s" target="_blank" rel="noopener">5:23</a></cite></blockquote>')
     body = "".join(f"<p>{mixed_html(x, lang)}</p>" for x in lines)
     return (
