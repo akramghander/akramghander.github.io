@@ -892,6 +892,11 @@ abbr.gl:focus-visible { outline: 2px solid var(--orange, #c8742c); outline-offse
 .tv-text p { margin: 0.2rem 0 0; }
 .tv-links a { color: var(--petrol, #0f4c5c); font-weight: 600; }
 @media (max-width: 640px) { .tv-item { grid-template-columns: 1fr; } }
+.tv-quote { margin: 0.7rem 0 0.4rem; padding: 0.7rem 0.95rem; }
+.tv-quote p { margin: 0; font-size: 1.08rem; font-weight: 600; color: var(--ink, inherit); line-height: 1.7; }
+.tv-quote .tv-quote-en { margin-top: 0.3rem; font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); }
+.tv-quote .tv-quote-note { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+.tv-quote cite a { color: var(--petrol, #0f4c5c); }
 
 /* Media page v2 (2026-12-11): platform labels, start-here block, icon links */
 .plat { display: inline-block; font-size: 0.72rem; line-height: 1.4; padding: 0 0.5rem; margin-inline-end: 0.45rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: transparent; }

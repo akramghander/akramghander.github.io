@@ -1283,6 +1283,8 @@ def tv_interview_card(lang: str) -> str:
         rel = (f'<p class="tv-related">اتكلمت فيها عن نفس فكرة مقال قطار <bdi dir="ltr">AI Era</bdi>: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "المقابلة التلفزيونية"
+        quote = (f'<blockquote class="quote tv-quote"><p>«اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة»</p>'
+                 f'<cite>من لقائي على كايرو دراما بلس · <a href="{TV_SEGMENT_URL}&amp;t=323s" target="_blank" rel="noopener">5:23</a></cite></blockquote>')
     else:
         title, alt = TV_TITLE_EN, "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
         lines = [
@@ -1293,13 +1295,16 @@ def tv_interview_card(lang: str) -> str:
         rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train”: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "TV interview"
+        quote = (f'<blockquote class="quote tv-quote"><p lang="ar" dir="rtl">«اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة»</p>'
+                 f'<p class="tv-quote-en">“Whoever can take 50 ideas from AI and come out with just one excellent idea.” <span class="tv-quote-note">(translation)</span></p>'
+                 f'<cite>From my interview on Cairo Drama Plus (<bdi dir="rtl" lang="ar">كايرو دراما بلس</bdi>) · <a href="{TV_SEGMENT_URL}&amp;t=323s" target="_blank" rel="noopener">5:23</a></cite></blockquote>')
     body = "".join(f"<p>{mixed_html(x, lang)}</p>" for x in lines)
     return (
         f'<article class="media-item tv-item start-item"><a class="tv-thumb" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
         f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="480" height="360"><span class="tv-play" aria-hidden="true">▶</span></a>'
         f'<div class="tv-text"><h3 class="kicker-sm">{esc(label)}</h3>'
         f'<a class="title-link" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{title_html(title, lang)}</a>'
-        f'{body}{rel}'
+        f'{body}{quote}{rel}'
         f'<p class="tv-links"><a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(watch)}</a> · '
         f'<a href="{TV_EPISODE_URL}" target="_blank" rel="noopener">{esc(full)}</a></p>'
         f'<p class="meta"><span class="plat">YouTube</span>{esc(fmt_date(TV_UPLOAD_ISO, lang))}</p></div></article>'
