@@ -25,7 +25,21 @@
       items.forEach(function (it) {
         if (!it || !it.slug || !it.title) return;
         var art = document.createElement('article');
-        art.className = 'media-item nl-item';
+        art.className = 'media-item nl-item has-thumb';
+        var thumb = document.createElement('a');   // small cover thumbnail at the start side (hidden if the file is missing)
+        thumb.className = 'nl-thumb';
+        thumb.href = base + encodeURIComponent(it.slug) + '/';
+        thumb.tabIndex = -1;
+        thumb.setAttribute('aria-hidden', 'true');
+        var timg = document.createElement('img');
+        timg.src = base + encodeURIComponent(it.slug) + '/thumb.webp';
+        timg.alt = ''; timg.width = 400; timg.height = 225; timg.loading = 'lazy'; timg.decoding = 'async';
+        timg.onerror = function () { thumb.hidden = true; };
+        thumb.appendChild(timg);
+        art.appendChild(thumb);
+        var body = art;                              // text goes in .nl-body beside the thumbnail
+        art = document.createElement('div');
+        art.className = 'nl-body';
         var a = document.createElement('a');
         a.className = 'title-link';
         a.href = base + encodeURIComponent(it.slug) + '/';
@@ -53,7 +67,8 @@
           });
           art.appendChild(tg);
         }
-        frag.appendChild(art);
+        body.appendChild(art);
+        frag.appendChild(body);
       });
       if (!frag.childNodes.length) return;
       box.textContent = '';

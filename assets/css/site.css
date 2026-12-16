@@ -1183,3 +1183,19 @@ html[dir="rtl"] .page-hero.hero-bg {
 .sub-foot .sub-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #9ec5f2; }
 .sub-foot .sub-btn:focus-visible { outline-color: #9ec5f2; }
 .sub-foot .sub-panel { color: var(--ink); }
+
+/* ===== List thumbnails (preview 2026-12-16): small 16:9 image at the start side of list rows ===== */
+.has-thumb { display: flex; gap: 0.95rem; align-items: flex-start; }
+.has-thumb > .nl-body, .has-thumb > .media-body { flex: 1 1 auto; min-width: 0; }
+.nl-thumb { flex: 0 0 9.5rem; display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-deep); line-height: 0; align-self: flex-start; margin-top: 0.15rem; }
+.nl-thumb[hidden] { display: none; }
+.nl-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: opacity 0.2s; }
+.nl-thumb:hover img { opacity: 0.92; }
+.nl-thumb-lg { flex-basis: 12rem; }
+.has-thumb .nl-body > :first-child, .has-thumb .nl-body > .nl-k { margin-top: 0; }
+@media (max-width: 640px) {
+  /* phones: the thumbnail floats at the start side, the text wraps beside it and then uses the full width */
+  .has-thumb { display: flow-root; }
+  .has-thumb > .nl-body, .has-thumb > .media-body { display: block; }
+  .nl-thumb, .nl-thumb-lg { float: right; float: inline-start; width: 6.4rem; margin: 0.15rem 0 0.35rem; margin-inline-end: 0.75rem; border-radius: 8px; }
+}
