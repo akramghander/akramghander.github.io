@@ -515,3 +515,10 @@ footer a:hover{color:var(--text)}
 .blk.nlx .nlx-list time{color:var(--brass);font-size:13px;margin-inline-start:6px;white-space:nowrap}
 .blk.nlx .nlx-all{margin:14px 0 0;font-weight:700}
 @media (max-width:860px){.afx-gal{grid-template-columns:repeat(2,1fr);gap:18px}}
+
+.f000-msg{margin-top:18px;max-width:640px;padding:14px 16px;border-radius:12px;font-size:16px;line-height:1.7}
+.f000-msg.ok{background:#14201a;border:1px solid #2f6b4a;color:#d8f0e2}
+.f000-msg.bad{background:#251616;border:1px solid #7a2e2e;color:#f3d6d6}
+.f000-msg a{color:inherit;text-decoration:underline}
+form.cap button:disabled{opacity:.6;cursor:wait}
+form.cap[hidden]{display:none}
