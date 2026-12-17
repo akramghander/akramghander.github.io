@@ -6,8 +6,18 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:45:00 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:45:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل GPT-6.3 Astra بيكشف الكدب بدقة 100%؟ .. الإجابة كانت مكتوبة جنب الحكم</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-17/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-17/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:45:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>تكنولوجيا</category>
+      <description>تقرير NWM: فيديوهات «جهاز كشف الكدب» بـ GPT-6.3 Astra بدأت عند فيديو قال صاحبه بعدها إنه معمول في ChatGPT ومش تطبيق، وبرومبته كان فيه شرط «مش محسوم». بعدها بوستات تانية قالت «100%»، وكل حكم فيها كان جنبه هامش فيه الإجابة.</description>
+    </item>
     <item>
       <title>هل Anthropic عندها 8 وكلاء (AI Agents) لكل موظف؟ .. الرقم صح، بس القسمة بتضلّل</title>
       <link>https://akramghander.github.io/ar/daily/2026-12-16/</link>
