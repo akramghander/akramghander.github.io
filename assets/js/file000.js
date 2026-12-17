@@ -38,7 +38,7 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (d && d.status === "quarantined" && d.url) { show(T.guard, false, { href: d.url, text: T.guardLink }); }
-          else if (d && (d.status === "success" || d.status === "created" || d.status === "ok")) { f.hidden = true; show(T.ok, true); }
+          else if (d && !d.error && !d.errors && d.status !== "error" && d.status !== "failed") { f.hidden = true; show(T.ok, true); }
           else { show(T.err, false); }
         })
         .catch(function () { show(T.err, false); })
