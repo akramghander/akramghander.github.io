@@ -1350,7 +1350,7 @@ def prompts_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>في كتاب بين العلم والسحر، هندسة الأوامر جزء من بناء وكيل شخصي: جودة الأمر تحدد جودة النتيجة، ومعها هندسة الأوامر والسياق الرمزي.</p>
-      <p>«خريطتي الذهبية» نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في ١٢ نوفمبر ٢٠٢٥. وصف أوفى لطريقة عمل النظام مش معروض هنا لسه.</p>
+      <p>«خريطتي الذهبية» نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في ١٢ نوفمبر ٢٠٢٥.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="/ar/between-science-and-magic/">كتاب بين العلم والسحر</a>
       </div>
@@ -1381,7 +1381,7 @@ def prompts_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result, together with prompt engineering and symbolic context.</p>
-      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property on 12 November 2025. A fuller public description of how the system works is not on this page yet.</p>
+      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property on 12 November 2025.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
       </div>
