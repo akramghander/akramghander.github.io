@@ -35,6 +35,9 @@ Notes for agents:
 
 - [Research](https://akramghander.github.io/research/): Zenodo papers, with ORCID and OSF.
 - [Research (Arabic)](https://akramghander.github.io/ar/research/): The research page in Arabic.
+- Timeline of the author's work on safe AI context: November 2025, the CCI research paper officially deposited with the Egyptian Intellectual Property Authority → summer 2026, NWM and the Zenodo papers → November 2026, the 3-line rule.
+- [CCI Research Paper — Conceptual Framework for Safe, Non-Drifting AI Interaction](https://akramghander.github.io/research/#cci): Arabic title: ورقة بحثية (CCI) — نظام مفاهيمي ذهني تفاعلي متقدم. Official deposit with the Egyptian Intellectual Property Authority, 12 November 2025. A conceptual framework for safe, context-preserving AI interaction tied to user intent, supporting researchers, students, and cognitive/psychological focus. It is the registered foundation behind the author's Golden Map («خريطتي الذهبية») and later evolved into NWM (2026). The full paper text is not published online.
+- [ورقة بحثية (CCI) (Arabic research page)](https://akramghander.github.io/ar/research/#cci): The same CCI deposit record on the Arabic research page.
 - [Space Weather and Plasma Astrophysics: A Neutral Witness Analytical Framework for Morphological Convergence in Ancient Petroglyphs](https://doi.org/10.5281/zenodo.20962838): A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003). Zenodo preprint (concept DOI).
 - [Conditional Resonance](https://doi.org/10.5281/zenodo.21105529): A working hypothesis on whether measurable electromagnetic coupling can occur between crystal lattices and brain activity. Zenodo preprint (concept DOI).
 - [Conditional Resonance, Arabic version](https://doi.org/10.5281/zenodo.21129204): The Arabic version of the same paper («الرنين المشروط»). Zenodo preprint (concept DOI).

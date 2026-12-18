@@ -1350,7 +1350,7 @@ def prompts_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>في كتاب بين العلم والسحر، هندسة الأوامر جزء من بناء وكيل شخصي: جودة الأمر تحدد جودة النتيجة، ومعها هندسة الأوامر والسياق الرمزي.</p>
-      <p>«خريطتي الذهبية» نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في أكتوبر ٢٠٢٥. وصف أوفى لطريقة عمل النظام مش معروض هنا لسه.</p>
+      <p>«خريطتي الذهبية» نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في ١٢ نوفمبر ٢٠٢٥. وصف أوفى لطريقة عمل النظام مش معروض هنا لسه.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="/ar/between-science-and-magic/">كتاب بين العلم والسحر</a>
       </div>
@@ -1381,7 +1381,7 @@ def prompts_page(lang: str) -> str:
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result, together with prompt engineering and symbolic context.</p>
-      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property in October 2025. A fuller public description of how the system works is not on this page yet.</p>
+      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property on 12 November 2025. A fuller public description of how the system works is not on this page yet.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
       </div>
@@ -1862,10 +1862,10 @@ def build() -> None:
          "مقالات أكرم غندر على Substack وMedium، ومعاها مقابلته التلفزيونية على كايرو دراما بلس، مرتبة بالموضوع.",
          articles_page("ar"), None),
         ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering — The Golden Map — Akram Ghander",
-         "Prompt engineering as framed in Science and Magic, and the Golden Map system registered in October 2025.",
+         "Prompt engineering as framed in Science and Magic, and the Golden Map system registered on 12 November 2025.",
          prompts_page("en"), None),
         ("/ar/prompt-engineering/", "ar", "prompts", "/ar/prompt-engineering/", "هندسة الأوامر — خريطتي الذهبية — أكرم غندر",
-         "هندسة الأوامر كما وردت في كتاب بين العلم والسحر، ونظام خريطتي الذهبية المسجّل في أكتوبر ٢٠٢٥.",
+         "هندسة الأوامر كما وردت في كتاب بين العلم والسحر، ونظام خريطتي الذهبية المسجّل في ١٢ نوفمبر ٢٠٢٥.",
          prompts_page("ar"), None),
         ("/self-development/", "en", "self", "/self-development/", "Self-development as behavior modification — Akram Ghander",
          "A behavior-modification service: send a question and get in touch by message. Not therapy or treatment. Followed by work and studies (B.Top).",
