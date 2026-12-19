@@ -6,8 +6,15 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:20:00 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:15:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-19/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-19/</guid>
+      <pubDate>Sat, 19 Dec 2026 12:15:00 +0200</pubDate>
+      <description>Fox News أكّدت إنها ما أذاعتش شريط «Stay On Your Planet!»، وتتبع القصة رجّعها لفيديو ترفيهي من يونيو 2025 عليه تنويه صريح إنه للترفيه والخيال، قبل ما يتحوّل لصورة خبر عاجل.</description>
+    </item>
     <item>
       <title>هل الدوامة الزرقاء فوق هاواي كائنات فضائية ولا فبركة AI؟ .. طلعت وقود صاروخ متجمّد</title>
       <link>https://akramghander.github.io/ar/daily/2026-12-18/</link>
