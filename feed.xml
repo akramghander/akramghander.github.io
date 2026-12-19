@@ -6,8 +6,53 @@
     <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:15:00 +0200</lastBuildDate>
-    <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <lastBuildDate>Sat, 19 Dec 2026 11:00:00 +0000</lastBuildDate>
+    <!-- ITEMS: add each new <item>
+      <title>هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-05/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-05/</guid>
+      <pubDate>Sat, 05 Dec 2026 19:30:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <description>حين يقتبس الذكاء الاصطناعي صفحتك دون أن يذكر اسمك تصبح وقودًا للإجابة لا خيارًا فيها، والوكيل لا يختار إلا اسمًا يعرفه.</description>
+    </item>
+    <item>
+      <title>الوكيل الذكي (AI Agent) بيشتري ولا بيتفرّج؟ .. زار متجرك بس مين اللي اشترى؟</title>
+      <link>https://akramghander.github.io/ar/daily/2026-12-06/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-06/</guid>
+      <pubDate>Sun, 06 Dec 2026 19:30:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <description>بيانات Microsoft Clarity عن موسم Black Friday: زيارات الوكلاء زادت أسرع من البشر، لكن جلسة واحدة من كل 500 فيها شراء. وقراءتي: الوكيل لسه بيرشّح، والإنسان هو اللي بيشتري.</description>
+    </item>
+    <item>
+      <title>جوجل: كله SEO .. والوكلاء يغادرون صفحة النتائج</title>
+      <link>https://akramghander.github.io/ar/weekly/2026-W49/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W49/</guid>
+      <pubDate>Sat, 05 Dec 2026 19:30:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>الأسبوعي</category>
+      <description>العدد 49: دليل جوجل (مايو 2026) يعتبر AEO وGEO جزءًا من SEO في بحث جوجل هي، والقياس يكشف اقتباسًا متقلبًا وبلا اسم، بينما توسّع OpenAI وجوجل وكلاء الخلفية لمستخدمين أكتر.</description>
+    </item>
+    <item>
+      <title>هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار</title>
+      <link>https://akramghander.github.io/ar/weekly/2026-W50/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W50/</guid>
+      <pubDate>Sat, 12 Dec 2026 19:30:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>الأسبوعي</category>
+      <description>العدد 50: الذكر مش توصية (22.8% ذكر مقابل 14.2% توصية في 113,556 إجابة)، والتعديل العام ما بيحرّك الاقتباس كتير في تجربة معملية، بينما جوجل وAWS وAnthropic بيقرّبوا الوكيل من الدفع، وجلسات الوكلاء لسه نادرًا ما بتنتهي بشراء.</description>
+    </item>
+    <item>
+      <title>قائمة الـ AEO مش بتفرّق .. الذكاء الاصطناعي بيبص على جوجل وسمعتك برّه موقعك، والوكيل بقى يشتري</title>
+      <link>https://akramghander.github.io/ar/weekly/2026-W51/</link>
+      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W51/</guid>
+      <pubDate>Sat, 19 Dec 2026 19:30:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>الأسبوعي</category>
+      <description>العدد 51: دراسة على 20,593 إجابة بتقول إن llms.txt وFAQ schema ما فرّقوش في الظهور (16.7% مقابل 16.8%) بينما زيارات جوجل فرّقت 6 أضعاف، وموقع البراند ما بيديش غير 22% من مصادر السمعة، وفي نفس الأسبوع جوجل فتحت لـ Gemini يراقب السعر ويشتري ويتصل بالمحلات.</description>
+    </item>
+    <item> directly below this line, newest first. Update lastBuildDate. -->
     <item>
       <title>هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي</title>
       <link>https://akramghander.github.io/ar/daily/2026-12-19/</link>

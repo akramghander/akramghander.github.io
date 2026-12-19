@@ -1,147 +1,139 @@
 {
-  "week": "2026-W50",
-  "updated": "2026-12-12",
+  "week": "2026-W51",
   "items": [
     {
-      "id": "dia-six-reports",
-      "date": "2026-12-11",
+      "id": "imap-heliosphere",
+      "date": "2026-12-14",
       "status": "updated",
-      "title_ar": "ستة تقارير UFO يطلبها الكونجرس .. والموعد عدّى من غير رد علني",
-      "title_en": "Six UFO reports sought by Congress: the deadline passed with no public reply",
+      "title_ar": "«الخيط» والكتلتان اللامعتان عند حافة المجموعة الشمسية .. نموذج جديد يفسّر الخيط، والكتلتان بلا تفسير",
+      "title_en": "The «filament» and two bright clumps at the solar system's edge: a new model targets the filament, the clumps remain unexplained",
       "text_ar": [
-        "خمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير استخباراتية قبل 4 ديسمبر.",
-        "لحد 11 ديسمبر ما لقيش مركز Center for Anomalous Research أي رد علني من الوكالة."
+        "نتائج مسبار IMAP الأولى من ناسا (8 ديسمبر) كشفت «خيطًا» وكتلتين لامعتين غير متوقعتين في ذيل الهيليوسفير، الحدود الواقية للمجموعة الشمسية.",
+        "في 14 ديسمبر، نشر باحثون في جامعة Waikato نموذجًا رياضيًا يربط الخيط بدوامة رياح شمسية تتغيّر مع دورة الشمس، لكن الكتلتين اللامعتين ما زالتا بلا تفسير منشور."
       ],
       "text_en": [
-        "Five House members asked the Defense Intelligence Agency (DIA) for six intelligence reports by 4 December.",
-        "As of 11 December the Center for Anomalous Research found no public reply from the agency."
+        "Early data from NASA's IMAP probe (8 December) revealed a «filament» and two unexpected bright clumps in the tail of the heliosphere.",
+        "On 14 December, University of Waikato researchers published a 3D model linking the filament to a solar-wind vortex shifting with the Sun's 11-year cycle, while the two bright clumps still have no published explanation."
       ],
-      "update_en": "The Department of War published its ninth release on 11 December; its statement does not mention the six reports.",
-      "rational_ar": "الطلب عن سجلات، مش عن أجسام مؤكدة. لا رد علني من DIA، ورد خاص للنواب ممكن يكون حصل.",
-      "rational_en": "The request is for records, not for confirmed objects. No public DIA reply; a private reply to the members cannot be ruled out.",
-      "source_name": "Center for Anomalous Research, Briefing #4 (11 Dec 2026)",
-      "source_url": "https://centerforanomalousresearch.com/briefing-4-december-11-2026/",
+      "rational_ar": "نموذج جامعة Waikato يفسّر «الخيط» بدوامة رياح شمسية متوقّعة رياضيًا ويتنبأ باتجاه حركته لاختباره عمليًا؛ أما الكتلتان اللامعتان فما زالتا قيد البحث بلا تفسير محسوم.",
+      "rational_en": "Waikato's 3D model links the filament to a predicted solar-wind vortex and forecasts its migration to test the idea; the two bright clumps still have no published interpretation.",
+      "source_name": "University of Waikato (14 Dec 2026)",
+      "source_url": "https://www.waikato.ac.nz/news-events/news/waikato-researchers-hunt-for-the-source-of-a-mysterious-streak/",
       "extra_sources": [
         {
-          "name": "New York Post (28 Nov 2026)",
-          "url": "https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/"
-        },
-        {
-          "name": "U.S. Department of War (11 Dec 2026)",
-          "url": "https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/"
+          "name": "New Scientist (10 Dec 2026)",
+          "url": "https://www.newscientist.com/article/2603644-astronomers-have-found-something-weird-at-the-edge-of-our-solar-system/"
         }
       ],
       "update_of": "",
+      "update_en": "Update (14 Dec 2026): University of Waikato's Dr Jacob Heerikhuisen and Dr Eric Zirnstein linked IMAP's «filament» to a curling vortex in 3D solar-cycle models and are tracking its movement to verify it; the two bright clumps remain unexplained.",
       "update_md_ar": [
-        "**الأصل:** يوم 28 نوفمبر نشرت [New York Post](https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/) خطابين بتاريخ 20 نوفمبر.\nخمسة نواب طلبوا من وكالة استخبارات الدفاع (DIA) ستة تقارير استخباراتية عن أجسام غامضة،\nوحددوا 4 ديسمبر للرد.",
-        "**الجديد:** الموعد عدّى،\nولحد 11 ديسمبر [Center for Anomalous Research](https://centerforanomalousresearch.com/briefing-4-december-11-2026/) ما لقيش أي رد علني من DIA ([تقريرهم يوم 5 ديسمبر](https://centerforanomalousresearch.com/dia-deadline-passed-in-silence-december-5-2026/)).\nوهم نفسهم بيقولوا إن رد خاص للنواب ممكن يكون حصل.\nوفي 11 ديسمبر [وزارة الحرب](https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/) نشرت الدفعة التاسعة من ملفات UAP، و[CBS](https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/) بتقول إنها 81 ملف.\nبيان الوزارة ما بيذكرش التقارير الستة،\nوما فحصناش ملفات الدفعة واحد واحد.\nالحالة: لسه مفتوحة، ومفيش رد رسمي معلن.",
-        "**السؤال المفتوح:** هل هتظهر التقارير الستة في دفعة جاية، ولا هييجي رد علني يشرح ليه لأ؟\nبين نشر دفعات وطلب لسه من غير رد ..\nمحتاجين نفصل الاتنين في الحكم."
+        "في التقرير الأصلي (8–10 ديسمبر) كشف مسبار IMAP التابع لناسا «خيطًا» وكتلتين لامعتين غير متوقعتين عند حافة الهيليوسفير.",
+        "الجديد في 14 ديسمبر: فريق من جامعة Waikato النيوزيلندية (د. جاكوب هيريكهاوزن ود. إريك زيرنشتاين) أعلن أن نماذجهم الرياضية ثلاثية الأبعاد لدورة الشمس (11 سنة) تتطابق مع وجود دوامة ضخمة في الرياح الشمسية في نفس المكان والوقت، وتعمل كمصدر للذرات المتعادلة عالية الطاقة (ENAs) التي رصدها المسبار.",
+        "النموذج يتنبأ باتجاه حركة الخيط ليتأكد العلماء عمليًا، لكن البيانات المباشرة من هناك لا تزال نادرة (مسبارا Voyager فقط عبرا الحد الخارجي)، والكتلتان اللامعتان لم يصدر لهما تفسير منشور بعد ..\nهل ستؤكد خرائط IMAP القادمة حركة الدوامة، أم ستكشف ظاهرة لم تتوقعها المعادلات؟"
       ],
       "update_sources": [
         {
-          "name": "New York Post (28 نوفمبر 2026)",
-          "url": "https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/"
+          "name": "University of Waikato: Waikato researchers hunt for the source of a mysterious streak in NASA's sky map (14 ديسمبر 2026)",
+          "url": "https://www.waikato.ac.nz/news-events/news/waikato-researchers-hunt-for-the-source-of-a-mysterious-streak/"
         },
         {
-          "name": "Center for Anomalous Research (5 ديسمبر 2026)",
-          "url": "https://centerforanomalousresearch.com/dia-deadline-passed-in-silence-december-5-2026/"
-        },
-        {
-          "name": "Center for Anomalous Research، Briefing #4 (11 ديسمبر 2026)",
-          "url": "https://centerforanomalousresearch.com/briefing-4-december-11-2026/"
-        },
-        {
-          "name": "U.S. Department of War (11 ديسمبر 2026)",
-          "url": "https://www.war.gov/News/Releases/Release/Article/4673706/department-of-war-publishes-ninth-release-of-unidentified-anomalous-phenomena-f/"
-        },
-        {
-          "name": "CBS News (11 ديسمبر 2026)",
-          "url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/"
+          "name": "New Scientist: Astronomers have found something weird at the edge of our solar system (10 ديسمبر 2026)",
+          "url": "https://www.newscientist.com/article/2603644-astronomers-have-found-something-weird-at-the-edge-of-our-solar-system/"
         }
       ],
       "update_url": ""
     },
     {
-      "id": "aaro-smoke-object",
-      "date": "2026-12-11",
-      "status": "new",
-      "title_ar": "«جسم زي الدخان» في ملفات البنتاجون الجديدة",
-      "title_en": "A «smoke-like object» in the Pentagon's new files",
-      "text_ar": [
-        "شاهدان من العاملين الاتحاديين وصفا كتلة دخانية رمادية شبه شفافة على ارتفاع 3-4 أقدام فوق موقف سيارات.",
-        "محققو AARO وFBI قدّروا أنها قطعت 200-300 قدم في نحو 5 ثوانٍ، من غير ظل."
-      ],
-      "text_en": [
-        "Two federal personnel described a translucent grey-white smoky mass 3-4 feet above a parking lot.",
-        "AARO and FBI investigators estimated it covered 200-300 feet in about five seconds, with no shadow."
-      ],
-      "rational_ar": "لا تفسير رسمي حتى الآن. AARO ترى أن الحالة تستحق تحقيقًا أكثر، والمكان وهويات الشاهدين محجوبة.",
-      "rational_en": "No official explanation yet. AARO says the case warrants further investigation; the location and the witnesses' identities are redacted.",
-      "source_name": "CBS News (11 Dec 2026)",
-      "source_url": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/",
-      "update_of": "",
-      "update_url": ""
-    },
-    {
-      "id": "imap-heliosphere",
-      "date": "2026-12-08",
-      "status": "new",
-      "title_ar": "كتلتان لامعتان في ذيل الهيليوسفير ما كانتش متوقعتين",
-      "title_en": "Two unexpected bright clumps in the heliosphere's tail",
-      "text_ar": [
-        "مسبار IMAP التابع لناسا رصد خيطًا ملتفًّا على حافة الهيليوسفير، وكتلتين لامعتين من الجسيمات بين فصوص الذيل.",
-        "عرض الفريق أول ستة أشهر من الرصد في اجتماع AGU يوم 8 ديسمبر."
-      ],
-      "text_en": [
-        "NASA's IMAP probe spotted a curling filament at the heliosphere's edge and two bright clumps of particles between the tail's lobes.",
-        "The team presented its first six months of data at the AGU meeting on 8 December."
-      ],
-      "rational_ar": "الخيط متوقع نظريًا (دوامات)، وهيتأكد لو اتحرك ناحية الذيل خلال سنة تقريبًا. الكتلتان: لا تفسير منشور حتى الآن.",
-      "rational_en": "The filament was predicted by models (vortices) and should migrate toward the tail within about a year. The clumps: no published interpretation yet.",
-      "source_name": "New Scientist (10 Dec 2026)",
-      "source_url": "https://www.newscientist.com/article/2603644-astronomers-have-found-something-weird-at-the-edge-of-our-solar-system/",
-      "update_of": "",
-      "update_url": ""
-    },
-    {
-      "id": "pareidolia-seizures",
-      "date": "2026-12-09",
-      "status": "new",
-      "title_ar": "أكياس بلاستيك بتبان قطط .. وسببها نوبات صرع",
-      "title_en": "Plastic bags that looked like cats: the cause was seizures",
-      "text_ar": [
-        "رجل عمره 36 سنة في تركيا كان بيشوف أكياس بلاستيك على شكل قطط في نوبات بتدوم 20 إلى 60 ثانية.",
-        "الأطباء لقوا تشوّهًا وعائيًا كهفيًا نحو 10 × 7 مم، وبعد استئصاله اختفت الأوهام."
-      ],
-      "text_en": [
-        "A 36-year-old man in Turkey saw plastic bags as cats during episodes lasting 20 to 60 seconds.",
-        "Doctors found a cavernous malformation of about 10 x 7 mm; the illusions stopped after it was removed."
-      ],
-      "rational_ar": "تفسير الأطباء فرضية: التفريغ الكهربائي أربك مسار «ما هذا؟» في الرؤية. حالة واحدة، ومتابعتها أقل من 12 شهرًا.",
-      "rational_en": "The doctors' explanation is a hypothesis: seizure discharges disrupted the visual «what» pathway. One case, with under 12 months of follow-up.",
-      "source_name": "Medical Daily (9 Dec 2026), on a case in Journal of Neurosurgery: Case Lessons",
-      "source_url": "https://www.medicaldaily.com/seizures-plastic-bags-cats-brain-lesion-482218",
-      "update_of": "",
-      "update_url": ""
-    },
-    {
-      "id": "missing-xenon",
-      "date": "2026-12-10",
+      "id": "delta-500-oklahoma",
+      "date": "2026-12-15",
       "status": "open",
-      "title_ar": "90% من الزينون اللي المفروض يكون في غلاف الأرض مفقود",
-      "title_en": "About 90% of the xenon Earth should have is missing",
+      "title_ar": "طيارو رحلة دلتا 500 يبلّغون عن أضواء تدور «أسرع بكتير من أي طيارة» فوق أوكلاهوما",
+      "title_en": "Delta 500 pilots report lights circling «way faster than any airplane» over Oklahoma",
       "text_ar": [
-        "مقارنةً بنيازك الكوندريت، حوالي 90% من الزينون المتوقع في غلاف الأرض الجوي مش موجود، والغازات الأخف موجودة.",
-        "نفس النقص ظاهر في المريخ، وربما الزهرة."
+        "في 15 ديسمبر، تواصل طاقم رحلة Delta 500 (إيرباص A350 من أتلانتا للوس أنجلوس) مع برج المراقبة لثلاث دقائق تقريبًا، لوصف أضواء حمراء ثم بيضاء أعلى منهم بكثير تدور في دائرة أو مربع بسرعة تفوق أي طائرة.",
+        "تسجيل المراقبة الجوية حقيقي وانتشر في 16 ديسمبر، لكن لا توجد بيانات رادار ولا صور، ولم يصدر حتى الآن أي تعليق رسمي من شركة Delta أو إدارة الطيران الفيدرالية (FAA)."
       ],
       "text_en": [
-        "Compared with chondrite meteorites, about 90% of the xenon expected in Earth's atmosphere is unaccounted for, while lighter noble gases remain.",
-        "Mars shows the same shortfall, and possibly Venus."
+        "On 15 December, the crew of Delta flight 500 (Airbus A350, Atlanta to Los Angeles) radioed air traffic control for nearly three minutes over western Oklahoma about red-then-white lights well above them moving in a circle or square «way faster than any airplane».",
+        "The ATC audio recording is genuine and went public on 16 December, but there is no radar data, no imagery, and no official comment yet from Delta or the FAA."
       ],
-      "rational_ar": "أفضل فرضية حالية: أيونات زينون تهرب للفضاء مع الهيدروجين. تحتاج «ضبطًا دقيقًا» حسب Bekaert، ولم تُحسم.",
-      "rational_en": "Leading hypothesis: ionised xenon escaped to space with hydrogen. It needs «quite a lot of fine-tuning» (Bekaert) and is not settled.",
-      "source_name": "New Scientist (10 Dec 2026)",
-      "source_url": "https://www.newscientist.com/article/2590417-the-great-xenon-paradox-that-has-puzzled-scientists-for-decades/",
+      "rational_ar": "لا يوجد تفسير رسمي حتى الآن؛ شهادة الطاقم مسجّلة صوتيًا، لكن غياب بيانات الرادار والتصوير يجعل تحديد طبيعة الأضواء أو مسافتها الحقيقية غير ممكن حاليًا. هل ستكشف FAA أو Delta عن تفسير ملاحي أو جوي لاحقًا؟",
+      "rational_en": "Still open with no official reply from Delta or the FAA. The crew's ATC audio is verified, but without radar tracks or imagery, distance and identity cannot be established.",
+      "source_name": "UAP Trail (16 Dec 2026)",
+      "source_url": "https://uaptrail.com/case/delta-500-oklahoma-2026/",
+      "extra_sources": [],
+      "update_of": "",
+      "update_url": ""
+    },
+    {
+      "id": "chicago-midway-object",
+      "date": "2026-12-18",
+      "status": "open",
+      "title_ar": "طيارو رحلة Southwest يمرّون بجوار «جسم كبير غامض» قرب مطار شيكاغو .. ولا أثر على الرادار",
+      "title_en": "Southwest pilots report passing a «rather large object» near Chicago Midway — nothing on radar",
+      "text_ar": [
+        "أثناء استعداد رحلة Southwest 247 للهبوط في مطار Chicago Midway قبيل السابعة مساءً، أبلغ الطيار برج المراقبة بمرورهم بجوار «جسم كبير نوعًا ما» ظهر لثوانٍ في أضواء الهبوط على ارتفاع نحو 3,200 قدم.",
+        "إدارة الطيران الفيدرالية (FAA) أكّدت أن البرج لم يرَ الجسم ولم يظهر شيء غير معتاد على الرادار، ورجّح ممثل لها لـ CBS Chicago احتمال ظاهرة جوية من السحب المنخفضة وأضواء المطار — دون حسم."
+      ],
+      "text_en": [
+        "Approaching Chicago Midway just before 7 p.m., the crew of Southwest flight 247 radioed ATC that they passed a «rather large object» briefly visible in the landing lights at about 3,200 feet.",
+        "The FAA said the tower saw nothing and radar showed nothing unusual; an FAA representative told CBS Chicago low clouds and airport lights can create «funny things» in the sky, though nothing is confirmed."
+      ],
+      "rational_ar": "الاحتمالات المطروحة تشمل ظاهرة جوية مع أضواء المطار (ترجيح ممثل FAA) أو طائرة مسيّرة أو بالونًا أو طائرًا، لكن غياب أثر الرادار يترك الواقعة مفتوحة بلا حسم. ماذا التقطت أضواء الهبوط في تلك الثانية؟",
+      "rational_en": "An FAA representative suggested a weather/lighting effect in low clouds, while other guesses include a drone, balloon or bird. With no radar return, the sighting remains unconfirmed.",
+      "source_name": "UPI (18 Dec 2026)",
+      "source_url": "https://www.upi.com/Odd_News/2026/12/18/chicago-midway-airport-mysterious-object/1901797613937/",
+      "extra_sources": [],
+      "update_of": "",
+      "update_url": ""
+    },
+    {
+      "id": "hawaii-blue-spiral",
+      "date": "2026-12-15",
+      "status": "explained",
+      "title_ar": "دوامة زرقاء مضيئة فوق هاواي .. ليست كائنات فضائية ولا فبركة AI، بل وقود صاروخ متجمّد",
+      "title_en": "Glowing blue spiral over Hawaii: neither aliens nor AI fake, but frozen rocket fuel",
+      "text_ar": [
+        "انتشرت صور حقيقية لدوامة زرقاء ضخمة في سماء الفجر فوق هاواي التُقطت من مرصد W. M. Keck على قمة ماونا كيا (11 ديسمبر)، وسط تخمينات عن كائنات فضائية أو صور مولّدة بالذكاء الاصطناعي.",
+        "فلكيون وتقارير PetaPixel وFriends of NASA (15 ديسمبر) أكّدوا أن السبب وقود متبقٍّ أفرغته المرحلة العليا لصاروخ SpaceX Falcon 9 بعد إطلاقه من قاعدة فاندنبرج، فتجمّد في الارتفاعات العالية وعكس ضوء الشمس قبل الشروق."
+      ],
+      "text_en": [
+        "Striking photos of a glowing blue spiral over Hawaii, captured from the W. M. Keck Observatory on Maunakea (11 December), went viral amid speculation about aliens or AI fakes.",
+        "Astronomers and reports from PetaPixel and Friends of NASA (15 December) explained it as leftover fuel vented from a SpaceX Falcon 9 upper stage launched from Vandenberg, which froze at high altitude and caught pre-dawn sunlight."
+      ],
+      "rational_ar": "الحالة مُفسَّرة بالكامل: الصورة حقيقية، والظاهرة ناتجة عن تفريغ وقود صاروخ Falcon 9 في الغلاف الجوي العلوي وتجمّده في شكل حلزوني مع دوران المرحلة. كم ظاهرة سماوية أخرى ستُفهم أسرع لو رجعنا لجدول الإطلاقات أولًا؟",
+      "rational_en": "Explained: real observatory photographs of a Falcon 9 upper-stage fuel dump freezing and catching pre-dawn sunlight while spinning.",
+      "source_name": "PetaPixel (15 Dec 2026)",
+      "source_url": "https://petapixel.com/2026/12/15/giant-spacex-swirl-appears-in-the-skies-above-hawaii/",
+      "extra_sources": [
+        {
+          "name": "Friends of NASA (15 Dec 2026)",
+          "url": "https://www.friendsofnasa.org/2026/12/spacex-falcon-9-upper-atmosphere-spiral.html"
+        }
+      ],
+      "update_of": "",
+      "update_url": ""
+    },
+    {
+      "id": "gasperini-one-sided-sweat",
+      "date": "2026-12-18",
+      "status": "explained",
+      "title_ar": "جلطة نادرة في جذع الدماغ جعلت نصف جسد رجل يغرق في العرق والنصف الآخر جافًا تمامًا",
+      "title_en": "A rare brainstem stroke left half a man's body drenched in sweat while the other half stayed dry",
+      "text_ar": [
+        "وصل رجل عمره 57 عامًا في كولومبيا بشلل في النصف الأيسر من الوجه وفقدان سمع، بينما كان النصف الأيمن كله من وجهه ورقبته وجذعه وأطرافه غارقًا في العرق والنصف الأيسر جافًا تمامًا بلا أي حمى.",
+        "أطباء الأعصاب في كالي (في دورية Cureus، وتغطية Medical Daily في 18 ديسمبر) شخّصوا متلازمة Gasperini النادرة جدًا — سُجّلت أقل من 20 مرة منذ 1912 — وسجّلوا التعرّق في الجانب المقابل لأول مرة في هذه المتلازمة."
+      ],
+      "text_en": [
+        "A 57-year-old man in Colombia presented with left-sided facial paralysis and hearing loss, while the entire right side of his face, neck, trunk and limbs was soaked in sweat and his left side stayed dry, with no fever.",
+        "Neurologists in Cali (Cureus; covered by Medical Daily on 18 December) diagnosed Gasperini syndrome — a rare lower-pons brainstem stroke documented fewer than 20 times since 1912 — reporting contralateral sweating for the first time."
+      ],
+      "rational_ar": "السبب جلطة في الجزء السفلي من الجسر في جذع الدماغ (lower pons) ناتجة عن تمزّق شرياني، ما عطّل مسارات الأعصاب القحفية والتحكم اللاإرادي في التعرّق. لكن لأنها أول حالة موثّقة بهذا العرض في المتلازمة، تبقى آليتها الدقيقة في انتظار حالات مقارنة.",
+      "rational_en": "Caused by a lower-pons brainstem stroke from an arterial tear disrupting cranial nerves and autonomic sweating pathways; as the first such report in Gasperini syndrome, the exact mechanism awaits further cases.",
+      "source_name": "Medical Daily (18 Dec 2026), on Cureus case",
+      "source_url": "https://www.medicaldaily.com/rare-brainstem-stroke-one-sided-sweating-gasperini-syndrome-482535",
+      "extra_sources": [],
       "update_of": "",
       "update_url": ""
     }
