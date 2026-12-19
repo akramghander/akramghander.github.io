@@ -1,6 +1,6 @@
 # Guide for the uploader (تيكو): adding to النشرة
 
-Scope: this guide covers ONLY the newsletter section of akramghander.github.io.
+Scope: this guide covers ONLY the newsletter section of akramghander.com.
 You may add or edit files ONLY in these places:
 
   ar/daily/        (daily posts, posts.json)
@@ -58,8 +58,8 @@ One post per day. Folder name = date (YYYY-MM-DD, Africa/Cairo date). This name 
    <lastBuildDate> to the current time (RFC 822, +0200):
      <item>
        <title>TITLE</title>
-       <link>https://akramghander.github.io/ar/daily/2026-12-05/</link>
-       <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-05/</guid>
+       <link>https://akramghander.com/ar/daily/2026-12-05/</link>
+       <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-05/</guid>
        <pubDate>Sat, 05 Dec 2026 08:00:00 +0200</pubDate>
        <dc:creator>أكرم غندر</dc:creator>
        <category>اليومي</category>
@@ -69,7 +69,7 @@ One post per day. Folder name = date (YYYY-MM-DD, Africa/Cairo date). This name 
 
 6. Add a sitemap entry in sitemap.xml just before </urlset>. Keep the two-space indent on <url>:
      <url>
-       <loc>https://akramghander.github.io/ar/daily/2026-12-05/</loc>
+       <loc>https://akramghander.com/ar/daily/2026-12-05/</loc>
        <lastmod>2026-12-05</lastmod>
        <changefreq>never</changefreq>
      </url>
@@ -78,7 +78,7 @@ One post per day. Folder name = date (YYYY-MM-DD, Africa/Cairo date). This name 
      grep -c "{{" ar/daily/2026-12-05/index.html        -> must print 0
      grep -ci "noindex" ar/daily/2026-12-05/index.html  -> must print 0
      grep -ci "b.top" ar/daily/2026-12-05/index.html    -> must print 0
-   Then commit to main and push. After about a minute check https://akramghander.github.io/ar/daily/2026-12-05/ returns 200.
+   Then commit to main and push. After about a minute check https://akramghander.com/ar/daily/2026-12-05/ returns 200.
 
 ---------------------------------------------------------------------------
 B. Add a WEEKLY issue
@@ -120,10 +120,10 @@ Folder name = ISO week: YYYY-Www (example: 2026-W49). This is also the "slug" an
      { "title": "...", "date": "2026-12-06", "slug": "2026-W49", "excerpt": "...", "tags": ["GEO"] }
 
 6. feed.xml item: same as the daily item but with
-     <link> and <guid>:  https://akramghander.github.io/ar/weekly/2026-W49/
+     <link> and <guid>:  https://akramghander.com/ar/weekly/2026-W49/
      <category>الأسبوعي</category>
 
-7. sitemap.xml entry: same as daily with <loc>https://akramghander.github.io/ar/weekly/2026-W49/</loc>
+7. sitemap.xml entry: same as daily with <loc>https://akramghander.com/ar/weekly/2026-W49/</loc>
 
 8. Same final checks (no "{{", no "noindex", no "b.top"), commit, push, verify 200.
 

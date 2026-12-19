@@ -2,15 +2,15 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>النشرة | أكرم غندر</title>
-    <link>https://akramghander.github.io/ar/daily/</link>
-    <atom:link href="https://akramghander.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>https://akramghander.com/ar/daily/</link>
+    <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
     <lastBuildDate>Sat, 19 Dec 2026 11:00:00 +0000</lastBuildDate>
     <!-- ITEMS: add each new <item>
       <title>هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-05/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-05/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-05/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-05/</guid>
       <pubDate>Sat, 05 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -18,8 +18,8 @@
     </item>
     <item>
       <title>الوكيل الذكي (AI Agent) بيشتري ولا بيتفرّج؟ .. زار متجرك بس مين اللي اشترى؟</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-06/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-06/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-06/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-06/</guid>
       <pubDate>Sun, 06 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -27,8 +27,8 @@
     </item>
     <item>
       <title>جوجل: كله SEO .. والوكلاء يغادرون صفحة النتائج</title>
-      <link>https://akramghander.github.io/ar/weekly/2026-W49/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W49/</guid>
+      <link>https://akramghander.com/ar/weekly/2026-W49/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W49/</guid>
       <pubDate>Sat, 05 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>الأسبوعي</category>
@@ -36,8 +36,8 @@
     </item>
     <item>
       <title>هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار</title>
-      <link>https://akramghander.github.io/ar/weekly/2026-W50/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W50/</guid>
+      <link>https://akramghander.com/ar/weekly/2026-W50/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W50/</guid>
       <pubDate>Sat, 12 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>الأسبوعي</category>
@@ -45,8 +45,8 @@
     </item>
     <item>
       <title>قائمة الـ AEO مش بتفرّق .. الذكاء الاصطناعي بيبص على جوجل وسمعتك برّه موقعك، والوكيل بقى يشتري</title>
-      <link>https://akramghander.github.io/ar/weekly/2026-W51/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W51/</guid>
+      <link>https://akramghander.com/ar/weekly/2026-W51/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W51/</guid>
       <pubDate>Sat, 19 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>الأسبوعي</category>
@@ -55,15 +55,15 @@
     <item> directly below this line, newest first. Update lastBuildDate. -->
     <item>
       <title>هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-19/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-19/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-19/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-19/</guid>
       <pubDate>Sat, 19 Dec 2026 12:15:00 +0200</pubDate>
       <description>Fox News أكّدت إنها ما أذاعتش شريط «Stay On Your Planet!»، وتتبع القصة رجّعها لفيديو ترفيهي من يونيو 2025 عليه تنويه صريح إنه للترفيه والخيال، قبل ما يتحوّل لصورة خبر عاجل.</description>
     </item>
     <item>
       <title>هل الدوامة الزرقاء فوق هاواي كائنات فضائية ولا فبركة AI؟ .. طلعت وقود صاروخ متجمّد</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-18/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-18/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-18/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-18/</guid>
       <pubDate>Fri, 18 Dec 2026 12:20:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -72,8 +72,8 @@
     </item>
     <item>
       <title>هل GPT-6.3 Astra بيكشف الكدب بدقة 100%؟ .. الإجابة كانت مكتوبة جنب الحكم</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-17/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-17/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-17/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-17/</guid>
       <pubDate>Thu, 17 Dec 2026 12:45:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -82,8 +82,8 @@
     </item>
     <item>
       <title>هل Anthropic عندها 8 وكلاء (AI Agents) لكل موظف؟ .. الرقم صح، بس القسمة بتضلّل</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-16/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-16/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-16/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-16/</guid>
       <pubDate>Wed, 16 Dec 2026 12:45:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -92,8 +92,8 @@
     </item>
     <item>
       <title>هل جوجل «نقلت ريحة» لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-15/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-15/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-15/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-15/</guid>
       <pubDate>Tue, 15 Dec 2026 12:45:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -102,8 +102,8 @@
     </item>
     <item>
       <title>هل ناسا لقت «خيط غامض» عند حافة المجموعة الشمسية؟ .. الخيط كان متوقّع، ولسه بيتأكد</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-14/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-14/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-14/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-14/</guid>
       <pubDate>Mon, 14 Dec 2026 12:45:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -112,8 +112,8 @@
     </item>
     <item>
       <title>هل ChatGPT وGemini بيرشّحوا نفس البراندات؟ .. نفس القايمة ظهرت في 5% بس</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-13/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-13/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-13/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-13/</guid>
       <pubDate>Sun, 13 Dec 2026 12:45:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -122,8 +122,8 @@
     </item>
     <item>
       <title>هل البنتاجون بيخبّي ملفات الأطباق الطائرة (UFO)؟ .. بينشر دفعات، والستة تقارير لسه سؤال</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-12/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-12/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-12/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-12/</guid>
       <pubDate>Sat, 12 Dec 2026 12:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -132,8 +132,8 @@
     </item>
     <item>
       <title>ملف llms.txt .. بيخلّيك تظهر في إجابات الذكاء الاصطناعي؟</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-11/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-11/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-11/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-11/</guid>
       <pubDate>Fri, 11 Dec 2026 12:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -142,8 +142,8 @@
     </item>
     <item>
       <title>هل AEO وGEO حاجة غير SEO؟ .. جوجل قالت لأ، بس عن بحثها هي</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-09/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-09/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-09/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-09/</guid>
       <pubDate>Fri, 11 Dec 2026 05:00:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -152,8 +152,8 @@
     </item>
     <item>
       <title>هل شهب التوأمان (Geminids) نجوم بتقع؟ .. مصدرها كويكب مش مذنب</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-10/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-10/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-10/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-10/</guid>
       <pubDate>Thu, 10 Dec 2026 12:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -162,8 +162,8 @@
     </item>
     <item>
       <title>هل بنستخدم 10% بس من المخ؟ .. الرقم اتزرع بعد الكلام</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-08/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-08/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-08/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-08/</guid>
       <pubDate>Tue, 08 Dec 2026 12:00:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -172,8 +172,8 @@
     </item>
     <item>
       <title>هل كتاب «العزيف» مخطوطة عربية ممنوعة؟ .. الاسم اتولد في قصة رعب</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-07/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-07/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-07/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-07/</guid>
       <pubDate>Mon, 07 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -182,8 +182,8 @@
     </item>
     <item>
       <title>الوكيل الذكي (AI Agent) بيشتري ولا بيتفرّج؟ .. زار متجرك بس مين اللي اشترى؟</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-06/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-06/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-06/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-06/</guid>
       <pubDate>Sun, 06 Dec 2026 12:00:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -192,8 +192,8 @@
     </item>
     <item>
       <title>هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا</title>
-      <link>https://akramghander.github.io/ar/daily/2026-12-05/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/daily/2026-12-05/</guid>
+      <link>https://akramghander.com/ar/daily/2026-12-05/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-05/</guid>
       <pubDate>Sat, 05 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>اليومي</category>
@@ -202,8 +202,8 @@
     </item>
     <item>
       <title>جوجل: كله SEO .. والوكلاء يغادرون صفحة النتائج</title>
-      <link>https://akramghander.github.io/ar/weekly/2026-W49/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W49/</guid>
+      <link>https://akramghander.com/ar/weekly/2026-W49/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W49/</guid>
       <pubDate>Sat, 05 Dec 2026 19:30:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>الأسبوعي</category>
@@ -211,8 +211,8 @@
     </item>
     <item>
       <title>هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار</title>
-      <link>https://akramghander.github.io/ar/weekly/2026-W50/</link>
-      <guid isPermaLink="true">https://akramghander.github.io/ar/weekly/2026-W50/</guid>
+      <link>https://akramghander.com/ar/weekly/2026-W50/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W50/</guid>
       <pubDate>Sat, 12 Dec 2026 13:05:00 +0200</pubDate>
       <dc:creator>أكرم غندر</dc:creator>
       <category>الأسبوعي</category>

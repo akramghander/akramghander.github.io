@@ -18,7 +18,7 @@ from urllib.parse import urlsplit, urldefrag
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "node_modules", "_preview", "shots", "scripts"}
 BOT_WALL_HOSTS = ("instagram.com", "facebook.com", "fb.com", "fb.watch", "linkedin.com", "medium.com", "x.com", "twitter.com", "amazon.")
-IGNORE_HOSTS = ("akramghander.github.io", "fonts.googleapis.com", "fonts.gstatic.com", "localhost", "schema.org", "www.w3.org", "example.com")
+IGNORE_HOSTS = ("akramghander.com", "www.akramghander.com", "akramghander.github.io", "fonts.googleapis.com", "fonts.gstatic.com", "localhost", "schema.org", "www.w3.org", "example.com")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 akramghander-linkcheck/1.0"
 HREF = re.compile(r'<a\b[^>]*?\shref="(https?://[^"]+)"', re.I)
 

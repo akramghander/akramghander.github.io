@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-ORIGIN = "https://akramghander.github.io"
+ORIGIN = "https://akramghander.com"
 OLD_HUB = "https://sites.google.com/view/akram4life"
 PERSON_ID = f"{ORIGIN}/#person"
 ORCID = "https://orcid.org/0009-0009-5967-9250"
@@ -1650,20 +1650,20 @@ def write_page(rel: str, content: str) -> None:
 THREE_LINE_RULE_LD = {
  "@context": "https://schema.org",
  "@type": "CreativeWork",
- "@id": "https://akramghander.github.io/prompt-engineering/#three-line-rule",
+ "@id": "https://akramghander.com/prompt-engineering/#three-line-rule",
  "name": "The 3-Line Rule: Making AI Label Its Evidence (NWM)",
  "alternateName": "قاعدة الـ3 سطور",
  "description": "A three-line prompting rule from the Neutral Witness Methodology (NWM): the AI labels each claim with its type of support and states each source's limits, and the final judgement stays with the reader. The gain is traceability (each claim can be traced back to its support), not higher accuracy by itself.",
- "url": "https://akramghander.github.io/prompt-engineering/#three-lines",
+ "url": "https://akramghander.com/prompt-engineering/#three-lines",
  "author": {
-  "@id": "https://akramghander.github.io/#person"
+  "@id": "https://akramghander.com/#person"
  },
  "subjectOf": [
   {
    "@type": "DiscussionForumPosting",
    "url": "https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/",
    "author": {
-    "@id": "https://akramghander.github.io/#person"
+    "@id": "https://akramghander.com/#person"
    },
    "isPartOf": {
     "@type": "CreativeWork",
@@ -1703,8 +1703,8 @@ TV_INTERVIEW_LD = {
  "embedUrl": "https://www.youtube.com/embed/0xOn5kWWMTU",
  "inLanguage": "ar",
  "publisher": {"@type": "Organization", "name": "مصر الحدث", "url": "https://www.youtube.com/@misralhadath"},
- "actor": {"@id": "https://akramghander.github.io/#person"},
- "about": {"@id": "https://akramghander.github.io/#person"},
+ "actor": {"@id": "https://akramghander.com/#person"},
+ "about": {"@id": "https://akramghander.com/#person"},
  "subjectOf": [
   {"@type": "Article", "name": "قطار AI Era في محطته الحالية", "url": AI_ERA_SUBSTACK, "datePublished": "2026-07-10", "inLanguage": "ar"},
   {"@type": "Article", "name": "The AI Era Train Is at Its Current Station 2026", "url": AI_ERA_MEDIUM, "datePublished": "2026-08-03", "inLanguage": "en"}

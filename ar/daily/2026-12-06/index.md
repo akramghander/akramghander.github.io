@@ -108,7 +108,7 @@ AIVO بيخلّي الوكيل يعرف اسمك ..
 - [Digital Applied: AI shopping agent studies, selection and checkout (8 ديسمبر 2026)](https://www.digitalapplied.com/blog/ai-shopping-agent-studies-selection-checkout)
 - [elseif: OpenAI expands Dots AI agents to Germany (5 ديسمبر 2026)](https://www.elseif.net/openai-expands-dots-ai-agents-to-germany)
 - [ToolSift: Daily Agent News، 5 ديسمبر 2026](https://toolsift.ai/agent-news/2026-12-05/)
-- [أ.غ: هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا](https://akramghander.github.io/ar/daily/2026-12-05/)
+- [أ.غ: هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا](https://akramghander.com/ar/daily/2026-12-05/)
 - [أ.غ: كيف تُهيئ بنيتك الرقمية لعصر الوكلاء الأذكياء](https://akramghander.substack.com/p/38a)
 
 أ.غ — أرشيف NWM
