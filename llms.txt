@@ -58,6 +58,28 @@ Notes for agents:
 - [Weekly newsletter (Arabic)](https://akramghander.com/ar/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
 - [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of newsletter issues.
 
+<!-- LATEST_ISSUES_START -->
+
+### Latest Issues
+
+Latest daily issues (newest first), https://akramghander.com/ar/daily/:
+
+- 2026-12-19 — [هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي](https://akramghander.com/ar/daily/2026-12-19/)
+- 2026-12-18 — [هل الدوامة الزرقاء فوق هاواي كائنات فضائية ولا فبركة AI؟ .. طلعت وقود صاروخ متجمّد](https://akramghander.com/ar/daily/2026-12-18/)
+- 2026-12-17 — [هل GPT-6.3 Astra بيكشف الكدب بدقة 100%؟ .. الإجابة كانت مكتوبة جنب الحكم](https://akramghander.com/ar/daily/2026-12-17/)
+- 2026-12-16 — [هل Anthropic عندها 8 وكلاء (AI Agents) لكل موظف؟ .. الرقم صح، بس القسمة بتضلّل](https://akramghander.com/ar/daily/2026-12-16/)
+- 2026-12-15 — [هل جوجل «نقلت ريحة» لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت](https://akramghander.com/ar/daily/2026-12-15/)
+- 2026-12-14 — [هل ناسا لقت «خيط غامض» عند حافة المجموعة الشمسية؟ .. الخيط كان متوقّع، ولسه بيتأكد](https://akramghander.com/ar/daily/2026-12-14/)
+- 2026-12-13 — [هل ChatGPT وGemini بيرشّحوا نفس البراندات؟ .. نفس القايمة ظهرت في 5% بس](https://akramghander.com/ar/daily/2026-12-13/)
+
+Latest weekly issues (newest first), https://akramghander.com/ar/weekly/:
+
+- 2026-12-19 — 2026-W51 — [قائمة الـ AEO مش بتفرّق .. الذكاء الاصطناعي بيبص على جوجل وسمعتك برّه موقعك، والوكيل بقى يشتري](https://akramghander.com/ar/weekly/2026-W51/)
+- 2026-12-12 — 2026-W50 — [هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار](https://akramghander.com/ar/weekly/2026-W50/)
+- 2026-12-05 — 2026-W49 — [جوجل: كله SEO .. والوكلاء يغادرون صفحة النتائج](https://akramghander.com/ar/weekly/2026-W49/)
+
+<!-- LATEST_ISSUES_END -->
+
 ## Glossary
 
 - [Glossary (Arabic)](https://akramghander.com/ar/glossary/): Short plain-text definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
