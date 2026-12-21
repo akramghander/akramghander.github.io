@@ -59,3 +59,32 @@ body.newsletter-theme .media-item p { color: #4A463F; }
 body.newsletter-theme .witness .w-lab { font-weight: 700; }
 
 /* .amp keeps its original editorial highlight from each issue (#c0392b bold); nothing overridden here. */
+
+/* «استمع للمقال» audio bar (daily issues with a voiceover) — cream editorial player */
+.nl-audio{display:flex;align-items:center;gap:12px;background:#FAF6EE;border:1px solid #ECE4D4;border-radius:12px;padding:10px 14px;margin:.2rem 0 1.2rem;color:#1A1A1A}
+.nl-audio audio{display:none}
+.nl-audio-play{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:#1A1A1A;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .15s ease,background .15s ease}
+.nl-audio-play:hover{background:#333}
+.nl-audio-play:active{transform:scale(.95)}
+.nl-audio-play:focus-visible,.nl-audio-speed:focus-visible,.nl-audio-seek:focus-visible{outline:2px solid #1F4E79;outline-offset:2px}
+.nl-audio-play svg{width:20px;height:20px;display:block;fill:#fff}
+.nl-audio-play .ic-pause{display:none}
+.nl-audio.is-playing .nl-audio-play .ic-play{display:none}
+.nl-audio.is-playing .nl-audio-play .ic-pause{display:block}
+.nl-audio-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.nl-audio-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.4}
+.nl-audio-label{font-weight:700;font-size:1rem;color:#1A1A1A}
+.nl-audio-cap{font-size:.78rem;color:#6B655B}
+.nl-audio-seek{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;margin:4px 0 0;cursor:pointer;direction:rtl;background:linear-gradient(to left,#1A1A1A var(--p,0%),#E3D9C6 var(--p,0%))}
+.nl-audio-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#1A1A1A;border:2px solid #FAF6EE;box-shadow:0 0 0 1px #1A1A1A}
+.nl-audio-seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#1A1A1A;border:2px solid #FAF6EE;box-shadow:0 0 0 1px #1A1A1A}
+.nl-audio-seek::-moz-range-track{background:transparent;height:6px}
+.nl-audio-time{flex:0 0 auto;font-size:.8rem;color:#4A463F;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+.nl-audio-speed{flex:0 0 auto;min-width:44px;height:32px;border-radius:999px;border:1px solid #ECE4D4;background:#FFFDF8;color:#1A1A1A;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;padding:0 8px;direction:ltr}
+.nl-audio-speed:hover{background:#F3ECDD}
+@media (max-width:480px){
+  .nl-audio{gap:10px;padding:10px 12px;flex-wrap:wrap}
+  .nl-audio-main{flex:1 1 calc(100% - 56px)}
+  .nl-audio-time{margin-inline-start:54px}
+  .nl-audio-speed{margin-inline-start:auto}
+}
