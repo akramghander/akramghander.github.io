@@ -1,0 +1,62 @@
+/* Newsletter editorial theme: white page + light cream cards (Akram, approved 2026-12-21).
+   Loaded ONLY by newsletter pages (/ar/daily/, /ar/weekly/, their issues and templates), after site.css.
+   Scoped to body.newsletter-theme. Same font stack as the site ("Outfit","Cairo"); only weights change.
+   Does not touch article text or JSON-LD. */
+body.newsletter-theme {
+  --paper: #FFFFFF;
+  --paper-deep: #FAF6EE;
+  --card: #FAF6EE;
+  --line: #ECE4D4;
+  --ink: #1A1A1A;
+  --ink-soft: #4A463F;
+  --muted: #6B655B;
+  --gold-bg: #FAF6EE;
+  background: #FFFFFF;
+  color: #1A1A1A;
+}
+body.newsletter-theme .site-header { background: rgba(255, 255, 255, 0.94); border-bottom-color: #ECE4D4; box-shadow: 0 1px 0 #ECE4D4; }
+@media (max-width: 900px) { body.newsletter-theme nav.main { background: rgba(255, 255, 255, 0.98); } }
+
+/* Headlines: main title 800, section headings 700 */
+body.newsletter-theme h1 { font-weight: 800; color: #1A1A1A; }
+body.newsletter-theme h2, body.newsletter-theme h3 { font-weight: 700; color: #1A1A1A; }
+body.newsletter-theme .nl-article .nl-meta,
+body.newsletter-theme .meta { color: #6B655B; }
+body.newsletter-theme .nl-article .nl-body p,
+body.newsletter-theme .nl-article .nl-body li { color: #4A463F; }
+
+/* Cards, strips, callouts, figure frames: light cream with subtle border */
+body.newsletter-theme .media-item,
+body.newsletter-theme .nl-lead,
+body.newsletter-theme .nl-seccard,
+body.newsletter-theme .nl-sources,
+body.newsletter-theme .nl-subscribe,
+body.newsletter-theme .nl-update,
+body.newsletter-theme .nl-empty,
+body.newsletter-theme .witness .w-row,
+body.newsletter-theme .witness .w-fig img,
+body.newsletter-theme .nl-hero img,
+body.newsletter-theme .nl-glossary > summary,
+body.newsletter-theme .nl-gl-panel,
+body.newsletter-theme .nl-tabs a,
+body.newsletter-theme .nl-filter button,
+body.newsletter-theme .sub-panel {
+  background: #FAF6EE;
+  border-color: #ECE4D4;
+}
+body.newsletter-theme .nl-thumb { border-color: #ECE4D4; background: #FAF6EE; }
+body.newsletter-theme .nl-hero { }
+body.newsletter-theme .witness .w-top { color: #4A463F; }
+body.newsletter-theme .nl-glossary[open] > summary,
+body.newsletter-theme .nl-glossary > summary:hover { background: #F3ECDD; }
+body.newsletter-theme .nl-lead h2 a,
+body.newsletter-theme .media-item a.title-link { color: #1A1A1A; }
+body.newsletter-theme .nl-item p,
+body.newsletter-theme .nl-lead p,
+body.newsletter-theme .media-item p { color: #4A463F; }
+
+/* Section keywords (witness labels) bold 700, dark ink */
+body.newsletter-theme .witness .w-lab { font-weight: 700; }
+
+/* Warnings / highlighted emphasis: red + bold */
+body.newsletter-theme .amp { color: #B91C1C; font-weight: 700; }
