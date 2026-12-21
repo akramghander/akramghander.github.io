@@ -270,6 +270,11 @@ body.sm22{background:#FFFFFF}
   .sm22-page .sm-cta{background:var(--cream);border:1px solid var(--sm-line);border-radius:14px;padding:16px 18px;margin-top:16px;text-align:center}
   .sm22-page .sm-cta a{display:inline-block;background:#0f4c5c;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.55rem 1.4rem}
   .sm22-page .sm-cta a:hover{background:#163e4b}
+    .orient-with-stamp { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .orient-text { flex: 1; min-width: 0; }
+    .nwm-seal { flex: 0 0 auto; color: #3B3126; opacity: 0.82; transform: rotate(-7deg); user-select: none; line-height: 0; }
+    .nwm-seal svg { display: block; width: 84px; height: 84px; }
+    @media (max-width: 420px) { .nwm-seal svg { width: 72px; height: 72px; } }
   </style>
   <style>
     .stacked-title { display: flex; flex-direction: column; gap: 6px; line-height: 1.3; }
@@ -293,12 +298,25 @@ body.sm22{background:#FFFFFF}
     <article class="section"><div class="wrap nl-article sm22-page">
       <p class="sm-nav"><a href="/ar/daily/">&rarr; كل المقالات اليومية</a><a href="/ar/daily/2026-12-21/">&rarr; العدد السابق: ٢١ ديسمبر ٢٠٢٦</a></p>
 
-  <div class="orient">
-    <div class="kicker">صفحة الشاهد · النشرة اليومية</div>
-    <div class="guide" style="line-height:1.85">
-      <div>هنا هتلاقي فين أصل القصة ..</div>
-      <div>إيه الحقيقي وإيه المبالغ فيه</div>
-      <div>ووزن المعلومة في 3 دقايق</div>
+  <div class="orient orient-with-stamp">
+    <div class="orient-text">
+      <div class="kicker">صفحة الشاهد · النشرة اليومية</div>
+      <div class="guide" style="line-height:1.85">
+        <div>هنا هتلاقي فين أصل القصة ..</div>
+        <div>إيه الحقيقي وإيه المبالغ فيه</div>
+        <div>ووزن المعلومة في 3 دقايق</div>
+      </div>
+    </div>
+    <div class="nwm-seal" aria-label="ختم NWM مهندس الوعي" title="أرشيف NWM · مهندس الوعي">
+      <svg viewBox="0 0 110 110" width="84" height="84" role="img" aria-hidden="true">
+        <circle cx="55" cy="55" r="50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2" opacity="0.85"/>
+        <circle cx="55" cy="55" r="43" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.75"/>
+        <line x1="22" y1="39" x2="88" y2="39" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>
+        <line x1="22" y1="71" x2="88" y2="71" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>
+        <text x="55" y="33" text-anchor="middle" font-family="Cairo, sans-serif" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.9">أرشيف الشاهد</text>
+        <text x="55" y="62" text-anchor="middle" font-family="Outfit, sans-serif" font-size="20" font-weight="800" letter-spacing="1.8" fill="currentColor">NWM</text>
+        <text x="55" y="84" text-anchor="middle" font-family="Cairo, sans-serif" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.9">مهندس الوعي</text>
+      </svg>
     </div>
   </div>
 
