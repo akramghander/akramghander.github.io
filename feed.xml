@@ -6,7 +6,7 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Sun, 20 Dec 2026 10:25:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:25:00 +0000</lastBuildDate>
     <!-- ITEMS: add each new <item>
       <title>هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا</title>
       <link>https://akramghander.com/ar/daily/2026-12-05/</link>
@@ -16,6 +16,16 @@
       <category>اليومي</category>
       <category>تكنولوجيا</category>
       <description>حين يقتبس الذكاء الاصطناعي صفحتك دون أن يذكر اسمك تصبح وقودًا للإجابة لا خيارًا فيها، والوكيل لا يختار إلا اسمًا يعرفه.</description>
+    </item>
+    <item>
+      <title>هل جوجل اعترفت إن الـ SEO انتهى وأوصت بـ llms.txt وMarkdown؟ .. الكلام كان من Cloud CDN واتمسح</title>
+      <link>https://akramghander.com/ar/daily/2026-12-21/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-21/</guid>
+      <pubDate>Mon, 21 Dec 2026 10:25:00 +0000</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>تكنولوجيا</category>
+      <description>تقرير NWM عن مقال Google Cloud المحذوف يوم 20 ديسمبر: فريق Cloud CDN أوصى بـ Markdown وllms.txt لتكلفة البوتات، لكنه اعترف بعدم وجود دليل عام على زيادة الاستشهاد، بينما Google Search يواصل الاعتماد على HTML.</description>
     </item>
     <item>
     <title>هل مرصد SOHO صوّر «طبق طائر بأجنحة» بيلف جنب الشمس؟ .. طلعت شظية قريبة من الكاميرا</title>

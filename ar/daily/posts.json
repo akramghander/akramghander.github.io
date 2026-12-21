@@ -206,5 +206,21 @@
       "فضاء"
     ],
     "section": "anomalies"
+  },
+  {
+    "title": "هل جوجل اعترفت إن الـ SEO انتهى وأوصت بـ llms.txt وMarkdown؟ .. الكلام كان من Cloud CDN واتمسح",
+    "date": "2026-12-21",
+    "slug": "2026-12-21",
+    "excerpt": "تقرير NWM عن مقال Google Cloud المحذوف يوم 20 ديسمبر: فريق Cloud CDN أوصى بـ Markdown وllms.txt لتكلفة البوتات، لكنه اعترف بعدم وجود دليل عام على زيادة الاستشهاد، بينما Google Search يواصل الاعتماد على HTML.",
+    "tags": [
+      "NWM",
+      "صفحة الشاهد",
+      "SEO",
+      "AEO",
+      "GEO",
+      "ADO/ARO",
+      "llms.txt"
+    ],
+    "section": "tech"
   }
 ]
