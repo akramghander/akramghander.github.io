@@ -1,13 +1,13 @@
 :root { color-scheme: only light; }
 /* مهندس الوعي hub — calm paper theme, inspired by B.Top layout patterns, not a brand clone. */
 :root {
-  --paper: #f1f6fb;
-  --paper-deep: #e4edf6;
-  --ink: #1c2430;
-  --ink-soft: #3d4653;
-  --muted: #5f6673;
-  --line: #d0dbe7;
-  --card: #fbfdff;
+  --paper: #FFFFFF;
+  --paper-deep: #FAF6EE;
+  --ink: #1A1A1A;
+  --ink-soft: #4A463F;
+  --muted: #6B655B;
+  --line: #ECE4D4;
+  --card: #FAF6EE;
   --petrol: #0f4c5c;
   --petrol-soft: #1a6a7c;
   --orange: #e07a3d;
@@ -19,7 +19,7 @@
   /* Gold kept only as a minor leftover token; accents use petrol / orange / grey. */
   --gold: #0f4c5c;
   --gold-soft: #1a6a7c;
-  --gold-bg: #e8f0f7;
+  --gold-bg: #FAF6EE;
   --accent-grad: linear-gradient(90deg, #0f4c5c 0%, #2a67b8 42%, #6b7280 72%, #0f4c5c 100%);
   --accent-grad-vert: linear-gradient(180deg, #0f4c5c 0%, #2a67b8 50%, #6b7280 100%);
   --shadow: 0 12px 36px rgba(15, 76, 92, 0.07);
@@ -40,10 +40,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--ink);
-  background:
-    radial-gradient(1200px 520px at 12% -10%, rgba(61, 127, 214, 0.15), transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, rgba(28, 36, 48, 0.05), transparent 50%),
-    var(--paper);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1207,3 +1204,63 @@ html[dir="rtl"] .page-hero.hero-bg {
   .has-thumb > .nl-body, .has-thumb > .media-body { display: block; }
   .nl-thumb, .nl-thumb-lg { float: right; float: inline-start; width: 6.4rem; margin: 0.15rem 0 0.35rem; margin-inline-end: 0.75rem; border-radius: 8px; }
 }
+
+
+/* ===== White + Cream palette site-wide + subtle animated background lines (Akram, 2026-12-21) =====
+   Palette: white #FFFFFF page, light cream #FAF6EE cards with #ECE4D4 borders (tokens above).
+   Background lines: the «consciousness lines» rings + drifting waves, fixed behind all content on every
+   page that uses site.css, tuned for white. Decorative only; prefers-reduced-motion = static. */
+body { isolation: isolate; }
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  background-repeat: no-repeat;
+}
+body::before {
+  width: 760px; height: 760px;
+  inset-inline-end: -200px; top: -150px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none'%3E%3Ccircle cx='200' cy='200' r='190' stroke='%233d4a2a' stroke-width='.9' stroke-opacity='.5'/%3E%3Ccircle cx='200' cy='200' r='150' stroke='%237d93a8' stroke-width='.9' stroke-opacity='.6' stroke-dasharray='2 7'/%3E%3Ccircle cx='200' cy='200' r='112' stroke='%2355663a' stroke-width='1' stroke-opacity='.55'/%3E%3Ccircle cx='200' cy='10' r='3.5' fill='%23b08d3c' fill-opacity='.7'/%3E%3Ccircle cx='200' cy='200' r='170' stroke='%237d93a8' stroke-width='.6' stroke-opacity='.5' stroke-dasharray='40 12 4 12'/%3E%3Ccircle cx='200' cy='200' r='76' stroke='%234a4a26' stroke-width='1' stroke-opacity='.55'/%3E%3Ccircle cx='200' cy='200' r='40' stroke='%237d93a8' stroke-width='.7' stroke-opacity='.5' stroke-dasharray='3 5'/%3E%3Ccircle cx='370' cy='200' r='2.5' fill='%237d93a8' fill-opacity='.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  opacity: 0.8;
+  transform-origin: 50% 50%;
+  animation: cl-spin 48s linear infinite;
+}
+body::after {
+  left: 0; right: 0; bottom: 8vh;
+  height: 300px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M-60 140 C 140 80, 300 200, 500 140 S 860 80, 1060 140 S 1300 200, 1300 140' stroke='%233d4a2a' stroke-width='.9' stroke-opacity='.35'/%3E%3Cpath d='M-60 170 C 160 120, 320 230, 520 170 S 880 110, 1080 170 S 1300 220, 1300 170' stroke='%237d93a8' stroke-width='.8' stroke-opacity='.32'/%3E%3Cpath d='M-60 110 C 120 60, 280 160, 480 110 S 840 60, 1040 110 S 1300 160, 1300 110' stroke='%2355663a' stroke-width='.7' stroke-opacity='.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  opacity: 0.85;
+  animation: cl-drift 26s ease-in-out infinite alternate;
+}
+/* Home already draws its own hero rings + waves: keep one set there. */
+body:has(.hero .cl-lines)::before,
+body:has(.hero .cl-lines)::after { display: none; }
+.site-header { background: rgba(255, 255, 255, 0.92); border-bottom-color: var(--line); }
+@media (max-width: 860px) {
+  body::before { width: 460px; height: 460px; inset-inline-end: -190px; top: -40px; }
+}
+@media (max-width: 900px) {
+  nav.main { background: rgba(255, 255, 255, 0.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none !important; }
+}
+
+/* Headline weights: main title 800, section headings 700 */
+h1 { font-weight: 800; }
+.hero h1 { font-weight: 800; }
+h2 { font-weight: 700; }
+
+/* Inline reference links inside article text: dark blue, thin soft underline */
+a.ref-link {
+  color: #1E40AF;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(30, 64, 175, 0.45);
+}
+a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-color: #1D4ED8; }

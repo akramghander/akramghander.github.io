@@ -58,5 +58,4 @@ body.newsletter-theme .media-item p { color: #4A463F; }
 /* Section keywords (witness labels) bold 700, dark ink */
 body.newsletter-theme .witness .w-lab { font-weight: 700; }
 
-/* Warnings / highlighted emphasis: red + bold */
-body.newsletter-theme .amp { color: #B91C1C; font-weight: 700; }
+/* .amp keeps its original editorial highlight from each issue (#c0392b bold); nothing overridden here. */
