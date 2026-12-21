@@ -6,7 +6,7 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:25:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 17:45:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item>
       <title>هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا</title>
       <link>https://akramghander.com/ar/daily/2026-12-05/</link>
@@ -16,6 +16,16 @@
       <category>اليومي</category>
       <category>تكنولوجيا</category>
       <description>حين يقتبس الذكاء الاصطناعي صفحتك دون أن يذكر اسمك تصبح وقودًا للإجابة لا خيارًا فيها، والوكيل لا يختار إلا اسمًا يعرفه.</description>
+    </item>
+    <item>
+      <title>القمر العملاق يوم 24 ديسمبر 2026.. الكلمة اتولدت عند منجّم، والقمر نفسه ظاهرة فلكية</title>
+      <link>https://akramghander.com/ar/daily/2026-12-22/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-22/</guid>
+      <pubDate>Tue, 22 Dec 2026 06:00:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>شاهد محايد</category>
+      <description>تقرير NWM عن القمر العملاق يوم 24 ديسمبر 2026: كلمة «Supermoon» صاغها منجّم أمريكي سنة 1979، والظاهرة نفسها حقيقية ومقاسة، والبدر العملاق بيبان أعرض بنسبة تصل لـ 8% من البدر المتوسط.</description>
     </item>
     <item>
       <title>هل جوجل اعترفت إن الـ SEO انتهى وأوصت بـ llms.txt وMarkdown؟ .. الكلام كان من Cloud CDN واتمسح</title>
