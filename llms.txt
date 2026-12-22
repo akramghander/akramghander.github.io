@@ -64,6 +64,7 @@ Notes for agents:
 
 Latest daily issues (newest first), https://akramghander.com/ar/daily/:
 
+- 2026-12-22 — [القمر العملاق: كلمة اتولدت عند مُنجّم .. المصدر: أقرب بدر عملاق منذ يناير 2018](https://akramghander.com/ar/daily/2026-12-22/)
 - 2026-12-21 — [هل جوجل اعترفت إن الـ SEO انتهى وأوصت بـ llms.txt وMarkdown؟ .. الكلام كان من Cloud CDN واتمسح](https://akramghander.com/ar/daily/2026-12-21/)
 - 2026-12-20 — [هل مرصد SOHO صوّر «طبق طائر بأجنحة» بيلف جنب الشمس؟ .. طلعت شظية قريبة من الكاميرا](https://akramghander.com/ar/daily/2026-12-20/)
 - 2026-12-19 — [هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي](https://akramghander.com/ar/daily/2026-12-19/)
