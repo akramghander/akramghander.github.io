@@ -55,6 +55,36 @@
   .tm .tm-photo figcaption{font-size:13px;color:var(--tm-muted);margin-top:8px;line-height:1.7;text-align:center}
   .tm .tm-photo figcaption a{color:var(--soft)}
   </style>
+  <style>
+  .header-inner .hdr-sub{display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;text-decoration:none;font-family:"Outfit","Cairo",system-ui,sans-serif;font-weight:700;font-size:.9rem;line-height:1.4;color:#fff;background:#0f4c5c;border-radius:999px;padding:.42rem .95rem;transition:background .2s}
+  .header-inner .hdr-sub:hover{background:#163e4b}
+  .header-inner .hdr-sub:focus-visible{outline:2px solid #b08d3c;outline-offset:2px}
+  #subscribe{scroll-margin-top:96px}
+  @media (max-width:860px){.header-inner{flex-wrap:nowrap;gap:.5rem}.header-inner .brand{font-size:.86rem;white-space:normal;min-width:0;flex-shrink:1}.header-inner .hdr-sub{order:1;margin-inline-start:auto;font-size:.8rem;padding:.36rem .7rem}.header-inner .nav-burger{order:2;margin-inline-start:0;flex-shrink:0}}
+  @media (max-width:400px){.header-inner .hdr-sub{font-size:.82rem;padding:.38rem .75rem}}
+  </style>
+  <style>
+  .tg{--cream:#FAF6EE;--tg-line:#ECE4D4;max-width:44rem;color:#1A1A1A;font-family:"Outfit","Cairo",system-ui,sans-serif;line-height:1.8}
+  .tg h2{font-size:clamp(20px,4.6vw,24px);font-weight:800;line-height:1.6;margin:6px 0 14px}
+  .tg .tg-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tg .tg-shot{display:block;text-decoration:none;color:#1A1A1A;background:var(--cream);border:1px solid var(--tg-line);border-radius:12px;padding:6px 6px 8px;transition:border-color .2s,transform .2s}
+  .tg .tg-shot:hover{border-color:#D2B77E;transform:translateY(-2px)}
+  .tg .tg-shot:focus-visible{outline:2px solid #0f4c5c;outline-offset:2px}
+  .tg .tg-shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#000}
+  .tg .tg-cap{display:block;font-size:13px;line-height:1.6;margin-top:6px;text-align:center;color:#4A463F}
+  .tg .tg-hint{font-size:12.5px;color:#6B655B;text-align:center;margin:8px 0 0}
+  .tg .tg-award{display:block;margin:22px 0 4px;padding:14px 16px;background:var(--cream);border:1px solid var(--tg-line);border-inline-start:4px solid #b08d3c;border-radius:12px;text-decoration:none;color:#1A1A1A}
+  .tg .tg-award strong{display:block;font-size:17px;font-weight:800;color:#0f4c5c}
+  .tg .tg-award span{display:block;font-size:14px;color:#4A463F;margin-top:4px}
+  .tg .tg-award:hover{border-color:#D2B77E}
+  @media (max-width:600px){.tg .tg-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}.tg .tg-shot{flex:0 0 72%;scroll-snap-align:start}}
+  .tg-lb{position:fixed;inset:0;z-index:100;background:#08080a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px}
+  .tg-lb[hidden]{display:none}
+  .tg-lb img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain;border-radius:6px}
+  .tg-lb .tg-lb-cap{color:#f3efe6;font-size:14px;text-align:center;margin:12px 0 6px;font-family:"Outfit","Cairo",system-ui,sans-serif}
+  .tg-lb .tg-lb-full{color:#d9c39a;font-size:13px}
+  .tg-lb .tg-lb-x{position:absolute;top:12px;inset-inline-start:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+  </style>
 </head>
 <body class="newsletter-theme">
   <a class="skip" href="#main">تخطي إلى المحتوى</a>
@@ -62,6 +92,7 @@
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <div class="header-inner">
       <a class="brand" href="/ar/">Akram Ghander | أكرم غندر<small>مهندس الوعي</small></a>
+      <a class="hdr-sub" href="../#subscribe">اشترك في النشرة</a>
       <label class="nav-burger" for="nav-toggle" aria-label="القسم"><span></span></label>
       <nav class="main" aria-label="القسم"><a href="/ar/">الرئيسية</a><a href="/ar/videos/">مهندس الوعي</a><a href="/ar/books/">الكتب</a><a href="/ar/articles/">المقالات</a><a href="/ar/daily/" aria-current="page">النشرة</a><a href="/ar/research/">البحث العميق</a><a href="/ar/prompt-engineering/">هندسة الأوامر</a><a href="/ar/self-development/">تطوير الذات والأعمال</a></nav>
       
@@ -88,6 +119,19 @@
       <p class="tm-empty" id="tm-empty">مفيش بلد بالاسم ده في القايمة.</p>
       <div class="tm-return"><a href="/ar/daily/2026-12-22/">الرجوع إلى المقال ←</a></div>
       <p class="tm-note">المواعيد محسوبة من التوقيت العالمي: اكتمال البدر 01:28 والتوقيت العالمي للحضيض 08:30 يوم 24 ديسمبر 2026.</p>
+    </div></section>
+    <section class="section" id="nasa-shots"><div class="wrap tg">
+      <h2>نماذج أخرى من لقطات القمر العملاق (من أرشيف NASA)</h2>
+      <div class="tg-strip">
+        <a class="tg-shot" href="/assets/img/daily/2026-12-22/nasa-supermoon-trees-2024.jpg" target="_blank" rel="noopener" data-full="/assets/img/daily/2026-12-22/nasa-supermoon-trees-2024.jpg"><img src="/assets/img/daily/2026-12-22/nasa-supermoon-trees-2024.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="شروق القمر العملاق فوق الأفق (NASA، 19 أغسطس 2024)"><span class="tg-cap">شروق القمر العملاق فوق الأفق (NASA، 19 أغسطس 2024)</span></a>
+        <a class="tg-shot" href="/assets/img/daily/2026-12-22/nasa-supermoon-real-2014.jpg" target="_blank" rel="noopener" data-full="/assets/img/daily/2026-12-22/nasa-supermoon-real-2014.jpg"><img src="/assets/img/daily/2026-12-22/nasa-supermoon-real-2014.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="تفاصيل القمر العملاق في سماء صافية (NASA، 10 أغسطس 2014)"><span class="tg-cap">تفاصيل القمر العملاق في سماء صافية (NASA، 10 أغسطس 2014)</span></a>
+        <a class="tg-shot" href="/assets/img/daily/2026-12-22/nasa-supermoon-white-2014.jpg" target="_blank" rel="noopener" data-full="/assets/img/daily/2026-12-22/nasa-supermoon-white-2014.jpg"><img src="/assets/img/daily/2026-12-22/nasa-supermoon-white-2014.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="القمر العملاق الأبيض الساطع في سماء الليل (NASA، 10 أغسطس 2014)"><span class="tg-cap">القمر العملاق الأبيض الساطع في سماء الليل (NASA، 10 أغسطس 2014)</span></a>
+      </div>
+      <p class="tg-hint">اضغط على أي صورة لتفتح بالحجم الكامل.</p>
+      <a class="tg-award" href="https://www.rmg.co.uk/whats-on/astronomy-photographer-year" target="_blank" rel="noopener">
+        <strong>أفضل جوائز تصوير القمر والفلك عالميًا ←</strong>
+        <span>تقدر تتفرج على الصور الفائزة في المعرض الرسمي لمسابقة مصور الفلك للعام، المرصد الملكي في جرينتش.</span>
+      </a>
     </div></section>
   </main>
   <script>
@@ -162,6 +206,25 @@
       <small>© 2026 Akram Ghander | أكرم غندر</small>
     </div>
   </footer>
+  <div class="tg-lb" id="tg-lb" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل">
+    <button class="tg-lb-x" type="button" aria-label="إغلاق">&times;</button>
+    <img id="tg-lb-img" alt="">
+    <p class="tg-lb-cap" id="tg-lb-cap"></p>
+    <a class="tg-lb-full" id="tg-lb-full" href="#" target="_blank" rel="noopener">فتح الصورة الأصلية في صفحة جديدة</a>
+  </div>
+  <script>
+  (function(){
+    var lb=document.getElementById('tg-lb'), im=document.getElementById('tg-lb-img'), cap=document.getElementById('tg-lb-cap'), full=document.getElementById('tg-lb-full'), x=lb.querySelector('.tg-lb-x'), last=null;
+    function open(a){ last=a; im.src=a.getAttribute('data-full'); im.alt=a.querySelector('img').alt; cap.textContent=im.alt; full.href=im.src; lb.hidden=false; document.body.style.overflow='hidden'; x.focus(); }
+    function close(){ if(lb.hidden) return; lb.hidden=true; im.removeAttribute('src'); document.body.style.overflow=''; if(last) last.focus(); }
+    Array.prototype.forEach.call(document.querySelectorAll('.tg-shot'),function(a){
+      a.addEventListener('click',function(e){ if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0) return; e.preventDefault(); open(a); });
+    });
+    x.addEventListener('click',close);
+    lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  })();
+  </script>
 </body>
 </html>
 
