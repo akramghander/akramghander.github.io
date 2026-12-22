@@ -31,7 +31,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    .hero h1 .byline-pen{display:block;font-family:'Aref Ruqaa',serif;font-weight:400;font-size:.6em;line-height:1.35;letter-spacing:0;color:#2f5d6b;margin:0 0 .05em;}
+    .hero h1 .hero-name{display:inline-block;}
+    .hero h1 .name-part{white-space:nowrap;}
+    .hero .alias .descriptor-soft{display:inline;font-weight:400;opacity:.82;}
+    @media (min-width:640px){
+      .hero h1{font-size:clamp(1.7rem,3.05vw,2.42rem);}
+    }
+    @media (max-width:639.98px){
+      .hero .alias{white-space:nowrap;font-size:clamp(.78rem,4.1vw,1.2rem);}
+      .hero h1 .hero-name{display:inline-flex;flex-direction:column;align-items:flex-start;}
+      .hero-name .name-sep{display:none;}
+      .hero-name .name-ar{order:1;}
+    .hero-name .name-sep{order:2;}
+    .hero-name .name-en{order:3;font-size:.74em;font-weight:650;letter-spacing:-.01em;opacity:.86;}
+    }
+    .hero-grid > div{min-width:0;}
+    .hero-head{display:flex;align-items:center;gap:1.1rem;}
+    .hero-head-text{flex:1 1 auto;min-width:0;}
+    .pen-sign-card{flex:0 0 auto;width:clamp(112px,10vw,136px);aspect-ratio:1/1;margin:0;border:1px solid rgba(47,93,107,0.16);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(47,93,107,.12),0 1px 3px rgba(47,93,107,.08);background:#f4efe4;}
+    .pen-sign-card picture,.pen-sign-card img{display:block;width:100%;height:100%;}
+    .pen-sign-card img{object-fit:cover;}
+    @media (max-width:639.98px){
+      .hero-head{gap:.7rem;align-items:center;}
+      .pen-sign-card{width:clamp(76px,21vw,88px);border-radius:10px;}
+    }
+    @keyframes heroReveal{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+    @media (prefers-reduced-motion:no-preference){
+      .hero h1 .byline-pen,.hero h1 .hero-name,.hero .alias,.hero .intro-para,.hero .pen-sign-card{animation:heroReveal .55s ease-out both;}
+      .hero h1 .hero-name{animation-delay:.08s;}
+      .hero .alias{animation-delay:.16s;}
+      .hero .intro-para{animation-delay:.24s;}
+      .hero .pen-sign-card{animation-delay:.12s;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .hero h1 .byline-pen,.hero h1 .hero-name,.hero .alias,.hero .intro-para,.hero .pen-sign-card{animation:none;opacity:1;transform:none;}
+    }
+  </style>
   <script src="/assets/js/subscribe.js" defer></script>
   <script src="/assets/js/lines.js" defer></script>
   <script type="application/ld+json">
@@ -220,9 +259,19 @@
       </svg>
       <div class="wrap hero-grid has-portrait">
         <div>
-          <p class="kicker">الصفحة العربية</p>
-          <h1>Akram Ghander | أكرم غندر</h1>
-          <p class="alias">باحث مستقل · مهندس الوعي والمعرفة</p>
+          <div class="hero-head">
+            <div class="hero-head-text">
+              <p class="kicker">الصفحة العربية</p>
+            <h1><span class="byline-pen">بقلم</span><span class="hero-name"><span class="name-part name-en" dir="ltr">Akram Ghander</span><span class="name-sep"> | </span><span class="name-part name-ar">أكرم غندر</span></span></h1>
+            </div>
+            <figure class="pen-sign-card">
+            <picture>
+              <source type="image/webp" srcset="/assets/pen-signature-card.webp">
+              <img src="/assets/pen-signature-card.jpg" width="640" height="640" alt="قلم حبر يوقّع أ.غ بجانب ختم أرشيف الشاهد المحايد NWM" decoding="async">
+            </picture>
+            </figure>
+          </div>
+          <p class="alias">باحث مستقل · مهندس الوعي <span class="descriptor-soft">والمعرفة</span></p>
           <p class="intro-para">أكرم غندر (مهندس الوعي) باحث مستقل وكاتب من مصر، وصاحب منهج الشاهد المحايد (NWM) لفحص المعلومة: بدأت منين، وكبرت إزاي، ووزنها الحقيقي قد إيه. مؤلف كتاب «بين العلم والسحر»، وصاحب قاعدة الـ3 سطور اللي بتخلي الذكاء الاصطناعي يعلّم مصدر كل معلومة، وبيكتب نشرة يومية وأسبوعية بالعربي. وعنده أكثر من 15 سنة خبرة في التسويق التجاري والعمليات.</p>
           <p class="lede">أشتغل عند تقاطع الذكاء الاصطناعي والوعي وسلوك الإنسان. أضع ما يُقاس وما يُقال على طاولة واحدة، من غير ما أخلط الأنواع.</p>
           <p class="lede">منهج الشاهد المحايد (NWM, Neutral Witness Methodology): تُوسم كل معلومة حسب مصدرها (علم مؤكد، علم تجريبي / قيد البحث، رمزية ثقافية، أو نص ديني)، تُرسم الحافة بين الأنواع، ويُترك الحكم للقارئ.</p>
