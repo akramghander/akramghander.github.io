@@ -50,14 +50,15 @@
     .hero-name .name-ar{order:3;font-size:.76em;font-weight:650;opacity:.86;}
     }
     .hero-grid > div{min-width:0;}
-    .hero-head{display:flex;align-items:center;gap:1.4rem;}
+    .hero-head{display:flex;align-items:flex-end;gap:1.4rem;}
     .hero-head-text{flex:0 1 auto;min-width:0;}
-    .pen-sign-card{flex:0 0 auto;width:clamp(148px,14vw,176px);aspect-ratio:1/1;margin:0 auto;border:1px solid rgba(47,93,107,0.16);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(47,93,107,.13),0 2px 4px rgba(47,93,107,.08);background:#f4efe4;}
+    .hero-head-text h1{margin-bottom:0;}
+    .pen-sign-card{flex:0 0 auto;width:clamp(132px,12vw,152px);aspect-ratio:1/1;margin:0 auto;border:1px solid rgba(47,93,107,0.16);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(47,93,107,.12),0 1px 3px rgba(47,93,107,.08);background:#f4efe4;}
     .pen-sign-card picture,.pen-sign-card img{display:block;width:100%;height:100%;}
     .pen-sign-card img{object-fit:cover;}
     @media (max-width:639.98px){
-      .hero-head{flex-direction:row;align-items:center;gap:.75rem;}
-      .pen-sign-card{width:clamp(104px,28vw,124px);margin:0 auto;border-radius:12px;}
+      .hero-head{flex-direction:row;align-items:flex-end;gap:.75rem;}
+      .pen-sign-card{width:clamp(92px,24.5vw,106px);margin:0 auto .15rem;border-radius:11px;}
     }
     @keyframes heroReveal{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
     @media (prefers-reduced-motion:no-preference){
