@@ -50,6 +50,10 @@
   .tm .tm-return a{display:inline-block;background:#0f4c5c;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.7rem 1.8rem}
   .tm .tm-return a:hover{background:#163e4b}
   .tm .tm-note{font-size:.86rem;color:var(--tm-muted);text-align:center;margin:.4rem 0 0}
+  .tm .tm-photo{margin:4px 0 18px;padding:8px 8px 6px;background:var(--cream);border:1px solid var(--tm-line);border-radius:12px}
+  .tm .tm-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:60% 40%;border-radius:10px}
+  .tm .tm-photo figcaption{font-size:13px;color:var(--tm-muted);margin-top:8px;line-height:1.7;text-align:center}
+  .tm .tm-photo figcaption a{color:var(--soft)}
   </style>
 </head>
 <body class="newsletter-theme">
@@ -72,6 +76,10 @@
       </div>
       <h1>اعرف توقيت القمر العملاق في بلدك</h1>
       <p class="tm-lead">مواعيد اكتمال البدر ولحظة الحضيض بتوقيت كل بلد، وحالة القمر وقت الحضيض.</p>
+      <figure class="tm-photo">
+        <img src="/assets/img/daily/2026-12-22/supermoon-alps-real.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="لقطة حقيقية للقمر العملاق فوق قمم جبال الألب">
+        <figcaption>لقطة حقيقية: القمر العملاق فوق قمتي Dent Blanche وMatterhorn في جبال الألب. تصوير <a href="https://commons.wikimedia.org/wiki/File:Dent_Blanche,_Supermoon_and_Matterhorn.jpg" target="_blank" rel="noopener noreferrer">Christian David</a>، ويكيميديا كومنز، برخصة <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+      </figure>
       <div class="tm-tools">
         <input class="tm-search" id="tm-search" type="search" placeholder="ابحث عن بلدك..." aria-label="ابحث عن بلدك">
         <button class="tm-auto" id="tm-auto" type="button">اعرض توقيت جهازي تلقائيًا</button>
