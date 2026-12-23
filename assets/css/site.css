@@ -1264,3 +1264,13 @@ a.ref-link {
   text-decoration-color: rgba(30, 64, 175, 0.45);
 }
 a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-color: #1D4ED8; }
+
+/* Proof screenshots on the prompt-engineering pages (Reddit post + Fenjue Daily), 2026-12-23 */
+.proof-shots{display:grid;gap:1rem;margin:1.1rem 0 1.3rem}
+.proof-shot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:1rem;align-items:start;margin:0;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:var(--paper-deep)}
+.proof-shot figcaption{margin:.2rem 0 0;font-size:.92rem;line-height:1.7;font-weight:600;color:var(--ink-soft)}
+.proof-shot figcaption a{color:var(--ink-soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}
+.proof-shot figcaption a:hover,.proof-shot figcaption a:focus-visible{color:var(--petrol)}
+.proof-img{display:block}
+.proof-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media (max-width:640px){.proof-shot{grid-template-columns:1fr;gap:.6rem}}

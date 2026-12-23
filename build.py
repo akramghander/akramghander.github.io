@@ -1366,6 +1366,16 @@ def prompts_page(lang: str) -> str:
       <p>نشرتها على Reddit في مجتمع r/PromptEngineering.</p>
       <p><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">البوست الأصلي على Reddit (22 نوفمبر 2026)</a></p>
       <p class="featured-in">واتذكرت كمان في: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">نشرة Fenjue Daily على Mozhenzhen (22 نوفمبر 2026)</a></p>
+      <div class="proof-shots">
+        <figure class="proof-shot">
+          <figcaption><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener">بوست أكرم على Reddit في r/PromptEngineering، 22 نوفمبر 2026</a></figcaption>
+          <a class="proof-img" href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener"><picture><source srcset="/assets/img/prompt-engineering/reddit-3-line-rule.webp" type="image/webp"><img src="/assets/img/prompt-engineering/reddit-3-line-rule.png" width="733" height="680" loading="lazy" decoding="async" alt="لقطة شاشة لبوست أكرم غندر عن قاعدة الـ3 سطور على Reddit في r/PromptEngineering"></picture></a>
+        </figure>
+        <figure class="proof-shot">
+          <figcaption><a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener">نشرة Fenjue Daily على موقع 模真真، 22 نوفمبر 2026</a></figcaption>
+          <a class="proof-img" href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener"><picture><source srcset="/assets/img/prompt-engineering/fenjue-daily-20261122.webp" type="image/webp"><img src="/assets/img/prompt-engineering/fenjue-daily-20261122.png" width="980" height="743" loading="lazy" decoding="async" alt="لقطة شاشة للقسم 04 من نشرة Fenjue Daily على موقع 模真真 عن قاعدة الـ3 سطور"></picture></a>
+        </figure>
+      </div>
       <p>ملخص كلامهم: شرحوا الـ3 سطور، واتجربت على Claude في 3 أسئلة عن خرافات علمية.</p>
       <p>وقالوا إن مكسبها إنك تقدر ترجع لمصدر كل جملة، مش دقة أعلى، وإن العلامة لوحدها مش معناها إن المصدر اتراجع.</p>
       <p>ودي نفس فكرة «الشاهد المحايد»:</p>
@@ -1397,6 +1407,16 @@ def prompts_page(lang: str) -> str:
       <p>Shared on Reddit in r/PromptEngineering.</p>
       <p><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">The original Reddit post (Nov 22, 2026)</a></p>
       <p class="featured-in">Also cited by: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></p>
+      <div class="proof-shots">
+        <figure class="proof-shot">
+          <figcaption><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener">Akram's post on Reddit, r/PromptEngineering, 22 Nov 2026</a></figcaption>
+          <a class="proof-img" href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener"><picture><source srcset="/assets/img/prompt-engineering/reddit-3-line-rule.webp" type="image/webp"><img src="/assets/img/prompt-engineering/reddit-3-line-rule.png" width="733" height="680" loading="lazy" decoding="async" alt="Screenshot of Akram Ghander's post about the 3-line rule on Reddit, r/PromptEngineering"></picture></a>
+        </figure>
+        <figure class="proof-shot">
+          <figcaption><a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener">Fenjue Daily 模真真, 22 Nov 2026</a></figcaption>
+          <a class="proof-img" href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener"><picture><source srcset="/assets/img/prompt-engineering/fenjue-daily-20261122.webp" type="image/webp"><img src="/assets/img/prompt-engineering/fenjue-daily-20261122.png" width="980" height="743" loading="lazy" decoding="async" alt="Screenshot of section 04 of Fenjue Daily on 模真真 about the 3-line rule"></picture></a>
+        </figure>
+      </div>
       <p>In short: it explains the 3 lines, tested on Claude with 3 science-myth questions.</p>
       <p>It says the gain is traceability, not higher accuracy, and that a label alone does not mean the source was checked.</p>
       <p>It is the same idea as the Neutral Witness Methodology (NWM):</p>
@@ -1662,6 +1682,9 @@ THREE_LINE_RULE_LD = {
   {
    "@type": "DiscussionForumPosting",
    "url": "https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/",
+   "headline": "A 3-line rule that made Claude tag ~100% of its claims with a source (small pilot, honest limits inside)",
+   "datePublished": "2026-11-22T00:34:21+00:00",
+   "image": "https://akramghander.com/assets/img/prompt-engineering/reddit-3-line-rule.webp",
    "author": {
     "@id": "https://akramghander.com/#person"
    },
@@ -1675,13 +1698,15 @@ THREE_LINE_RULE_LD = {
    "@type": "NewsArticle",
    "url": "https://mozhenzhen.com/news/fenjue-daily-20261122",
    "name": "Fenjue Daily",
+   "headline": "每日焚诀｜Antigravity 卡二维码验证、会话日志漏密钥，今天这五招都能直接抄作业",
    "datePublished": "2026-11-22",
    "inLanguage": "zh",
    "publisher": {
     "@type": "Organization",
     "name": "Mozhenzhen",
     "url": "https://mozhenzhen.com/"
-   }
+   },
+   "image": "https://akramghander.com/assets/img/prompt-engineering/fenjue-daily-20261122.webp"
   }
  ]
 }
