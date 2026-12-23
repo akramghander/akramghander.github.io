@@ -1274,3 +1274,5 @@ a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-col
 .proof-img{display:block}
 .proof-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 @media (max-width:640px){.proof-shot{grid-template-columns:1fr;gap:.6rem}}
+.tv-source { margin-top: 0.5rem; }
+.tv-source a { color: var(--petrol, #0f4c5c); font-weight: 600; }

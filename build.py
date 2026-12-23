@@ -1069,6 +1069,10 @@ def research_page(lang: str) -> str:
 AI_ERA_SUBSTACK = "https://akramghander.substack.com/p/ai-era"
 AI_ERA_MEDIUM = "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804"
 TV_SEGMENT_URL = "https://www.youtube.com/watch?v=0xOn5kWWMTU"
+TV_IG_SOURCE = {
+    "ar": '<p class="tv-source">مصدر تاني للفقرة:<br><a href="https://www.instagram.com/p/DbZEF1wF0it/" target="_blank" rel="noopener">منشور هبة شاهين، مديرة البرنامج، على إنستغرام (29 يوليو 2026)</a></p>',
+    "en": '<p class="tv-source">Another source for the segment:<br><a href="https://www.instagram.com/p/DbZEF1wF0it/" target="_blank" rel="noopener">Post by Heba Shaheen, the program manager, on Instagram (29 Jul 2026)</a></p>',
+}
 TV_EPISODE_URL = "https://www.youtube.com/watch?v=5ixNDls0UeQ"
 TV_THUMB = "https://i.ytimg.com/vi/0xOn5kWWMTU/hqdefault.jpg"
 TV_UPLOAD_ISO = "2026-08-01"
@@ -1309,7 +1313,8 @@ def tv_interview_card(lang: str) -> str:
         f'{body}{quote}{rel}'
         f'<p class="tv-links"><a href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">{esc(watch)}</a> · '
         f'<a href="{TV_EPISODE_URL}" target="_blank" rel="noopener">{esc(full)}</a></p>'
-        f'<p class="meta"><span class="plat">YouTube</span>{esc(fmt_date(TV_UPLOAD_ISO, lang))}</p></div></article>'
+        + TV_IG_SOURCE[lang]
+        + f'<p class="meta"><span class="plat">YouTube</span>{esc(fmt_date(TV_UPLOAD_ISO, lang))}</p></div></article>'
     )
 
 
