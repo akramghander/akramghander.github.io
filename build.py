@@ -1070,8 +1070,8 @@ AI_ERA_SUBSTACK = "https://akramghander.substack.com/p/ai-era"
 AI_ERA_MEDIUM = "https://medium.com/@akramghander5/the-ai-era-train-is-at-its-current-station-2026-975213446804"
 TV_SEGMENT_URL = "https://www.youtube.com/watch?v=0xOn5kWWMTU"
 TV_IG_SOURCE = {
-    "ar": '<p class="tv-source">مصدر تاني للفقرة:<br><a href="https://www.instagram.com/p/DbZEF1wF0it/" target="_blank" rel="noopener">منشور هبة شاهين، مديرة البرنامج، على إنستغرام (29 يوليو 2026)</a></p>',
-    "en": '<p class="tv-source">Another source for the segment:<br><a href="https://www.instagram.com/p/DbZEF1wF0it/" target="_blank" rel="noopener">Post by Heba Shaheen, the program manager, on Instagram (29 Jul 2026)</a></p>',
+    "ar": '<p class="tv-source">مصادر تانية للفقرة:<br><a href="https://www.instagram.com/p/DbZEF1wF0it/" target="_blank" rel="noopener">منشور هبة شاهين، مديرة البرنامج، على إنستغرام (29 يوليو 2026)</a><br><a href="https://www.instagram.com/tv/DbgvjAuCdTc/" target="_blank" rel="noopener">فيديو الفقرة على حساب هبة شاهين في إنستغرام (1 أغسطس 2026)</a></p>',
+    "en": '<p class="tv-source">Other sources for the segment:<br><a href="https://www.instagram.com/p/DbZEF1wF0it/" target="_blank" rel="noopener">Post by Heba Shaheen, the program manager, on Instagram (29 Jul 2026)</a><br><a href="https://www.instagram.com/tv/DbgvjAuCdTc/" target="_blank" rel="noopener">Video of the segment on Heba Shaheen's Instagram (1 Aug 2026)</a></p>',
 }
 TV_EPISODE_URL = "https://www.youtube.com/watch?v=5ixNDls0UeQ"
 TV_THUMB = "https://i.ytimg.com/vi/0xOn5kWWMTU/hqdefault.jpg"
