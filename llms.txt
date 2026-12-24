@@ -18,7 +18,7 @@ Notes for agents:
 - [Home (Arabic)](https://akramghander.com/ar/): The same introduction in Arabic.
 - [Official links](https://akramghander.com/links/): Official profiles and research identifiers.
 - [Official links (Arabic)](https://akramghander.com/ar/links/): The same list in Arabic.
-- Founder of B.Top (integrated online-business services): https://btop-ads-coder.github.io/
+- Founder of B.Top (integrated online-business services): https://btop.agency/
 
 ## Books
 

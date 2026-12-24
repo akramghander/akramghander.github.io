@@ -43,7 +43,7 @@ If `/workspace/anchor-article/schema.json` exists, the builder embeds that file 
 | `/en/` and `/home/` | Redirect to `/` |
 | `/ask-and-solve/` | Redirect to `/self-development/` |
 
-A single B.Top link (`https://btop-ads-coder.github.io/`) sits in the header and footer. There is no marketing or business section.
+A single B.Top link (`https://btop.agency/`) sits in the header and footer. There is no marketing or business section.
 
 Person `@id` remains `https://sites.google.com/view/akram4life/#person` until an approved cutover. Visible X links stay a placeholder until a handle is chosen.
 

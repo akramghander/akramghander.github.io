@@ -726,7 +726,7 @@ html[dir="rtl"] blockquote.quote { border-radius: 16px 0 0 16px; }
 }
 .work-placeholder h2 { margin: 0.4rem 0 0.5rem; font-size: 1.2rem; }
 
-/* B.Top brand colors from https://btop-ads-coder.github.io/assets/css/site.css (:root). */
+/* B.Top brand colors from https://btop.agency/assets/css/site.css (:root). */
 .btop-brand-card {
   --btop-navy: #14213d;
   --btop-blue: #1e4fa8;

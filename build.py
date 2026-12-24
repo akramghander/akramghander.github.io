@@ -47,8 +47,8 @@ DOI_CR_CONCEPT = "https://doi.org/10.5281/zenodo.21105529"
 DOI_CR_AR = "https://doi.org/10.5281/zenodo.21129204"  # Arabic version (concept DOI; version 21129205)
 CR_AR_TITLE = "الرنين المشروط: التقرين الكهرومغناطيسي الدقيق بين الشبكات البلورية والموجات الدماغية كدالة في الحساسية البيولوجية الفردية"
 OSF = "https://osf.io/gjxq2"
-BTOP = "https://btop-ads-coder.github.io/"
-BTOP_AR = "https://btop-ads-coder.github.io/ar/"  # confirmed HTTP 200
+BTOP = "https://btop.agency/"
+BTOP_AR = "https://btop.agency/ar/"  # confirmed HTTP 200
 
 SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
