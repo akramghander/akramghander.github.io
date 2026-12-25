@@ -54,6 +54,7 @@ Notes for agents:
 
 ## Newsletter
 
+- [Daily newsletter](https://akramghander.com/daily/): A daily Neutral Witness Methodology report that traces where a claim came from and how much weight it carries. One issue is in English so far; the other issues are in Arabic.
 - [Daily newsletter (Arabic)](https://akramghander.com/ar/daily/): A short daily piece from the NWM archive, each with its source or inspiration.
 - [Weekly newsletter (Arabic)](https://akramghander.com/ar/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
 - [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of newsletter issues.

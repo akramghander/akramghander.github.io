@@ -161,7 +161,7 @@ NAV = {
         ("/videos/", "Videos"),
         ("/books/", "Books"),
         ("/articles/", "Articles"),
-        ("/ar/daily/", "Newsletter (Arabic)"),
+        ("/daily/", "Newsletter"),
         ("/research/", "Deep research"),
         ("/prompt-engineering/", "Prompt engineering"),
         ("/self-development/", "Self-development & work"),
@@ -1655,8 +1655,8 @@ HAND_MAINTAINED_LANDINGS = {
 
 # Hand-maintained newsletter trees (Arabic only). build.py must never write inside them; the pages,
 # posts.json, issues.json and the uploader's posts live there. Also never touched: /feed.xml.
-HAND_MAINTAINED_TREES = ("ar/daily/", "ar/weekly/", "ar/glossary/")
-NEWSLETTER_SITEMAP_STATIC = ("/ar/daily/", "/ar/weekly/")
+HAND_MAINTAINED_TREES = ("ar/daily/", "daily/", "ar/weekly/", "ar/glossary/")
+NEWSLETTER_SITEMAP_STATIC = ("/ar/daily/", "/daily/", "/ar/weekly/")
 
 
 def write_page(rel: str, content: str) -> None:
