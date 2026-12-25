@@ -47,8 +47,8 @@ Notes for agents:
 ## Method
 
 - [The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation](https://doi.org/10.5281/zenodo.22133791): The NWM paper; a procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgement. Zenodo preprint (concept DOI).
-- [The 3-line rule](https://akramghander.com/prompt-engineering/#three-lines): Three lines added to a prompt so every claim is labeled with its type of support, each source's limits are stated, and the final judgement stays with the reader. The gain is traceability, not accuracy.
-- [The 3-line rule (Arabic)](https://akramghander.com/ar/prompt-engineering/#three-lines): The same section in Arabic.
+- [The 3-line rule](https://akramghander.com/prompt-engineering/#three-lines): The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you. The gain is traceability, not accuracy.
+- [The 3-line rule (Arabic)](https://akramghander.com/ar/prompt-engineering/#three-lines): The 3-line rule from the Neutral Witness Methodology (NWM), in Arabic: قاعدة الـ3 سطور بمنهج الشاهد المحايد NWM: ثلاث سطور تضيفها للبرومبت فتعرف أصل كل جملة وحدودها وتترك الحكم لك.
 - [Tag the Source. Draw the Edge. Leave the Judgement.](https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7): The article explaining the 3-line rule (Medium).
 - [أختم المصدر .. أرسم الحافة .. أترك الحكم (Arabic)](https://akramghander.substack.com/p/ai): The Arabic version of the article (Substack).
 

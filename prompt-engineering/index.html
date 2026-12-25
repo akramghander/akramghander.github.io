@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>Prompt engineering | The Golden Map | Akram Ghander</title>
-  <meta name="description" content="Prompt engineering as framed in Science and Magic, and the Golden Map system registered on 12 November 2025.">
+  <meta name="description" content="The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you.">
   <link rel="canonical" href="https://akramghander.com/prompt-engineering/">
   <link rel="alternate" hreflang="en" href="https://akramghander.com/prompt-engineering/">
   <link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/prompt-engineering/">
   <link rel="alternate" hreflang="x-default" href="https://akramghander.com/prompt-engineering/">
   <link rel="alternate" type="application/rss+xml" title="Newsletter (Arabic) | Akram Ghander" href="/feed.xml">
   <meta property="og:title" content="Prompt engineering | The Golden Map | Akram Ghander">
-  <meta property="og:description" content="Prompt engineering as framed in Science and Magic, and the Golden Map system registered on 12 November 2025.">
+  <meta property="og:description" content="The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://akramghander.com/prompt-engineering/">
   <meta property="og:locale" content="en_US">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Akram Ghander with a glowing AI figure, from the cover of Between Science and Magic">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Prompt engineering | The Golden Map | Akram Ghander">
-  <meta name="twitter:description" content="Prompt engineering as framed in Science and Magic, and the Golden Map system registered on 12 November 2025.">
+  <meta name="twitter:description" content="The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you.">
   <meta name="twitter:image" content="https://akramghander.com/assets/img/sections/tech-section-og.jpg">
   <meta name="twitter:image:alt" content="Akram Ghander with a glowing AI figure, from the cover of Between Science and Magic">
   <meta name="twitter:site" content="@akramghander">
@@ -172,7 +172,7 @@
   "@id": "https://akramghander.com/prompt-engineering/#three-line-rule",
   "name": "The 3-Line Rule: Making AI Label Its Evidence (NWM)",
   "alternateName": "قاعدة الـ3 سطور",
-  "description": "A three-line prompting rule from the Neutral Witness Methodology (NWM): the AI labels each claim with its type of support and states each source's limits, and the final judgement stays with the reader. The gain is traceability (each claim can be traced back to its support), not higher accuracy by itself.",
+  "description": "The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you.",
   "url": "https://akramghander.com/prompt-engineering/#three-lines",
   "author": {
     "@id": "https://akramghander.com/#person"
@@ -210,6 +210,19 @@
   ]
 }
   </script>
+  <style>
+    .page-hero.hero-bg .pe-lead { font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.6; font-weight: 700; color: #fff; -webkit-text-fill-color: #fff; max-width: 44rem; margin: 0.6rem 0 0.5rem; }
+    .page-hero.hero-bg .pe-sub { font-size: 1.02rem; line-height: 1.7; color: #e8eef6; -webkit-text-fill-color: #e8eef6; max-width: 40rem; margin: 0; }
+    .copy-box { margin: 1rem 0 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-deep); overflow: hidden; }
+    .copy-head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--line); }
+    .copy-label { margin: 0; font-weight: 700; font-size: 0.95rem; color: var(--petrol); }
+    .copy-btn { font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; color: #fff; background: var(--petrol); border: 1px solid var(--petrol); border-radius: 999px; padding: 0.35rem 1.1rem; min-height: 2.4rem; min-width: 5.2rem; }
+    .copy-btn:hover, .copy-btn:focus-visible { background: #163e4b; }
+    .copy-btn.copied { background: #2f6b3a; border-color: #2f6b3a; }
+    .copy-text { margin: 0; padding: 0.9rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 0.95rem; line-height: 1.75; color: var(--ink); text-align: start; }
+    .copy-text[lang="en"] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pe-intro { color: var(--ink-soft); }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -225,19 +238,12 @@
   <main id="main">
     
     <section class="page-hero hero-bg hb-tech"><div class="wrap">
-      <p class="kicker">Prompt engineering, from Science and Magic</p>
-      <h1>Prompt engineering</h1>
-      <p class="lede">This path is tied to the book and to the Golden Map encoding system.</p>
+      <p class="kicker">Neutral Witness Methodology (NWM)</p>
+      <h1>Prompt Engineering</h1>
+      <p class="lede pe-lead">Three lines that turn any AI model from a confident speaker into a neutral witness.</p>
+      <p class="pe-sub">Ask it to show where each sentence comes from and where its support ends.. and leave the verdict to you.</p>
     </div></section>
-    <section class="section"><div class="wrap prose">
-      <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result, together with prompt engineering and symbolic context.</p>
-      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property on 12 November 2025.</p>
-      <p>The registered foundation behind the Golden Map is the <a href="/research/#cci">CCI Research Paper — Conceptual Framework for Safe, Non-Drifting AI Interaction</a>, deposited with the Egyptian Intellectual Property Authority on 12 November 2025, which later evolved into NWM.</p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
-      </div>
-    </div></section>
-    <section class="section" id="three-lines"><div class="wrap prose">
+<section class="section" id="three-lines"><div class="wrap prose">
       <h2>The 3-line rule</h2>
       <p>Three lines added to a prompt.</p>
       <p>Every claim is labeled with its type of support.</p>
@@ -245,6 +251,15 @@
       <p>The final judgement stays with the reader.</p>
       <p>The gain: you can trace each claim back.</p>
       <p>It does not make answers more accurate by itself.</p>
+      <div class="copy-box">
+        <div class="copy-head"><span></span><button type="button" class="copy-btn" data-copy="rule-en">Copy</button></div>
+        <pre class="copy-text" id="rule-en" dir="ltr" lang="en">- Tag the source: label every claim with its support type (study, expert, consensus, report, or none).
+- Draw the edge: say what the source does NOT support. No causation from mere correlation, and don't link two fields unless you name a shared property that can be checked on its own.
+- Leave the judgment: no final verdict.</pre>
+      </div>
+    </div></section>
+    <section class="section" id="proof"><div class="wrap prose">
+      <h2>Testing and coverage</h2>
       <p>Shared on Reddit in r/PromptEngineering.</p>
       <p><a href="https://www.reddit.com/r/PromptEngineering/comments/1y2bxxp/" target="_blank" rel="noopener noreferrer">The original Reddit post (Nov 22, 2026)</a></p>
       <p class="featured-in">Also cited by: <a href="https://mozhenzhen.com/news/fenjue-daily-20261122" target="_blank" rel="noopener noreferrer">Mozhenzhen's Fenjue Daily (Nov 22, 2026)</a></p>
@@ -262,9 +277,23 @@
       <p>It says the gain is traceability, not higher accuracy, and that a label alone does not mean the source was checked.</p>
       <p>It is the same idea as the Neutral Witness Methodology (NWM):</p>
       <p>Tag the Source .. Draw the Edge .. Leave the Judgement.</p>
+    </div></section>
+    <section class="section" id="live-practice"><div class="wrap prose">
+      <h2>Live practice: the tech section of the daily newsletter</h2>
+      <p class="pe-intro">Daily issues that apply the Neutral Witness Methodology to AI news and reports. The issues are published in Arabic.</p>
+      <p><a href="/ar/daily/">Open the daily newsletter (Arabic)</a></p>
+    </div></section>
+    <section class="section"><div class="wrap prose">
+      <h2>Methodological origin</h2>
+      <p>In Science and Magic, prompt engineering is part of building a personal agent: the quality of the prompt shapes the quality of the result, together with prompt engineering and symbolic context.</p>
+      <p>The Golden Map (Arabic name: <bdi lang="ar" dir="rtl">خريطتي الذهبية</bdi>) is an encoding system Akram created in mid-2025 and registered as intellectual property on 12 November 2025.</p>
+      <p>The registered foundation behind the Golden Map is the <a href="/research/#cci">CCI Research Paper: Conceptual Framework for Safe, Non-Drifting AI Interaction</a>, deposited with the Egyptian Intellectual Property Authority on 12 November 2025, which later evolved into NWM.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="/between-science-and-magic/">Science and Magic</a>
+      </div>
       <p><a href="/ar/daily/">See the witness pages (Arabic)</a></p>
     </div></section>
-    
+        
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -296,5 +325,41 @@
       <small>© 2026 Akram Ghander | أكرم غندر</small>
     </div>
   </footer>
+  <script>
+  (function () {
+    var DONE = "Copied", FAIL = "Copy manually";
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function flash(btn, msg) {
+      var label = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", label);
+      btn.textContent = msg;
+      btn.classList.toggle("copied", msg === DONE);
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = label; btn.classList.remove("copied"); }, 2000);
+    }
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".copy-btn");
+      if (!btn) return;
+      var src = document.getElementById(btn.getAttribute("data-copy"));
+      if (!src) return;
+      var text = src.textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { flash(btn, DONE); }, function () { flash(btn, fallback(text) ? DONE : FAIL); });
+      } else {
+        flash(btn, fallback(text) ? DONE : FAIL);
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
