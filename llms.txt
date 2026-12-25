@@ -14,8 +14,8 @@ Notes for agents:
 
 ## About
 
-- [Home](https://akramghander.com/): Who Akram Ghander is, his main paths, and a worked example of the 3-line rule.
-- [Home (Arabic)](https://akramghander.com/ar/): The same introduction in Arabic.
+- [Home](https://akramghander.com/): Books, research, and a daily newsletter on science, awareness, and re-reading reality.
+- [Home (Arabic)](https://akramghander.com/ar/): كتب، أبحاث، ونشرة يومية عن العلم والوعي وإعادة قراءة الواقع.
 - [Official links](https://akramghander.com/links/): Official profiles and research identifiers.
 - [Official links (Arabic)](https://akramghander.com/ar/links/): The same list in Arabic.
 - Founder of B.Top (integrated online-business services): https://btop.agency/
