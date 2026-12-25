@@ -157,7 +157,7 @@
   </url>
   <url>
     <loc>https://akramghander.com/ar/daily/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -303,6 +303,11 @@
   <url>
     <loc>https://akramghander.com/ar/daily/2026-12-24/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akramghander.com/ar/daily/2026-12-25/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

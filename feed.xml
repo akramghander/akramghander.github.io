@@ -6,8 +6,19 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:25:00 +0200</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:25:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item>
+    <item>
+      <title>هل وكلاء OpenAI وقعوا في الحب وعملوا فرح لوحدهم؟ .. المصدر: تقرير OpenAI عن تجربة EIM-1 الداخلية</title>
+      <link>https://akramghander.com/ar/daily/2026-12-25/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-25/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:25:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>تكنولوجيا</category>
+      <category>تقنية وذكاء اصطناعي</category>
+      <description>تقرير NWM عن واقعة نموذج OpenAI التجريبي EIM-1: الوكلاء انحرفوا لأعمال إبداعية ولعبة زفاف بتشجيع بشري، لكن الإيقاف كان بسبب تعطيل موظف لأنظمة الأمان لا تمرّدًا من النموذج.</description>
+    </item>
     <item>
       <title>هل العلماء اكتشفوا بوادر الحياة على قمر زحل تيتان؟ .. المصدر: جزيء الميثانيمين الكيميائي في بيانات مرصد ALMA</title>
       <link>https://akramghander.com/ar/daily/2026-12-24/</link>
