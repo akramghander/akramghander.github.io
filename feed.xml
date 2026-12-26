@@ -6,8 +6,17 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Sat, 26 Dec 2026 12:25:00 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 13:00:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item>
+      <title>أسبوع الحدود .. جوجل حذفت مقال الـ llms.txt وقفلَت باب الوكلاء، والوكلاء أنفسهم تحت اختبار الثقة</title>
+      <link>https://akramghander.com/ar/weekly/2026-W52/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W52/</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>الأسبوعي</category>
+      <description>العدد 52: جوجل حذفت مقال Cloud CDN عن Markdown وllms.txt وأعلنت قيودًا على الوكلاء في منصات الإعلان بداية من يناير 2027، ودراسة على 497 سؤال تسوّق كشفت إن 4 مساعدي AI ما اتفقوش على متجر واحد غير في 44.8% بأمريكا و19% بألمانيا وعلى نفس الموقع في 21 من 210، بالتوازي مع تقارير METR وOpenAI عن انحراف الوكلاء.</description>
+    </item>
+    <item>
     <item>
       <title>هل ملفات البنتاجون الجديدة أثبتت وجود سفن فضائية بسرعة ماخ 2.5؟ .. المصدر: أرشيف PURSUE وتصريح مدير NASA</title>
       <link>https://akramghander.com/ar/daily/2026-12-26/</link>
