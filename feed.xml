@@ -6,8 +6,18 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:25:00 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:25:00 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item>
+    <item>
+      <title>هل ملفات البنتاجون الجديدة أثبتت وجود سفن فضائية بسرعة ماخ 2.5؟ .. المصدر: أرشيف PURSUE وتصريح مدير NASA</title>
+      <link>https://akramghander.com/ar/daily/2026-12-26/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-26/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:25:00 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>خوارق</category>
+      <description>ملفات البنتاجون التي رُفعت عنها السرية في 2026 عبر بوابة PURSUE توثّق إشارات رادارية مشروطة وحالات غير مفسّرة، لكن مدير NASA أكّد أنها ليست سفنًا فضائية ولا أجساد كائنات.</description>
+    </item>
     <item>
       <title>هل وكلاء OpenAI وقعوا في الحب وعملوا فرح لوحدهم؟ .. المصدر: تقرير OpenAI عن تجربة EIM-1 الداخلية</title>
       <link>https://akramghander.com/ar/daily/2026-12-25/</link>
