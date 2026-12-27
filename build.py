@@ -148,6 +148,7 @@ def esc(s: str) -> str:
 NAV = {
     "ar": [
         ("/ar/", "الرئيسية"),
+        ("/ar/about/", "نبذة عن أكرم"),
         ("/ar/videos/", "مهندس الوعي"),
         ("/ar/books/", "الكتب"),
         ("/ar/articles/", "المقالات"),
@@ -158,6 +159,7 @@ NAV = {
     ],
     "en": [
         ("/", "Home"),
+        ("/about/", "About Akram"),
         ("/videos/", "Videos"),
         ("/books/", "Books"),
         ("/articles/", "Articles"),
