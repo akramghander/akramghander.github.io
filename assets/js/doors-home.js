@@ -18,18 +18,28 @@
       }
     });
   });
-  // Typewriter: each door types its question, holds it, then the next door starts. Questions stay visible.
+  // Typewriter: each door types its question, holds it, then the next door starts.
+  // After the 4th door finishes, the cycle starts again from door 1 and keeps looping.
+  // The loop only rewrites the question lines; it never opens or closes a door.
   var types = Array.prototype.slice.call(document.querySelectorAll('.door-type'));
   types.forEach(function(el){
     var q = el.getAttribute('data-question');
     var out = el.querySelector('.tw-out');
     if(reduce){ out.textContent = q; return; }
   });
-  if(reduce) return;
+  if(reduce || !types.length) return;
   var idx = 0;
   function run(){
-    if(idx >= types.length) return;
+    if(idx >= types.length){
+      idx = 0;
+      setTimeout(function(){
+        types.forEach(function(el){ el.querySelector('.tw-out').textContent = ''; });
+        run();
+      }, 2200);
+      return;
+    }
     var el = types[idx], q = el.getAttribute('data-question'), out = el.querySelector('.tw-out');
+    out.textContent = '';
     var chars = Array.from(q), ci = 0;
     var caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden','true');
     var span = document.createElement('span');

@@ -14,8 +14,8 @@ Notes for agents:
 
 ## About
 
-- [Home](https://akramghander.com/): Books, research, and a daily newsletter on science, awareness, and re-reading reality.
-- [Home (Arabic)](https://akramghander.com/ar/): كتب، أبحاث، ونشرة يومية عن العلم والوعي وإعادة قراءة الواقع.
+- [Home](https://akramghander.com/): Four doors to the work I registered in 2026: the Consciousness & Knowledge Engineer videos, books and articles, the daily and weekly newsletter, and prompt engineering.
+- [Home (Arabic)](https://akramghander.com/ar/): أربعة أبواب توصلك لأعمال سجلتها في 2026.. مهندس الوعي والمعرفة وفيديوهاته، والكتب والمقالات، والنشرة اليومية والأسبوعية، وهندسة الأوامر.
 - [Official links](https://akramghander.com/links/): Official profiles and research identifiers.
 - [Official links (Arabic)](https://akramghander.com/ar/links/): The same list in Arabic.
 - Founder of B.Top (integrated online-business services): https://btop.agency/
