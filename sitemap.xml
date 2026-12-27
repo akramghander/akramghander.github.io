@@ -347,4 +347,280 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://akramghander.com/weekly/</loc>
+    <changefreq>daily</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/weekly/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/weekly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/weekly/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/glossary/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/glossary/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/glossary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/glossary/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/glossary/ado/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/glossary/ado/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/glossary/ado/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/glossary/ado/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/glossary/aro/</loc>
+    <changefreq>weekly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/glossary/aro/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/glossary/aro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/glossary/aro/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-22/times/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-22/times/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-22/times/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-22/times/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-22/dates/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-22/dates/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-22/dates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-22/dates/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-05/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-05/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-05/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-05/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-06/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-06/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-06/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-06/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-07/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-07/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-07/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-07/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-08/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-08/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-08/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-08/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-09/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-09/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-09/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-09/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-10/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-10/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-10/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-10/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-11/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-11/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-11/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-12/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-12/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-12/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-12/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-13/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-13/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-13/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-13/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-14/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-14/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-14/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-14/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-15/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-15/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-15/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-15/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-16/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-16/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-16/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-16/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-17/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-17/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-17/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-17/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-18/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-18/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-18/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-18/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-19/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-19/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-19/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-19/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-20/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-20/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-20/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-20/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-21/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-21/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-21/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-21/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-23/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-23/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-23/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-23/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-24/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-24/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-24/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-24/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-25/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-25/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-25/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-25/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-26/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-26/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-26/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-26/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-27/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-27/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-27/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-27/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-27-tech/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-27-tech/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-27-tech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-27-tech/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-27-witness/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-27-witness/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-27-witness/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-27-witness/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/daily/2026-12-27-anomalies/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/2026-12-27-anomalies/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/2026-12-27-anomalies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/daily/2026-12-27-anomalies/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/weekly/2026-W49/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/weekly/2026-W49/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/weekly/2026-W49/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/weekly/2026-W49/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/weekly/2026-W50/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/weekly/2026-W50/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/weekly/2026-W50/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/weekly/2026-W50/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/weekly/2026-W51/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/weekly/2026-W51/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/weekly/2026-W51/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/weekly/2026-W51/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/weekly/2026-W52/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>never</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/weekly/2026-W52/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/weekly/2026-W52/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/weekly/2026-W52/"/>
+  </url>
 </urlset>

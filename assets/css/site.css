@@ -1276,3 +1276,42 @@ a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-col
 @media (max-width:640px){.proof-shot{grid-template-columns:1fr;gap:.6rem}}
 .tv-source { margin-top: 0.5rem; }
 .tv-source a { color: var(--petrol, #0f4c5c); font-weight: 600; }
+
+/* Ask Gemini: copy a prompt with the exact URL, then open Gemini. */
+.ask-gemini-row { margin: 0.7rem 0 1rem; }
+.ask-gemini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.45rem 0 0;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--petrol);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.ask-gemini:hover, .ask-gemini:focus-visible {
+  border-color: var(--petrol);
+  background: #fff;
+}
+.ask-gemini-icon { display: block; flex: none; }
+.media-item .ask-gemini { margin-top: 0.55rem; }
+.ask-gemini-toast {
+  position: fixed;
+  inset-inline-start: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: var(--petrol);
+  color: #fff;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+}
+[dir="rtl"] .ask-gemini-toast { transform: translateX(50%); }

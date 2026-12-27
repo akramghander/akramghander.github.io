@@ -10,7 +10,8 @@
     var t = new Date(d + 'T00:00:00Z');
     if (isNaN(t.getTime())) return d || '';
     try {
-      return t.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      var loc = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ? 'ar-EG' : 'en-GB';
+      return t.toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
     } catch (e) { return d; }
   }
   fetch(url, { cache: 'no-cache' })

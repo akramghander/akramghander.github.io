@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Google: it is all SEO .. and agents are leaving the results page",
+    "date": "2026-12-05",
+    "slug": "2026-W49",
+    "excerpt": "Issue 49: Google's guide (May 2026) treats AEO and GEO as part of SEO in Google Search itself. Measurement shows citations that shift and often go unnamed, while OpenAI and Google expand background agents to more users.",
+    "tags": [
+      "SEO",
+      "AEO",
+      "GEO",
+      "AIVO",
+      "ADO/ARO"
+    ]
+  },
+  {
+    "title": "Is being visible enough? .. AI mentions you, and the agent is the one who chooses",
+    "date": "2026-12-12",
+    "slug": "2026-W50",
+    "excerpt": "Issue 50: A mention is not a recommendation (22.8% mention versus 14.2% recommendation across 113,556 answers), generic edits barely move citations in a lab test, while Google, AWS, and Anthropic bring the agent closer to payment, and agent sessions still rarely end in a purchase.",
+    "tags": [
+      "SEO",
+      "AEO",
+      "GEO",
+      "AIVO",
+      "ADO/ARO"
+    ]
+  },
+  {
+    "title": "The AEO checklist does not make the difference .. AI looks at Google and your reputation off your site, and the agent now buys",
+    "date": "2026-12-19",
+    "slug": "2026-W51",
+    "excerpt": "Issue 51: A study of 20,593 answers says llms.txt and FAQ schema made no difference in visibility (16.7% versus 16.8%) while Google visits made a 6x difference, a brand site supplies only 22% of reputation sources, and in the same week Google opened Gemini to watch prices, buy, and call stores.",
+    "tags": [
+      "SEO",
+      "AEO",
+      "GEO",
+      "AIVO",
+      "ADO/ARO"
+    ]
+  },
+  {
+    "title": "A week of limits .. Google deleted the llms.txt article and closed the door on agents, and the agents themselves are under a trust test",
+    "date": "2026-12-26",
+    "slug": "2026-W52",
+    "excerpt": "Issue 52: Google deleted the Cloud CDN article on Markdown and llms.txt and announced limits on agents in ad platforms starting January 2027, and a study of 497 shopping questions found that 4 AI assistants agreed on one store only 44.8% of the time in the United States and 19% in Germany, and on the same site in 21 of 210, alongside METR and OpenAI reports on agent drift.",
+    "tags": [
+      "SEO",
+      "AEO",
+      "GEO",
+      "AIVO",
+      "ADO/ARO"
+    ]
+  }
+]

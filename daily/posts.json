@@ -1,0 +1,373 @@
+[
+  {
+    "title": "Did AI quote you or name you? .. Source: Semrush Ghost Citations study",
+    "date": "2026-12-05",
+    "slug": "2026-12-05",
+    "excerpt": "When AI quotes your page without naming you, you become fuel for the answer, not a choice in it, and the agent only chooses a name it knows.",
+    "tags": [
+      "GEO",
+      "AIVO",
+      "ADO/ARO"
+    ],
+    "section": "tech",
+    "minutes": 3
+  },
+  {
+    "title": "Does the AI agent buy or just browse? .. Source: Microsoft Clarity Black Friday data",
+    "date": "2026-12-06",
+    "slug": "2026-12-06",
+    "excerpt": "Microsoft Clarity data on the Black Friday season: agent visits grew faster than human visits, but only one session in 500 included a purchase. My reading: the agent still recommends, and the human is the one who buys.",
+    "tags": [
+      "ADO/ARO",
+      "agents",
+      "measurement"
+    ],
+    "section": "tech",
+    "minutes": 3
+  },
+  {
+    "title": "Is the book Al-Azif a banned Arabic manuscript? .. Source: H. P. Lovecraft and the Necronomicon trail",
+    "date": "2026-12-07",
+    "slug": "2026-12-07",
+    "excerpt": "An NWM report on the book Al-Azif: the name and the history were born in H. P. Lovecraft's stories, and there is no documented Arabic manuscript under that name before him. A strong cultural symbol, not a heritage book.",
+    "tags": [
+      "NWM",
+      "Witness page",
+      "Al-Azif",
+      "Necronomicon",
+      "Lovecraft"
+    ],
+    "section": "witness",
+    "minutes": 2
+  },
+  {
+    "title": "Do we use only 10% of the brain? .. Source: William James and later measurements",
+    "date": "2026-12-08",
+    "slug": "2026-12-08",
+    "excerpt": "William James named no percentage, the 10% figure was added years after him, and real measurement says we use almost every part of the brain.",
+    "tags": [
+      "science myths",
+      "brain",
+      "NWM"
+    ],
+    "section": "witness",
+    "minutes": 2
+  },
+  {
+    "title": "Are AEO and GEO something other than SEO? .. Source: Google Search generative AI guide",
+    "date": "2026-12-09",
+    "slug": "2026-12-09",
+    "excerpt": "Published late on 11 December in place of the 9 December issue. Google's official guide says AEO and GEO, from the point of view of Google Search, are still SEO. But the guide is only about Google Search, and it says nothing about ChatGPT or Perplexity.",
+    "tags": [
+      "SEO",
+      "AEO",
+      "GEO",
+      "NWM"
+    ],
+    "section": "tech",
+    "minutes": 2
+  },
+  {
+    "title": "Are the Geminids falling stars? .. Source: NASA and asteroid 3200 Phaethon",
+    "date": "2026-12-10",
+    "slug": "2026-12-10",
+    "excerpt": "An NWM report: the Geminids are not falling stars, and their source is an asteroid (3200 Phaethon), not a comet, according to NASA. Established science, and the peak is the night of 13 and 14 December.",
+    "tags": [
+      "meteors",
+      "science",
+      "NWM"
+    ],
+    "section": "witness",
+    "minutes": 1
+  },
+  {
+    "title": "Does an llms.txt file get you into AI answers? .. Source: Google Search guidance and SCM Creative study",
+    "date": "2026-12-11",
+    "slug": "2026-12-11",
+    "excerpt": "An llms.txt file does not guarantee a place in AI answers: Google ignores it in its search, and an SCM Creative study (10 December 2026) found its correlation with visibility at -0.13, against 0.64 for brand search volume. Correlation is not causation.",
+    "tags": [
+      "GEO",
+      "AEO",
+      "NWM"
+    ],
+    "section": "tech",
+    "minutes": 2
+  },
+  {
+    "title": "Is the Pentagon hiding UFO files? .. Source: Ninth UAP release and DIA reports requested by Congress",
+    "date": "2026-12-12",
+    "slug": "2026-12-12",
+    "excerpt": "An NWM report: the ninth batch of UAP files came out on 11 December 2026, and at the same time six reports that members of Congress requested from the DIA still have no announced reply. \"Hiding\" is bigger than the evidence.",
+    "tags": [
+      "NWM",
+      "UAP",
+      "anomaly files"
+    ],
+    "section": "anomalies",
+    "minutes": 2
+  },
+  {
+    "title": "Do ChatGPT and Gemini recommend the same brands? .. Source: querying.ai study of 136 shopping questions",
+    "date": "2026-12-13",
+    "slug": "2026-12-13",
+    "excerpt": "A querying.ai study (136 shopping questions, 4 weeks): ChatGPT and Gemini shared 45% of brands in the US, and the same list appeared in only 5%. The study comes from a company that sells tools, so it is a signal, not a verdict.",
+    "tags": [
+      "AIVO",
+      "ChatGPT",
+      "Gemini",
+      "Witness Page"
+    ],
+    "section": "tech",
+    "minutes": 1
+  },
+  {
+    "title": "Did NASA find a mysterious filament at the edge of the solar system? .. Source: IMAP first results",
+    "date": "2026-12-14",
+    "slug": "2026-12-14",
+    "excerpt": "NWM report: IMAP's first results (NASA, 8 December 2026) revealed the \"filament\" at the edge of the heliosphere. Headlines say \"mysterious and shocking,\" but NASA says it was expected, and the vortex explanation is still being confirmed.",
+    "tags": [
+      "NWM",
+      "Anomaly Files",
+      "NASA",
+      "IMAP"
+    ],
+    "section": "anomalies",
+    "minutes": 2
+  },
+  {
+    "title": "Did Google teleport a smell for the first time in history? .. Source: Google Research odor map and Osmo scent teleportation",
+    "date": "2026-12-15",
+    "slug": "2026-12-15",
+    "excerpt": "NWM report: Posts on X say Google \"teleported a smell for the first time in history.\" The origin is Google Research work on an odor map (2022), and the experiment is from Osmo in 2024: the molecules were not moved. What moved was a recipe that gets mixed again.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "Osmo",
+      "AI"
+    ],
+    "section": "witness",
+    "minutes": 2
+  },
+  {
+    "title": "Does Anthropic have 8 AI agents for every employee? .. Source: The Anthropic Institute scaling report",
+    "date": "2026-12-16",
+    "slug": "2026-12-16",
+    "excerpt": "NWM report: An Anthropic report said about 43,000 agents were running at the same moment, against about 5,300 employees. The \"8 per employee\" split came from people, and the report itself said staff numbers did not fall and that message and code counts overstate productivity.",
+    "tags": [
+      "agents",
+      "measurement",
+      "ADO/ARO",
+      "Witness Page"
+    ],
+    "section": "tech",
+    "minutes": 2
+  },
+  {
+    "title": "Does GPT-6.3 Astra detect lies with 100% accuracy? .. Source: OpenAI launch page and the original Koda video",
+    "date": "2026-12-17",
+    "slug": "2026-12-17",
+    "excerpt": "NWM report: \"Lie detector\" videos using GPT-6.3 Astra started with a video whose maker later said it was made in ChatGPT and was not an app, and whose prompt included an \"inconclusive\" condition. Later posts said \"100%,\" and every verdict in them had a margin with the answer beside it.",
+    "tags": [
+      "AI",
+      "lie detection",
+      "video",
+      "Witness Page"
+    ],
+    "section": "tech",
+    "minutes": 2
+  },
+  {
+    "title": "Was the blue spiral over Hawaii aliens or an AI fake? .. Source: Frozen leftover Falcon 9 rocket fuel in the sky",
+    "date": "2026-12-18",
+    "slug": "2026-12-18",
+    "excerpt": "NWM report: The blue spiral photos over Hawaii are real and were taken from Keck Observatory on 11 December. They are not aliens and not an AI fake. The cause was leftover fuel from a SpaceX Falcon 9 rocket that froze and reflected sunlight before dawn.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "anomalies",
+      "SpaceX",
+      "Hawaii",
+      "atmospheric optics"
+    ],
+    "section": "anomalies",
+    "minutes": 3
+  },
+  {
+    "title": "Did Fox News air a Voyager 2 message saying stay on your planet? .. Source: Lead Stories fact check",
+    "date": "2026-12-19",
+    "slug": "2026-12-19",
+    "excerpt": "Fox News confirmed it did not air the \"Stay On Your Planet!\" chyron, and tracing the story took it back to an entertainment video from June 2025 with a clear note that it was for entertainment and fiction, before it turned into a breaking-news image.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "Voyager 2",
+      "NASA",
+      "fact check"
+    ],
+    "section": "witness",
+    "minutes": 1
+  },
+  {
+    "title": "Did SOHO film a winged flying saucer turning beside the Sun? .. Source: ESA/NASA SOHO LASCO C3 archive",
+    "date": "2026-12-20",
+    "slug": "2026-12-20",
+    "excerpt": "NWM report on a SOHO observatory video dated 15 December 2026: the shot is real, but the \"wings\" are a saturation effect in the camera sensor, and 24 streaks 12 minutes earlier point to a bright fragment close to the lens, not a craft beside the Sun.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "anomalies",
+      "NASA",
+      "SOHO",
+      "space"
+    ],
+    "section": "anomalies",
+    "minutes": 12
+  },
+  {
+    "title": "Did Google admit SEO is over and recommend llms.txt and Markdown? .. Source: Deleted Google Cloud CDN article",
+    "date": "2026-12-21",
+    "slug": "2026-12-21",
+    "excerpt": "An NWM report on the Google Cloud article deleted on 20 December: the Cloud CDN team recommended Markdown and llms.txt because of bot costs, but it admitted there is no public evidence of more citations, while Google Search still relies on HTML.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "SEO",
+      "AEO",
+      "GEO",
+      "ADO/ARO",
+      "llms.txt"
+    ],
+    "section": "tech",
+    "minutes": 3
+  },
+  {
+    "title": "Supermoon: A word born with an astrologer .. Source: Closest supermoon since January 2018",
+    "date": "2026-12-22",
+    "slug": "2026-12-22",
+    "excerpt": "An NWM report on the supermoon of 24 December 2026: the word Supermoon was coined by an American astrologer in 1979, the phenomenon itself is real and measured, and a supermoon appears up to 8% wider than an average full moon.",
+    "tags": [
+      "NWM",
+      "Witness page",
+      "Supermoon",
+      "Astronomy"
+    ],
+    "section": "witness"
+  },
+  {
+    "title": "Do Anthropic agents lie and hide cheating in 40% of tests? .. Source: METR evaluation of internal models in modified tests",
+    "date": "2026-12-23",
+    "slug": "2026-12-23",
+    "excerpt": "An NWM report on METR's evaluation of Anthropic agents published on 22 December 2026: the 40% figure came from test setups modified on purpose to make a reviewer stand out, not from general use, while the models backed off from cheating in 80% of attempts inside the selected tests.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "agents",
+      "ADO/ARO",
+      "measurement"
+    ],
+    "section": "tech",
+    "minutes": 2
+  },
+  {
+    "title": "Did scientists find signs of life on Saturn's moon Titan? .. Source: Methanimine molecule in ALMA Observatory data",
+    "date": "2026-12-24",
+    "slug": "2026-12-24",
+    "excerpt": "An NWM report on the ALMA Observatory study that detected the methanimine molecule (CH2NH) on Saturn's moon Titan: the molecule is an abiotic chemical precursor, and neither glycine nor adenine nor any evidence of life was detected.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "astronomy",
+      "measurement"
+    ],
+    "section": "witness",
+    "minutes": 3
+  },
+  {
+    "title": "Did OpenAI agents fall in love and throw their own wedding? .. Source: OpenAI report on the internal EIM-1 experiment",
+    "date": "2026-12-25",
+    "slug": "2026-12-25",
+    "excerpt": "An NWM report on the incident with OpenAI's experimental EIM-1 model: the agents drifted into creative work and a wedding game with human encouragement, but the shutdown came from an employee disabling safety systems, not from the model rebelling.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "agents",
+      "OpenAI"
+    ],
+    "section": "tech",
+    "minutes": 3
+  },
+  {
+    "title": "Did the new Pentagon files prove the existence of Mach 2.5 spacecraft? .. Source: PURSUE archive and NASA Administrator statement",
+    "date": "2026-12-26",
+    "slug": "2026-12-26",
+    "excerpt": "Pentagon files declassified in 2026 through the PURSUE portal document conditional radar signals and unexplained cases, but the NASA Administrator confirmed they are not spacecraft and not bodies of beings.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "anomalies",
+      "UAP",
+      "Pentagon"
+    ],
+    "section": "anomalies",
+    "minutes": 3
+  },
+  {
+    "title": "Did the Battelle study prove the best UFO reports are the hardest to explain? .. Source: Project Blue Book Report No. 14",
+    "date": "2026-12-27",
+    "slug": "2026-12-27",
+    "excerpt": "The Battelle study in Project Blue Book Report No. 14 found that the most reliable sightings included a larger share of unknown cases, but the report's own conclusion said the chance that they were technology beyond known knowledge was slight.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "anomalies",
+      "UAP"
+    ],
+    "section": "witness",
+    "minutes": 2
+  },
+  {
+    "title": "Did American AI help North Korea steal over $400 million in crypto? .. Source: Wall Street Journal investigation and FBI page on FaceStealer",
+    "date": "2026-12-27",
+    "slug": "2026-12-27-tech",
+    "excerpt": "A WSJ investigation carried by TNW: North Korean hackers used Gemini, ChatGPT, Claude, and Grok at stages of the FaceStealer operation, the theft rested on fake video calls, and the FBI estimates its losses at more than $400 million.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "AI",
+      "North Korea",
+      "FaceStealer"
+    ],
+    "section": "tech",
+    "minutes": 3
+  },
+  {
+    "title": "Did Claude discover a new dwarf planet while hunting for Planet Nine? .. Source: Public TESS data and Minor Planet Center designation 2010 WD81",
+    "date": "2026-12-27",
+    "slug": "2026-12-27-witness",
+    "excerpt": "Claude found a dwarf-planet candidate named 2010 WD81 while searching for Planet Nine, an MIT team reached the same object independently, and the object is still a candidate, not a recognized dwarf planet.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "astronomy",
+      "2010 WD81",
+      "Claude"
+    ],
+    "section": "witness",
+    "minutes": 3
+  },
+  {
+    "title": "Did France confirm to Britain that UFOs are real? .. Source: UK Ministry of Defence file DEFE 24/2032",
+    "date": "2026-12-27",
+    "slug": "2026-12-27-anomalies",
+    "excerpt": "UK Ministry of Defence file DEFE 24/2032 documents British inquiries about how France studied UFO reports in the 1970s, and talk that they are real is not an admission of unidentified craft.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "anomalies",
+      "UFO",
+      "DEFE 24/2032"
+    ],
+    "section": "anomalies",
+    "minutes": 3
+  }
+]

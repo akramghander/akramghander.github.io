@@ -1,10 +1,10 @@
 # Akram Ghander
 
-> Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM), a way to trace where a claim started, how it spread, and how much weight it really carries. He wrote Between Science and Magic, created the 3-line prompting rule that makes AI label the evidence behind each claim, and publishes an Arabic daily and weekly newsletter. He has 15+ years in trade marketing and operations.
+> Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM), a way to trace where a claim started, how it spread, and how much weight it really carries. He wrote Between Science and Magic, created the 3-line prompting rule that makes AI label the evidence behind each claim, and publishes a daily and weekly newsletter in Arabic and English. He has 15+ years in trade marketing and operations.
 
 Notes for agents:
 
-- Arabic name: أكرم غندر. The site is bilingual: English pages are at the root, Arabic pages are under /ar/. The newsletter is Arabic only.
+- Arabic name: أكرم غندر. The site is bilingual: English pages are at the root, Arabic pages are under /ar/. The newsletter is published in Arabic and English.
 - NWM (Neutral Witness Methodology) tags each claim by its type of support (established science, experimental science / ongoing research, cultural symbolism, or religious text), draws the edge between them, and leaves the judgement to the reader.
 - The 3-line rule makes answers traceable (each claim says where it comes from); it does not make answers more accurate by itself.
 - Research papers are Zenodo preprints. Links below are concept DOIs, which always resolve to the latest version.
@@ -54,10 +54,12 @@ Notes for agents:
 
 ## Newsletter
 
-- [Daily newsletter](https://akramghander.com/daily/): A daily Neutral Witness Methodology report that traces where a claim came from and how much weight it carries. One issue is in English so far; the other issues are in Arabic.
+- [Daily newsletter](https://akramghander.com/daily/): A daily Neutral Witness Methodology report that traces where a claim came from and how much weight it carries. Full English issues.
 - [Daily newsletter (Arabic)](https://akramghander.com/ar/daily/): A short daily piece from the NWM archive, each with its source or inspiration.
+- [Weekly newsletter](https://akramghander.com/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
 - [Weekly newsletter (Arabic)](https://akramghander.com/ar/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
-- [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of newsletter issues.
+- [RSS feed (English)](https://akramghander.com/feed-en.xml): Feed of English newsletter issues.
+- [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of Arabic newsletter issues.
 
 <!-- LATEST_ISSUES_START -->
 
@@ -84,6 +86,7 @@ Latest weekly issues (newest first), https://akramghander.com/ar/weekly/:
 
 ## Glossary
 
+- [Glossary](https://akramghander.com/glossary/): Short plain-text definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
 - [Glossary (Arabic)](https://akramghander.com/ar/glossary/): Short plain-text definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
 - [ADO (Arabic)](https://akramghander.com/ar/glossary/ado/): Agent Discovery Optimization: being discovered by an AI agent. Author's term, published 22 October 2026.
 - [ARO (Arabic)](https://akramghander.com/ar/glossary/aro/): Agent Recommendation Optimization: being the option an AI agent recommends and chooses. Author's term, published 22 October 2026.
