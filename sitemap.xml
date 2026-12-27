@@ -16,6 +16,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/"/>
   </url>
   <url>
+    <loc>https://akramghander.com/about/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/about/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/ar/about/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/about/"/>
+  </url>
+  <url>
     <loc>https://akramghander.com/books/</loc>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/books/"/>
@@ -346,5 +360,47 @@
     <loc>https://akramghander.com/ar/daily/2026-12-27-anomalies/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://akramghander.com/interview/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/interview/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/interview/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/interview/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/ar/interview/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/interview/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/interview/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/interview/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/three-line-rule/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/three-line-rule/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/three-line-rule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/three-line-rule/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/ar/three-line-rule/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/three-line-rule/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/three-line-rule/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/three-line-rule/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/nwm/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/nwm/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/nwm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/nwm/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/ar/nwm/</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/nwm/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/nwm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/nwm/"/>
   </url>
 </urlset>
