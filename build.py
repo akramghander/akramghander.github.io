@@ -344,7 +344,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   <header class="site-header">
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <div class="header-inner">
-      <a class="brand" href="{brand_href}">Akram Ghander | أكرم غندر<small>مهندس الوعي والمعرفة</small></a>
+      <a class="brand" href="{brand_href}">{"Akram Ghander | أكرم غندر" if lang == "ar" else "Akram Ghander"}<small>{"مهندس الوعي والمعرفة" if lang == "ar" else "Consciousness &amp; Knowledge Engineer"}</small></a>
       <label class="nav-burger" for="nav-toggle" aria-label="{nav_label}"><span></span></label>
       <nav class="main" aria-label="{nav_label}">{''.join(nav_items)}</nav>
       {lang_toggle}
@@ -355,7 +355,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <div class="who">مهندس الوعي والمعرفة | Akram Ghander</div>
+      <div class="who">{"مهندس الوعي والمعرفة" if lang == "ar" else "Consciousness &amp; Knowledge Engineer"} | Akram Ghander</div>
       {FOOTER_TAG_AR if lang == "ar" else FOOTER_TAG_EN}
       <div class="fnav">
         <a href="{brand_href}">{home_l}</a>
@@ -368,7 +368,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
         <a href="/feed.xml">{feed_label}</a>
         {sub_menu_footer(lang)}
       </div>
-      <small>© 2026 Akram Ghander | أكرم غندر</small>
+      <small>{"© 2026 Akram Ghander | أكرم غندر" if lang == "ar" else "© 2026 Akram Ghander"}</small>
     </div>
   </footer>
 </body>
@@ -376,7 +376,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
 """
 
 
-FOOTER_TAG_AR = '<div class="tag" lang="ar" dir="rtl">«اعرف المعلومة جت منين… وتقيلة قد إيه»</div>'
+FOOTER_TAG_AR = '<div class="tag" lang="ar" dir="rtl">اعرف المعلومة جت منين… وتقيلة قد إيه</div>'
 FOOTER_TAG_EN = '<div class="tag" lang="en" dir="ltr">“Know where it came from. Weigh what it\'s worth.”</div>'
 
 
