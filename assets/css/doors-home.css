@@ -117,3 +117,60 @@ header.top .start-pill{margin-inline-start:.4rem}
 .nwm-layers{margin:.6rem 0 1rem;padding-inline-start:1.3rem;line-height:1.9}
 .nwm-layers li{margin:0 0 .45rem}
 .doors-hero h1 .hn{white-space:nowrap}
+
+/* Homepage sound toggle (preview, branch home-sound) */
+.sound-toggle{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(250,246,238,.96);color:var(--petrol,#0f4c5c);border:1px solid #d9c9a6;box-shadow:0 2px 8px rgba(15,76,92,.12);cursor:pointer;padding:0;margin-inline-start:.1rem;-webkit-tap-highlight-color:transparent}
+.sound-toggle svg{width:21px;height:21px;display:block}
+.sound-toggle.is-on{background:var(--petrol,#0f4c5c);color:#f3e3bf;border-color:var(--petrol,#0f4c5c)}
+.sound-toggle:focus-visible,.hl-sound:focus-visible{outline:3px solid #cdb98a;outline-offset:2px}
+/* when the header wraps to two rows (set by home-sound.js), sit on the outer edge of the second row */
+.header-inner.sound-two-rows .sound-toggle{position:absolute;bottom:8px;inset-inline-end:0;margin:0}
+.hl-sound{position:absolute;z-index:3;bottom:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(250,246,238,.92);color:var(--petrol,#0f4c5c);border:1px solid #d9c9a6;box-shadow:0 2px 8px rgba(15,76,92,.18);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.hl-sound svg{width:20px;height:20px;display:block}
+.hl-sound.is-on{background:var(--petrol,#0f4c5c);color:#f3e3bf;border-color:var(--petrol,#0f4c5c)}
+
+/* Homepage header byline (preview, branch home-sound): the About page "بقلم / Written by" block with the pen card, smaller.
+   The pen card sits in the second row only, so its top and bottom line up with the two name lines, not the بقلم line. */
+.brand.hdr-byline{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:.55rem;align-items:stretch;line-height:1.12;white-space:normal;padding:.3rem 0}
+.hdr-byline .hdr-byline-text{display:contents}
+.hdr-byline .byline-pen{grid-column:1;grid-row:1;justify-self:start;font-family:'Aref Ruqaa',serif;font-weight:400;font-size:.92rem;line-height:1.3;color:#2f5d6b;margin:0 0 .02em}
+html[lang="en"] .hdr-byline .byline-pen{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:.9rem;letter-spacing:.01em}
+.hdr-byline .hero-name{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.04rem}
+.hdr-byline .name-part{white-space:nowrap;font-weight:700;font-size:1.02rem;color:var(--ink)}
+.hdr-byline .name-en{font-family:"Outfit",system-ui,sans-serif;font-size:.86rem;font-weight:650;letter-spacing:-.01em;opacity:.86}
+html[lang="en"] .hdr-byline .name-en{font-size:1.02rem;font-weight:700;opacity:1;letter-spacing:-.02em}
+html[lang="en"] .hdr-byline .name-ar{font-size:.86rem;font-weight:650;opacity:.86}
+.hdr-byline .pen-sign-card{grid-column:2;grid-row:2;align-self:center;width:44px;height:44px;display:block;border:1px solid rgba(47,93,107,0.16);border-radius:8px;overflow:hidden;box-shadow:0 3px 10px rgba(47,93,107,.12),0 1px 2px rgba(47,93,107,.08);background:#f4efe4}
+.hdr-byline .pen-sign-card picture,.hdr-byline .pen-sign-card img{display:block;width:100%;height:100%}
+.hdr-byline .pen-sign-card img{object-fit:cover}
+@media (max-width:380px){
+  .hdr-byline .name-part{font-size:.94rem}
+  .hdr-byline .name-en{font-size:.8rem}
+  html[lang="en"] .hdr-byline .name-en{font-size:.94rem}
+  html[lang="en"] .hdr-byline .name-ar{font-size:.8rem}
+}
+
+/* Start-here arrow nudge (preview 2026-12-28) */
+.start-pill::after{content:"→";display:inline-block;font-weight:700;color:#E3BE74;animation:startNudge 1.4s ease-in-out infinite}
+[dir="rtl"] .start-pill::after,.start-pill:lang(ar)::after{content:"←";animation-name:startNudgeRtl}
+.start-pill[aria-current="page"]::after{content:none}
+@keyframes startNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes startNudgeRtl{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.start-pill::after{animation:none}}
+
+/* Door cards invite the tap (preview, branch home-sound): warm gold glow passes over the cards in sequence on load, then stops. */
+.door{position:relative}
+.door::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(135deg,rgba(227,190,116,.34),rgba(250,243,226,.55) 55%,rgba(227,190,116,.26));box-shadow:inset 0 0 0 2px rgba(227,190,116,.85),0 0 22px 4px rgba(227,190,116,.45)}
+.door.is-glow::after{animation:doorGlow 1.05s ease-in-out both}
+@keyframes doorGlow{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+/* mouse: grow slightly and tilt a few degrees toward the pointer */
+.doors{perspective:1100px}
+.door.door-tilt{transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .2s, box-shadow .2s;transform-style:preserve-3d;will-change:transform}
+.door.door-tilt.is-tilting{transition:transform .12s ease-out, border-color .2s, box-shadow .2s;border-color:#cdb98a;box-shadow:0 14px 30px rgba(47,93,107,.14)}
+/* touch: gentle press scale only */
+.door.door-press{transition:transform .18s ease, border-color .2s, box-shadow .2s}
+.door.door-press.is-pressed{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){
+  .door.is-glow::after{animation:none;opacity:0}
+  .door.door-tilt,.door.door-tilt.is-tilting,.door.door-press,.door.door-press.is-pressed{transform:none!important;transition:border-color .2s, box-shadow .2s}
+}

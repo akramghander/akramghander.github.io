@@ -37,6 +37,7 @@
   <script src="/assets/js/subscribe.js" defer></script>
   <script src="/assets/js/doors-home.js" defer></script>
   <script src="/assets/js/highlights.js" defer></script>
+  <script src="/assets/js/home-sound.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -191,7 +192,10 @@
   <header class="site-header">
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <div class="header-inner">
-      <a class="brand" href="/">Akram Ghander</a>
+      <a class="brand hdr-byline" href="/" aria-label="Akram Ghander | أكرم غندر">
+        <span class="hdr-byline-text"><span class="byline-pen">Written by</span><span class="hero-name"><span class="name-part name-en" dir="ltr">Akram Ghander</span><span class="name-part name-ar" dir="rtl" lang="ar">أكرم غندر</span></span></span>
+        <span class="pen-sign-card"><picture><source type="image/webp" srcset="/assets/pen-signature-card.webp"><img src="/assets/pen-signature-card.jpg" width="640" height="640" alt="Fountain pen signing Akram Ghander initials beside the NWM Archive stamp" decoding="async"></picture></span>
+      </a>
       <label class="nav-burger" for="nav-toggle" aria-label="Sections"><span></span></label>
       <nav class="main" aria-label="Sections"><a href="/" aria-current="page">Home</a><a href="/about/">About Akram</a><a href="/videos/">Videos</a><a href="/books/">Books</a><a href="/articles/">Articles</a><a href="/daily/">Newsletter</a><a href="/research/">Deep research</a><a href="/prompt-engineering/">Prompt engineering</a><a href="/self-development/">Self-development &amp; work</a></nav>
       <a class="start-pill" href="/nwm/">Start here</a>
@@ -203,7 +207,6 @@
       <h1><span class="hn">Akram Ghander</span> | <span class="hn" lang="ar" dir="rtl">أكرم غندر</span></h1>
       <p class="doors-identity">Independent researcher · Consciousness &amp; Knowledge Engineer</p>
       <p class="doors-value">Four doors to the work I registered in 2026</p>
-      <p class="doors-hint">Tap any door. It types out a question, then opens.</p>
     </div></section>
     <section class="doors-section"><div class="wrap"><div class="doors">
       <div class="door" data-door="1">
@@ -298,7 +301,7 @@
       </div>
       <div class="hl-track" tabindex="0" aria-label="Highlight slides">
         <article class="hl-slide" data-slide="1">
-          <div><a class="hl-media " href="/interview/" tabindex="-1" aria-hidden="true"><video class="hl-video" muted playsinline preload="none" poster="/assets/video/interview-montage-tile.jpg" aria-label="Short clip from the interview montage, no sound"><source src="/assets/video/interview-montage-tile.mp4" type="video/mp4"></video></a></div>
+          <div><a class="hl-media " href="/interview/" tabindex="-1" aria-hidden="true"><video class="hl-video" muted playsinline preload="none" poster="/assets/video/interview-montage-tile.jpg" aria-label="Short clip from the interview montage"><source src="/assets/video/interview-montage-tile-sound.mp4" type="video/mp4"></video></a></div>
           <div class="hl-text">
             <p class="hl-kicker">TV interview</p>
             <h3>My interview on Cairo Drama Plus</h3>
