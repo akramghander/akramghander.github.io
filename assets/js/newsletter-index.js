@@ -5,12 +5,14 @@
   if (!box) return;
   var url = box.getAttribute('data-json');
   var base = box.getAttribute('data-base');
+  var thumbBase = box.getAttribute('data-thumb-base') || base;
   var empty = document.getElementById('nl-empty');
   function fmt(d) {
     var t = new Date(d + 'T00:00:00Z');
     if (isNaN(t.getTime())) return d || '';
     try {
-      return t.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+      var loc = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ? 'ar-EG' : 'en-GB';
+      return t.toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
     } catch (e) { return d; }
   }
   fetch(url, { cache: 'no-cache' })
@@ -32,7 +34,7 @@
         thumb.tabIndex = -1;
         thumb.setAttribute('aria-hidden', 'true');
         var timg = document.createElement('img');
-        timg.src = base + encodeURIComponent(it.slug) + '/thumb.webp';
+        timg.src = thumbBase + encodeURIComponent(it.slug) + '/thumb.webp';
         timg.alt = ''; timg.width = 400; timg.height = 225; timg.loading = 'lazy'; timg.decoding = 'async';
         timg.onerror = function () { thumb.hidden = true; };
         thumb.appendChild(timg);

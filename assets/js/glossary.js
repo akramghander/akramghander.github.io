@@ -1,14 +1,25 @@
 /* Accessible tooltips for acronyms: <abbr class="gl" title="...">. Works on hover, keyboard focus and tap (touch).
    Without JavaScript the native title tooltip still shows (first line = label, then the definition).
    Terms with a glossary page (ADO, ARO) show a «صفحة المصطلح» link inside the tooltip. */
-window.GL_TERMS = {
- "SEO": {label: "مصطلح متداول", def: "تحسين محركات البحث (Search Engine Optimization): أن يظهر موقعك في نتائج البحث التقليدية."},
- "AEO": {label: "مصطلح متداول", def: "تحسين محركات الإجابة (Answer Engine Optimization): أن تكون إجابة مباشرة تعرضها محركات الإجابة.", href: "https://akramghander.substack.com/p/38a"},
- "GEO": {label: "مصطلح متداول", def: "تحسين الظهور في المحركات التوليدية (Generative Engine Optimization): أن تُقتبس في إجابات الذكاء الاصطناعي.", href: "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"},
- "AIVO": {label: "مصطلح متداول", def: "تحسين الظهور في الذكاء الاصطناعي (AI Visibility Optimization): أن يعرف النموذج اسمك ويذكرك.", href: "https://akramghander.substack.com/p/38a"},
- "ADO": {label: "تسمية المؤلف", def: "تحسين اكتشاف وكلاء الذكاء الاصطناعي لك (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. مصطلح ما زال يتشكّل.", href: "/ar/glossary/ado/"},
- "ARO": {label: "تسمية المؤلف", def: "تحسين توصية وكلاء الذكاء الاصطناعي بك (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلح ما زال يتشكّل.", href: "/ar/glossary/aro/"}
-};
+(function () {
+  var AR = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
+  window.GL_TERMS = AR ? {
+    "SEO": {label: "مصطلح متداول", def: "تحسين محركات البحث (Search Engine Optimization): أن يظهر موقعك في نتائج البحث التقليدية."},
+    "AEO": {label: "مصطلح متداول", def: "تحسين محركات الإجابة (Answer Engine Optimization): أن تكون إجابة مباشرة تعرضها محركات الإجابة.", href: "https://akramghander.substack.com/p/38a"},
+    "GEO": {label: "مصطلح متداول", def: "تحسين الظهور في المحركات التوليدية (Generative Engine Optimization): أن تُقتبس في إجابات الذكاء الاصطناعي.", href: "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"},
+    "AIVO": {label: "مصطلح متداول", def: "تحسين الظهور في الذكاء الاصطناعي (AI Visibility Optimization): أن يعرف النموذج اسمك ويذكرك.", href: "https://akramghander.substack.com/p/38a"},
+    "ADO": {label: "تسمية المؤلف", def: "تحسين اكتشاف وكلاء الذكاء الاصطناعي لك (Agent Discovery Optimization): أن يكتشفك وكيل الذكاء الاصطناعي. مصطلح ما زال يتشكّل.", href: "/ar/glossary/ado/"},
+    "ARO": {label: "تسمية المؤلف", def: "تحسين توصية وكلاء الذكاء الاصطناعي بك (Agent Recommendation Optimization): أن تكون الخيار الذي يوصي به الوكيل ويختاره. مصطلح ما زال يتشكّل.", href: "/ar/glossary/aro/"}
+  } : {
+    "SEO": {label: "Common term", def: "Search Engine Optimization: appearing in ordinary search results."},
+    "AEO": {label: "Common term", def: "Answer Engine Optimization: being the direct answer shown by answer engines.", href: "https://akramghander.substack.com/p/38a"},
+    "GEO": {label: "Common term", def: "Generative Engine Optimization: being cited in AI answers.", href: "https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b"},
+    "AIVO": {label: "Common term", def: "AI Visibility Optimization: the model knowing your name and mentioning you.", href: "https://akramghander.substack.com/p/38a"},
+    "ADO": {label: "Author's term", def: "Agent Discovery Optimization: being found by an AI agent. The term is still taking shape.", href: "/glossary/ado/"},
+    "ARO": {label: "Author's term", def: "Agent Recommendation Optimization: being the option an agent recommends and chooses. The term is still taking shape.", href: "/glossary/aro/"}
+  };
+  window.GL_PAGE_LINK = AR ? "صفحة المصطلح \u2190" : "Term page";
+})();
 (function () {
   var tip = null, current = null, shownAt = 0, hideTimer = null;
   function make() {
@@ -36,7 +47,7 @@ window.GL_TERMS = {
       var l = document.createElement('strong'); l.className = 'gl-tip-label'; l.textContent = t.label; tip.appendChild(l);
       var d = document.createElement('span'); d.textContent = t.def; tip.appendChild(d);
       if (t.href && t.href.charAt(0) === '/') {
-        var k = document.createElement('a'); k.href = t.href; k.className = 'gl-tip-link'; k.textContent = 'صفحة المصطلح \u2190'; tip.appendChild(k);
+        var k = document.createElement('a'); k.href = t.href; k.className = 'gl-tip-link'; k.textContent = window.GL_PAGE_LINK || 'Term page'; tip.appendChild(k);
       }
       tip.classList.toggle('has-link', !!(t.href && t.href.charAt(0) === '/'));
       return true;

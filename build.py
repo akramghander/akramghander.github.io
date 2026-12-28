@@ -243,9 +243,13 @@ def _lst(platform: str) -> list[tuple[str, str, str, str]]:
 SUBSTACK = _lst("Substack")
 MEDIUM = _lst("Medium")
 YOUTUBE = _lst("YouTube")
+YOUTUBE_EN = [(i.get("display_title_en") or i["display_title"], i["url"], i["date"], i["topic"])
+              for i in MEDIA["visible"] if i["platform"] == "YouTube"]
 # (display title, instagram url, facebook url, ISO date, topic)
 REELS = [(i["display_title"], i["urls"]["instagram"], i["urls"]["facebook"], i["date"], i["topic"])
          for i in MEDIA["visible"] if i["kind"] == "reel"]
+REELS_EN = [(i.get("display_title_en") or i["display_title"], i["urls"]["instagram"], i["urls"]["facebook"], i["date"], i["topic"])
+            for i in MEDIA["visible"] if i["kind"] == "reel"]
 # Featured items (shown in the "Start here" block, so not repeated in the topic groups there)
 START_URLS = {i["url"] for i in MEDIA["visible"] if i.get("featured") and i.get("url")}
 
@@ -1257,10 +1261,12 @@ def topic_items(lang: str, include_start: bool, with_reels: bool = True, with_yo
             else:
                 rows[members[0]["topic"]].append((iso, idea_row(members, lang, pointer=rel)))
     if with_youtube:
-        for title, url, iso, topic in YOUTUBE:
+        source = YOUTUBE_EN if lang == "en" else YOUTUBE
+        for title, url, iso, topic in source:
             rows[topic].append((iso, video_row(title, iso, lang, url=url)))
     if with_reels:
-        for title, ig, fb, iso, topic in REELS:
+        source = REELS_EN if lang == "en" else REELS
+        for title, ig, fb, iso, topic in source:
             rows[topic].append((iso, video_row(title, iso, lang, ig=ig, fb=fb)))
     return rows
 
@@ -1657,8 +1663,8 @@ HAND_MAINTAINED_LANDINGS = {
 
 # Hand-maintained newsletter trees (Arabic only). build.py must never write inside them; the pages,
 # posts.json, issues.json and the uploader's posts live there. Also never touched: /feed.xml.
-HAND_MAINTAINED_TREES = ("ar/daily/", "daily/", "ar/weekly/", "ar/glossary/")
-NEWSLETTER_SITEMAP_STATIC = ("/ar/daily/", "/daily/", "/ar/weekly/")
+HAND_MAINTAINED_TREES = ("ar/daily/", "daily/", "ar/weekly/", "weekly/", "ar/glossary/", "glossary/")
+NEWSLETTER_SITEMAP_STATIC = ("/ar/daily/", "/daily/", "/ar/weekly/", "/weekly/", "/glossary/")
 
 
 def write_page(rel: str, content: str) -> None:
