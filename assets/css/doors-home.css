@@ -149,3 +149,11 @@ html[lang="en"] .hdr-byline .name-ar{font-size:.86rem;font-weight:650;opacity:.8
   html[lang="en"] .hdr-byline .name-en{font-size:.94rem}
   html[lang="en"] .hdr-byline .name-ar{font-size:.8rem}
 }
+
+/* Start-here arrow nudge (preview 2026-12-28) */
+.start-pill::after{content:"→";display:inline-block;font-weight:700;color:#E3BE74;animation:startNudge 1.4s ease-in-out infinite}
+[dir="rtl"] .start-pill::after,.start-pill:lang(ar)::after{content:"←";animation-name:startNudgeRtl}
+.start-pill[aria-current="page"]::after{content:none}
+@keyframes startNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes startNudgeRtl{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.start-pill::after{animation:none}}
