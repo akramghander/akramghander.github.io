@@ -117,3 +117,14 @@ header.top .start-pill{margin-inline-start:.4rem}
 .nwm-layers{margin:.6rem 0 1rem;padding-inline-start:1.3rem;line-height:1.9}
 .nwm-layers li{margin:0 0 .45rem}
 .doors-hero h1 .hn{white-space:nowrap}
+
+/* Homepage sound toggle (preview, branch home-sound) */
+.sound-toggle{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(250,246,238,.96);color:var(--petrol,#0f4c5c);border:1px solid #d9c9a6;box-shadow:0 2px 8px rgba(15,76,92,.12);cursor:pointer;padding:0;margin-inline-start:.1rem;-webkit-tap-highlight-color:transparent}
+.sound-toggle svg{width:21px;height:21px;display:block}
+.sound-toggle.is-on{background:var(--petrol,#0f4c5c);color:#f3e3bf;border-color:var(--petrol,#0f4c5c)}
+.sound-toggle:focus-visible,.hl-sound:focus-visible{outline:3px solid #cdb98a;outline-offset:2px}
+/* when the header wraps to two rows (set by home-sound.js), sit on the outer edge of the second row */
+.header-inner.sound-two-rows .sound-toggle{position:absolute;bottom:8px;inset-inline-end:0;margin:0}
+.hl-sound{position:absolute;z-index:3;bottom:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(250,246,238,.92);color:var(--petrol,#0f4c5c);border:1px solid #d9c9a6;box-shadow:0 2px 8px rgba(15,76,92,.18);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.hl-sound svg{width:20px;height:20px;display:block}
+.hl-sound.is-on{background:var(--petrol,#0f4c5c);color:#f3e3bf;border-color:var(--petrol,#0f4c5c)}
