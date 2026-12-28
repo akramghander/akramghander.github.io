@@ -148,7 +148,8 @@ def esc(s: str) -> str:
 NAV = {
     "ar": [
         ("/ar/", "الرئيسية"),
-        ("/ar/videos/", "مهندس الوعي"),
+        ("/ar/about/", "نبذة عن أكرم"),
+        ("/ar/videos/", "مهندس الوعي والمعرفة"),
         ("/ar/books/", "الكتب"),
         ("/ar/articles/", "المقالات"),
         ("/ar/daily/", "النشرة"),
@@ -158,6 +159,7 @@ NAV = {
     ],
     "en": [
         ("/", "Home"),
+        ("/about/", "About Akram"),
         ("/videos/", "Videos"),
         ("/books/", "Books"),
         ("/articles/", "Articles"),
@@ -282,7 +284,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
     links_l = "الروابط الرسمية" if lang == "ar" else "Official links"
     og_locale = "ar_EG" if lang == "ar" else "en_US"
     og_locale_alt = "en_US" if lang == "ar" else "ar_EG"
-    og_img_alt = "Akram Ghander | أكرم غندر | مهندس الوعي"
+    og_img_alt = "Akram Ghander | أكرم غندر | مهندس الوعي والمعرفة"
     title = title.replace(" — ", " | ")
     description = description.replace(" — ", " ").replace(" —", ".")
     js = f'\n  <script src="{extra_js}" defer></script>' if extra_js else ""
@@ -346,7 +348,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   <header class="site-header">
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <div class="header-inner">
-      <a class="brand" href="{brand_href}">Akram Ghander | أكرم غندر<small>مهندس الوعي</small></a>
+      <a class="brand" href="{brand_href}">{"Akram Ghander | أكرم غندر" if lang == "ar" else "Akram Ghander"}<small>{"مهندس الوعي والمعرفة" if lang == "ar" else "Consciousness &amp; Knowledge Engineer"}</small></a>
       <label class="nav-burger" for="nav-toggle" aria-label="{nav_label}"><span></span></label>
       <nav class="main" aria-label="{nav_label}">{''.join(nav_items)}</nav>
       {lang_toggle}
@@ -357,11 +359,11 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <div class="who">مهندس الوعي | Akram Ghander</div>
+      <div class="who">{"مهندس الوعي والمعرفة" if lang == "ar" else "Consciousness &amp; Knowledge Engineer"} | Akram Ghander</div>
       {FOOTER_TAG_AR if lang == "ar" else FOOTER_TAG_EN}
       <div class="fnav">
         <a href="{brand_href}">{home_l}</a>
-        <a href="{'/ar/videos/' if lang=='ar' else '/videos/'}">{'مهندس الوعي' if lang=='ar' else 'Videos'}</a>
+        <a href="{'/ar/videos/' if lang=='ar' else '/videos/'}">{'مهندس الوعي والمعرفة' if lang=='ar' else 'Videos'}</a>
         <a href="{'/ar/links/' if lang=='ar' else '/links/'}">{links_l}</a>
         <a href="https://www.amazon.com/author/akramghander">Amazon</a>
         <a href="{ORCID}">ORCID</a>
@@ -370,7 +372,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
         <a href="/feed.xml">{feed_label}</a>
         {sub_menu_footer(lang)}
       </div>
-      <small>© 2026 Akram Ghander | أكرم غندر</small>
+      <small>{"© 2026 Akram Ghander | أكرم غندر" if lang == "ar" else "© 2026 Akram Ghander"}</small>
     </div>
   </footer>
 </body>
@@ -378,7 +380,7 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
 """
 
 
-FOOTER_TAG_AR = '<div class="tag" lang="ar" dir="rtl">«اعرف المعلومة جت منين… وتقيلة قد إيه»</div>'
+FOOTER_TAG_AR = '<div class="tag" lang="ar" dir="rtl">اعرف المعلومة جت منين… وتقيلة قد إيه</div>'
 FOOTER_TAG_EN = '<div class="tag" lang="en" dir="ltr">“Know where it came from. Weigh what it\'s worth.”</div>'
 
 
@@ -484,7 +486,7 @@ def identity_copy(lang: str) -> tuple[str, str, str]:
 def path_cards(lang: str) -> str:
     if lang == "ar":
         cards = [
-            ("فيديو", "مهندس الوعي", "الفيديوهات: كل فيديو بعنوانه، ورابط مباشر إليه.", "شوف الفيديوهات", "/ar/videos/", False),
+            ("فيديو", "مهندس الوعي والمعرفة", "الفيديوهات: كل فيديو بعنوانه، ورابط مباشر إليه.", "شوف الفيديوهات", "/ar/videos/", False),
             ("كتب", "الكتب والشراء", "كل كتاب بشرحه وروابط الشراء، وتحتيه روابط الفيديوهات المتعلقة به.", "شوف الكتب", "/ar/books/", False),
             ("مقالات", "المقالات", "كل مقال بعنوانه، ورابط مباشر إليه.", "اقرأ المقالات", "/ar/articles/", False),
             ("خدمة", "تطوير الذات كتعديل سلوكي", "ابعت سؤالًا وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.", "ابعت سؤال", "/ar/self-development/", False),
@@ -493,7 +495,7 @@ def path_cards(lang: str) -> str:
         ]
     else:
         cards = [
-            ("Videos", "Engineer of Consciousness", "The videos: each one by its title, with a direct link.", "Watch the videos", "/videos/", False),
+            ("Videos", "Consciousness & Knowledge Engineer", "The videos: each one by its title, with a direct link.", "Watch the videos", "/videos/", False),
             ("Books", "Books and buying", "Each book with an explanation, buy links, and links down to videos about that book.", "See the books", "/books/", False),
             ("Articles", "Articles", "Each article by its title, with a direct link.", "Read the articles", "/articles/", False),
             ("A service", "Self-development as behavior modification", "Send a question and get in touch by message. Not therapy, and not a treatment claim.", "Send a question", "/self-development/", False),
@@ -600,7 +602,7 @@ def home_page(lang: str) -> str:
         <div>
           <p class="kicker">{esc(kicker)}</p>
           <h1>Akram Ghander | أكرم غندر</h1>
-          <p class="alias">{"باحث مستقل · مهندس الوعي" if lang == "ar" else "Independent Researcher · مهندس الوعي"}</p>
+          <p class="alias">{"باحث مستقل · مهندس الوعي والمعرفة" if lang == "ar" else "Independent Researcher · مهندس الوعي والمعرفة"}</p>
           <p class="intro-para">{esc(SITE_INTRO_AR if lang == "ar" else SITE_INTRO_EN)}</p>
           <p class="lede">{esc(bio)}</p>
           <p class="lede">{esc(nwm)}</p>
@@ -1439,9 +1441,9 @@ def prompts_page(lang: str) -> str:
 
 def videos_page(lang: str) -> str:
     if lang == "ar":
-        h1, lede, gh = "مهندس الوعي", "مقابلة تلفزيونية وفيديوهات قصيرة على يوتيوب وإنستغرام وفيسبوك.", "الفيديوهات"
+        h1, lede, gh = "مهندس الوعي والمعرفة", "مقابلة تلفزيونية وفيديوهات قصيرة على يوتيوب وإنستغرام وفيسبوك.", "الفيديوهات"
     else:
-        h1, lede, gh = "مهندس الوعي", "A TV interview and short videos on YouTube, Instagram and Facebook.", "Videos"
+        h1, lede, gh = "مهندس الوعي والمعرفة", "A TV interview and short videos on YouTube, Instagram and Facebook.", "Videos"
     rows = topic_items(lang, include_start=True, articles=False)
     items = [x for k in TOPIC_ORDER for x in rows[k]] + [(TV_UPLOAD_ISO, tv_interview_card(lang))]  # interview in date order
     items = sorted(items, key=lambda x: x[0], reverse=True)
@@ -1615,10 +1617,10 @@ def links_page(lang: str) -> str:
     links = "".join(f'<a href="{esc(u)}">{mixed_html(n, lang)}</a>' for n, u in items)
     h = "الروابط الرسمية" if ar else "Official links"
     if ar:
-        lede = ('أكرم غندر | مهندس الوعي | <bdi dir="ltr" lang="en">Akram Ghander</bdi><br>'
+        lede = ('أكرم غندر | مهندس الوعي والمعرفة | <bdi dir="ltr" lang="en">Akram Ghander</bdi><br>'
                 'باحث مستقل وكاتب، صاحب منهج الشاهد المحايد (NWM)')
     else:
-        lede = ('Akram Ghander | <bdi lang="ar" dir="rtl">أكرم غندر</bdi> | <bdi lang="ar" dir="rtl">مهندس الوعي</bdi><br>'
+        lede = ('Akram Ghander | <bdi lang="ar" dir="rtl">أكرم غندر</bdi> | <bdi lang="ar" dir="rtl">مهندس الوعي والمعرفة</bdi><br>'
                 'Independent researcher and author, founder of the Neutral Witness Methodology (NWM)')
     return f"""
     <section class="page-hero"><div class="wrap">
@@ -1863,16 +1865,16 @@ def build() -> None:
     SCHEMA_OUT.write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     pages = [
-        ("/", "en", "home", "/", "Akram Ghander | أكرم غندر — مهندس الوعي",
+        ("/", "en", "home", "/", "Akram Ghander | أكرم غندر — مهندس الوعي والمعرفة",
          SITE_INTRO_EN,
          home_page("en"), None),
-        ("/ar/", "ar", "home", "/ar/", "أكرم غندر | Akram Ghander — مهندس الوعي",
+        ("/ar/", "ar", "home", "/ar/", "أكرم غندر | Akram Ghander — مهندس الوعي والمعرفة",
          SITE_INTRO_AR,
          home_page("ar"), None),
-        ("/books/", "en", "books", "/books/", "Books — Akram Ghander | مهندس الوعي",
+        ("/books/", "en", "books", "/books/", "Books — Akram Ghander | مهندس الوعي والمعرفة",
          "BETWEEN SCIENCE AND MAGIC and Anomaly Files in the Matrix are available now. From the Matrix to Faith is coming soon.",
          books_hub("en"), None),
-        ("/ar/books/", "ar", "books", "/ar/books/", "الكتب — أكرم غندر | مهندس الوعي",
+        ("/ar/books/", "ar", "books", "/ar/books/", "الكتب — أكرم غندر | مهندس الوعي والمعرفة",
          "بين العلم والسحر وملفات الخوارق في الماتريكس متاحان الآن. من الماتريكس للإيمان قريبًا.",
          books_hub("ar"), None),
         ("/books/from-matrix-to-faith/", "en", "book3", "/books/", "From the Matrix to Faith — coming soon",
@@ -1885,10 +1887,10 @@ def build() -> None:
         ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث — أكرم غندر",
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
-        ("/videos/", "en", "videos", "/videos/", "Videos — Akram Ghander (مهندس الوعي)",
+        ("/videos/", "en", "videos", "/videos/", "Videos — Akram Ghander (مهندس الوعي والمعرفة)",
          "Short videos by Akram Ghander on YouTube, Instagram and Facebook.",
          videos_page("en"), None),
-        ("/ar/videos/", "ar", "videos", "/ar/videos/", "مهندس الوعي — الفيديوهات — أكرم غندر",
+        ("/ar/videos/", "ar", "videos", "/ar/videos/", "مهندس الوعي والمعرفة — الفيديوهات — أكرم غندر",
          "فيديوهات قصيرة لأكرم غندر على يوتيوب وإنستغرام وفيسبوك.",
          videos_page("ar"), None),
         ("/articles/", "en", "articles", "/articles/", "Articles — Akram Ghander",
@@ -1909,11 +1911,11 @@ def build() -> None:
         ("/ar/self-development/", "ar", "self", "/ar/self-development/", "تطوير الذات كتعديل سلوكي — أكرم غندر",
          "خدمة تعديل سلوكي: ابعت سؤال وتواصل بالرسائل. مش علاج ومش ادعاء معالجة. وبعدها أعمال ودراسات (B.Top).",
          self_page("ar"), "/assets/js/question-form.js"),
-        ("/links/", "en", "links", "/links/", "Official links — Akram Ghander | مهندس الوعي",
-         "Official profiles and research identifiers for Akram Ghander (مهندس الوعي).",
+        ("/links/", "en", "links", "/links/", "Official links — Akram Ghander | مهندس الوعي والمعرفة",
+         "Official profiles and research identifiers for Akram Ghander (مهندس الوعي والمعرفة).",
          links_page("en"), None),
-        ("/ar/links/", "ar", "links", "/ar/links/", "الروابط الرسمية — أكرم غندر | مهندس الوعي",
-         "الحسابات الرسمية والمعرّفات البحثية لأكرم غندر (مهندس الوعي).",
+        ("/ar/links/", "ar", "links", "/ar/links/", "الروابط الرسمية — أكرم غندر | مهندس الوعي والمعرفة",
+         "الحسابات الرسمية والمعرّفات البحثية لأكرم غندر (مهندس الوعي والمعرفة).",
          links_page("ar"), None),
     ]
 

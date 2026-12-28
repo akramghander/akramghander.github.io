@@ -14,8 +14,8 @@ Notes for agents:
 
 ## About
 
-- [Home](https://akramghander.com/): Books, research, and a daily newsletter on science, awareness, and re-reading reality.
-- [Home (Arabic)](https://akramghander.com/ar/): كتب، أبحاث، ونشرة يومية عن العلم والوعي وإعادة قراءة الواقع.
+- [Home](https://akramghander.com/): Four doors to the work I registered in 2026: the Consciousness & Knowledge Engineer videos, books and articles, the daily and weekly newsletter, and prompt engineering.
+- [Home (Arabic)](https://akramghander.com/ar/): أربعة أبواب توصلك لأعمال سجلتها في 2026.. مهندس الوعي والمعرفة وفيديوهاته، والكتب والمقالات، والنشرة اليومية والأسبوعية، وهندسة الأوامر.
 - [Official links](https://akramghander.com/links/): Official profiles and research identifiers.
 - [Official links (Arabic)](https://akramghander.com/ar/links/): The same list in Arabic.
 - Founder of B.Top (integrated online-business services): https://btop.agency/
@@ -47,8 +47,8 @@ Notes for agents:
 ## Method
 
 - [The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation](https://doi.org/10.5281/zenodo.22133791): The NWM paper; a procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgement. Zenodo preprint (concept DOI).
-- [The 3-line rule](https://akramghander.com/prompt-engineering/#three-lines): The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you. The gain is traceability, not accuracy.
-- [The 3-line rule (Arabic)](https://akramghander.com/ar/prompt-engineering/#three-lines): The 3-line rule from the Neutral Witness Methodology (NWM), in Arabic: قاعدة الـ3 سطور بمنهج الشاهد المحايد NWM: ثلاث سطور تضيفها للبرومبت فتعرف أصل كل جملة وحدودها وتترك الحكم لك.
+- [The 3-line rule](https://akramghander.com/three-line-rule/): The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you. The gain is traceability, not accuracy.
+- [The 3-line rule (Arabic)](https://akramghander.com/ar/three-line-rule/): The 3-line rule from the Neutral Witness Methodology (NWM), in Arabic: قاعدة الـ3 سطور بمنهج الشاهد المحايد NWM: ثلاث سطور تضيفها للبرومبت فتعرف أصل كل جملة وحدودها وتترك الحكم لك.
 - [Tag the Source. Draw the Edge. Leave the Judgement.](https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7): The article explaining the 3-line rule (Medium).
 - [أختم المصدر .. أرسم الحافة .. أترك الحكم (Arabic)](https://akramghander.substack.com/p/ai): The Arabic version of the article (Substack).
 

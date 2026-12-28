@@ -32,7 +32,7 @@ _Source: U.S. Air Force (Project Blue Book Special Report No. 14) (via Wikimedia
   And that is the judgment of the researchers at the time, not the result of an experiment run on each case on its own.
 - **Claim type:** According to the sources: experimental science / ongoing research
 
-**Researcher analysis, A.G.:** The number here is talking about the quality of the report, not about the identity of the object.
+**Researcher analysis, A.G.:** The number here is about the quality of the report, not the identity of the object.
 
 When the stronger report stays unexplained, that means the easy explanation was not enough.
 But it does not mean the cause has become known.

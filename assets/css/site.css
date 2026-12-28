@@ -493,7 +493,7 @@ nav.main a:hover, nav.main a[aria-current="page"] {
 .site-footer .wrap { display: grid; gap: 0.55rem; }
 .site-footer a { color: #eef3f9; }
 .site-footer .who { font-weight: 700; }
-.site-footer .tag { color: #9ec5f2; }
+.site-footer .tag { color: #E3BE74; } /* warm golden ochre from the cream, readable on the dark footer in light and night mode */
 .fnav { display: flex; flex-wrap: wrap; gap: 0.8rem 1.1rem; margin: 0.6rem 0; }
 .site-footer .pending-x { color: #b4c0cf; font-size: 0.9rem; }
 .site-footer small { color: #a3afbf; }

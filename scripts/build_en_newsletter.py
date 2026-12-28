@@ -54,7 +54,7 @@ MONTHS = [
 
 NAV = (
     '<nav class="main" aria-label="Sections">'
-    '<a href="/">Home</a><a href="/videos/">Videos</a><a href="/books/">Books</a>'
+    '<a href="/">Home</a><a href="/about/">About Akram</a><a href="/videos/">Videos</a><a href="/books/">Books</a>'
     '<a href="/articles/">Articles</a><a href="/daily/" aria-current="page">Newsletter</a>'
     '<a href="/research/">Deep research</a><a href="/prompt-engineering/">Prompt engineering</a>'
     '<a href="/self-development/">Self-development &amp; work</a></nav>'
@@ -78,7 +78,7 @@ SUBSCRIBE = """      <section class="nl-subscribe nl-sub-card" aria-labelledby="
 
 FOOTER = """  <footer class="site-footer">
     <div class="wrap">
-      <div class="who">مهندس الوعي والمعرفة | Akram Ghander</div>
+      <div class="who">Consciousness &amp; Knowledge Engineer | Akram Ghander</div>
       <div class="tag" lang="en" dir="ltr">Know where it came from. Weigh what it's worth.</div>
       <div class="fnav">
         <a href="/">Home</a>
@@ -90,7 +90,7 @@ FOOTER = """  <footer class="site-footer">
         <a href="https://x.com/akramghander">X @akramghander</a>
         <a href="/feed-en.xml">Newsletter RSS</a>
       </div>
-      <small>© 2026 Akram Ghander | أكرم غندر</small>
+      <small>© 2026 Akram Ghander</small>
     </div>
   </footer>"""
 
@@ -413,20 +413,23 @@ def page_shell(*, title: str, description: str, canonical: str, ar_url: str,
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/doors-home.css">
   <link rel="stylesheet" href="/assets/css/newsletter-theme.css">
   <script src="/assets/js/subscribe.js" defer></script>
   <script src="/assets/js/glossary.js" defer></script>
 {person_script()}
 {extra_head}
+  <script src="/assets/js/ask-gemini.js" defer></script>
 </head>
 <body class="newsletter-theme">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <div class="header-inner">
-      <a class="brand" href="/">Akram Ghander | أكرم غندر<small>مهندس الوعي والمعرفة</small></a>
+      <a class="brand" href="/">Akram Ghander<small>Consciousness &amp; Knowledge Engineer</small></a>
       <label class="nav-burger" for="nav-toggle" aria-label="Sections"><span></span></label>
       {NAV}
+      <a class="start-pill" href="/nwm/">Start here</a>
       <a class="lang-toggle" href="{lang_href}" lang="ar" hreflang="ar" title="العربية">العربية</a>
     </div>
   </header>
@@ -720,8 +723,9 @@ def card_html(item: dict, kind: str = "daily") -> str:
 
 def build_daily_hub(posts: list[dict]) -> None:
     # Match the Arabic hub: newest date first, and on a shared date keep the main daily slug first.
-    posts = sorted(posts, key=lambda p: (p["date"], 0 if p["slug"].count("-") == 2 else 1, p["slug"]), reverse=True)
-    lead = next((p for p in posts if p["slug"] == "2026-12-27"), posts[0])
+    posts = sorted(posts, key=lambda p: (p["date"], 1 if p["slug"].count("-") == 2 else 0, p["slug"]), reverse=True)
+    # Newest plain daily slug, matching the Arabic hub lead. Extra pages on the same day stay in the archive.
+    lead = next((p for p in posts if p["slug"].count("-") == 2), posts[0])
     latest_by_sec = {}
     for p in posts:
         latest_by_sec.setdefault(p["section"], p)
@@ -803,7 +807,7 @@ def build_weekly_hub(issues: list[dict]) -> None:
     </div></section>
     <section class="section"><div class="wrap">
       <nav class="nl-tabs" aria-label="Newsletter sections"><a href="/daily/">Daily</a><a href="/weekly/" aria-current="page">Weekly</a><a href="/feed-en.xml">RSS</a></nav>
-      <div id="nl-list" class="nl-list" data-json="/weekly/issues.json" data-base="/weekly/">{cards}</div>
+      <div id="nl-list" class="nl-list" data-json="/weekly/issues.json" data-base="/weekly/" data-thumb-base="/ar/weekly/">{cards}</div>
 {SUBSCRIBE}
     </div></section>
   </main>"""

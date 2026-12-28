@@ -11,7 +11,7 @@ PERSON = (ROOT / "schema" / "person.json").read_text()
 
 NAV_EN = (
     '<nav class="main" aria-label="Sections">'
-    '<a href="/">Home</a><a href="/videos/">Videos</a><a href="/books/">Books</a>'
+    '<a href="/">Home</a><a href="/about/">About Akram</a><a href="/videos/">Videos</a><a href="/books/">Books</a>'
     '<a href="/articles/">Articles</a><a href="/daily/">Newsletter</a>'
     '<a href="/research/">Deep research</a><a href="/prompt-engineering/">Prompt engineering</a>'
     '<a href="/self-development/">Self-development &amp; work</a></nav>'
@@ -19,7 +19,7 @@ NAV_EN = (
 
 FOOTER_EN = """  <footer class="site-footer">
     <div class="wrap">
-      <div class="who">مهندس الوعي والمعرفة | Akram Ghander</div>
+      <div class="who">Consciousness &amp; Knowledge Engineer | Akram Ghander</div>
       <div class="tag" lang="en" dir="ltr">Know where it came from. Weigh what it's worth.</div>
       <div class="fnav">
         <a href="/">Home</a>
@@ -31,7 +31,7 @@ FOOTER_EN = """  <footer class="site-footer">
         <a href="https://x.com/akramghander">X @akramghander</a>
         <a href="/feed-en.xml">Newsletter RSS</a>
       </div>
-      <small>© 2026 Akram Ghander | أكرم غندر</small>
+      <small>© 2026 Akram Ghander</small>
     </div>
   </footer>"""
 
@@ -64,6 +64,7 @@ def shell(title, description, canonical, ar_url, body, lang_href):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@450;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/doors-home.css">
   <script src="/assets/js/subscribe.js" defer></script>
   <script src="/assets/js/glossary.js" defer></script>
   <script src="/assets/js/ask-gemini.js" defer></script>
@@ -76,7 +77,7 @@ def shell(title, description, canonical, ar_url, body, lang_href):
   <header class="site-header">
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <div class="header-inner">
-      <a class="brand" href="/">Akram Ghander | أكرم غندر<small>مهندس الوعي والمعرفة</small></a>
+      <a class="brand" href="/">Akram Ghander<small>Consciousness &amp; Knowledge Engineer</small></a>
       <label class="nav-burger" for="nav-toggle" aria-label="Sections"><span></span></label>
       {NAV_EN}
       <a class="lang-toggle" href="{lang_href}" lang="ar" hreflang="ar" title="العربية">العربية</a>

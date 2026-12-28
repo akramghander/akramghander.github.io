@@ -1,6 +1,6 @@
 /* File 000 free-download form (Anomaly Files pages, AR + EN).
-   Posts to Kit form 10332224 with fields[file000]=ar|en. A Kit automation ("File 000 · AR/EN form request") watches that field,
-   tags the subscriber (file-000, file-000-ar|en) and starts a one-email sequence with the PDF link. Only people who use THIS form
+   Posts to the Kit free-plan File 000 forms: 10393951 (AR) and 10393960 (EN), set in each page's form action.
+   Each form's own confirmation (incentive) email carries the File 000 pages. Only people who use THIS form
    get the file email. The visitor stays on the page; the thank-you message appears inline. Without JS the form posts normally. */
 (function () {
   var forms = document.querySelectorAll("form[data-file000]");
