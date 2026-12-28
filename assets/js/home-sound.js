@@ -248,20 +248,21 @@
     if (echoIn) return echoIn;
     echoIn = ctx.createGain();
     var delay = ctx.createDelay(1.0);
-    delay.delayTime.value = 0.16;
+    delay.delayTime.value = 0.11;
     var fb = ctx.createGain();
-    fb.gain.value = 0.28;
+    fb.gain.value = 0.15;
     var damp = ctx.createBiquadFilter();
     damp.type = 'lowpass';
     damp.frequency.value = 5200;
     var wet = ctx.createGain();
-    wet.gain.value = 0.22;
+    wet.gain.value = 0.16;
     echoIn.connect(delay);
     delay.connect(damp); damp.connect(fb); fb.connect(delay);
     damp.connect(wet); wet.connect(master);
     return echoIn;
   }
 
+  var CLICK_LEVEL = 0.3;   // typing clicks at about 30% of their previous volume, to blend with the lounge music
   var lastClick = 0;
   function typeClick() {
     if (!running || !ctx || document.hidden) return;
@@ -284,7 +285,7 @@
     bp.frequency.value = 4600 * r;
     bp.Q.value = 1.6;
     var g = ctx.createGain();
-    var peak = 0.36 + Math.random() * 0.08;
+    var peak = (0.36 + Math.random() * 0.08) * CLICK_LEVEL;
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(peak, t + 0.001);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
@@ -300,7 +301,7 @@
     o.frequency.exponentialRampToValueAtTime(1700 * r, t + 0.025);
     var og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
-    og.gain.exponentialRampToValueAtTime(0.13, t + 0.001);
+    og.gain.exponentialRampToValueAtTime(0.13 * CLICK_LEVEL, t + 0.001);
     og.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
     o.connect(og);
     og.connect(master); og.connect(echo);

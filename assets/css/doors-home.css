@@ -157,3 +157,20 @@ html[lang="en"] .hdr-byline .name-ar{font-size:.86rem;font-weight:650;opacity:.8
 @keyframes startNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @keyframes startNudgeRtl{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
 @media (prefers-reduced-motion:reduce){.start-pill::after{animation:none}}
+
+/* Door cards invite the tap (preview, branch home-sound): warm gold glow passes over the cards in sequence on load, then stops. */
+.door{position:relative}
+.door::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(135deg,rgba(227,190,116,.34),rgba(250,243,226,.55) 55%,rgba(227,190,116,.26));box-shadow:inset 0 0 0 2px rgba(227,190,116,.85),0 0 22px 4px rgba(227,190,116,.45)}
+.door.is-glow::after{animation:doorGlow 1.05s ease-in-out both}
+@keyframes doorGlow{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+/* mouse: grow slightly and tilt a few degrees toward the pointer */
+.doors{perspective:1100px}
+.door.door-tilt{transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .2s, box-shadow .2s;transform-style:preserve-3d;will-change:transform}
+.door.door-tilt.is-tilting{transition:transform .12s ease-out, border-color .2s, box-shadow .2s;border-color:#cdb98a;box-shadow:0 14px 30px rgba(47,93,107,.14)}
+/* touch: gentle press scale only */
+.door.door-press{transition:transform .18s ease, border-color .2s, box-shadow .2s}
+.door.door-press.is-pressed{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){
+  .door.is-glow::after{animation:none;opacity:0}
+  .door.door-tilt,.door.door-tilt.is-tilting,.door.door-press,.door.door-press.is-pressed{transform:none!important;transition:border-color .2s, box-shadow .2s}
+}

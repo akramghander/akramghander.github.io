@@ -5,8 +5,8 @@
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hl-dots button'));
   var rtl = getComputedStyle(track).direction === 'rtl';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INTERVAL = 1500;      // auto-advance: every 1.5 s per slide
-  var VIDEO_FALLBACK = 1500; // the interview slide moves on after 1.5 s too
+  var INTERVAL = 1000;      // auto-advance: every 1 s per slide
+  var VIDEO_FALLBACK = 1000; // the interview slide moves on after 1 s too
   function current(){
     var best = 0, bd = Infinity, tr = track.getBoundingClientRect();
     var tc = rtl ? tr.right : tr.left;
@@ -21,7 +21,7 @@
     i = (i + slides.length) % slides.length;
     var s = slides[i];
     var delta = rtl ? (s.getBoundingClientRect().right - track.getBoundingClientRect().right) : (s.getBoundingClientRect().left - track.getBoundingClientRect().left);
-    // automatic steps switch instantly so every slide, including the wrap back to the first, changes exactly every 1.5 s
+    // automatic steps switch instantly so every slide, including the wrap back to the first, changes exactly every 1 s
     track.scrollBy({left: delta, behavior: (reduce || instant) ? 'instant' : 'smooth'});
   }
 
