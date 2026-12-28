@@ -1,7 +1,7 @@
 /* Homepage sound (preview, branch home-sound).
    Small fixed speaker toggle. Default OFF. When ON:
-   - very low ambient drone (Web Audio, generated in code, no audio files)
-   - soft typing click synced with the doors typewriter
+   - calm healing ambient pad (Web Audio, generated in code, no audio files)
+   - crisp, brighter typing click with a light echo, synced with the doors typewriter
    - the interview montage card plays with its sound, with its own speaker button
    The choice is remembered in localStorage. If it was ON, sound starts again on the visitor's first tap.
    AudioContext is created only when sound is turned on. Everything pauses while the tab is hidden. */
@@ -99,44 +99,75 @@
     var t = ctx.currentTime;
     ambGain = ctx.createGain();
     ambGain.gain.setValueAtTime(0.0001, t);
-    ambGain.gain.exponentialRampToValueAtTime(AMB, t + 2.5);
+    ambGain.gain.exponentialRampToValueAtTime(AMB, t + 3.0);
 
+    // warm, open tone for the healing pad
     var lp = ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.value = 240;
-    lp.Q.value = 0.6;
+    lp.frequency.value = 1800;
+    lp.Q.value = 0.5;
     lp.connect(ambGain);
     ambGain.connect(master);
 
     // slow filter movement
     var lfo = ctx.createOscillator();
     lfo.type = 'sine';
-    lfo.frequency.value = 0.045;
+    lfo.frequency.value = 0.035;
     var lfoAmt = ctx.createGain();
-    lfoAmt.gain.value = 70;
+    lfoAmt.gain.value = 500;
     lfo.connect(lfoAmt); lfoAmt.connect(lp.frequency);
     lfo.start(t);
 
-    // warm low layers: 55 Hz root, 82.4 Hz fifth, soft 110 Hz octave
-    [[55, 'sine', 0.55], [55.35, 'sine', 0.35], [82.41, 'triangle', 0.16], [110, 'sine', 0.10]].forEach(function (v) {
+    // calm healing pad: soft 216 Hz warmth, 432 Hz root, 528 Hz layer, gentle fifth 648 Hz
+    // each layer swells slowly on its own timing so the pad keeps moving without repeating
+    var layers = [
+      [216.00, 'sine',     0.30, 0.041, 0.0],
+      [432.00, 'sine',     0.34, 0.053, 1.3],
+      [432.40, 'triangle', 0.10, 0.047, 2.1],
+      [528.00, 'sine',     0.20, 0.061, 0.7],
+      [648.00, 'sine',     0.08, 0.037, 2.8]
+    ];
+    layers.forEach(function (v) {
       var o = ctx.createOscillator();
       o.type = v[1];
       o.frequency.value = v[0];
       var g = ctx.createGain();
       g.gain.value = v[2];
+      var swell = ctx.createOscillator();
+      swell.type = 'sine';
+      swell.frequency.value = v[3];
+      var swellAmt = ctx.createGain();
+      swellAmt.gain.value = v[2] * 0.45;
+      swell.connect(swellAmt); swellAmt.connect(g.gain);
+      swell.start(t + v[4]);
       o.connect(g); g.connect(lp);
       o.start(t);
     });
 
-    // slow breathing of the whole drone
+    // very soft shimmer on top (1056 Hz), barely there
+    var sh = ctx.createOscillator();
+    sh.type = 'sine';
+    sh.frequency.value = 1056;
+    var shg = ctx.createGain();
+    shg.gain.value = 0.025;
+    var shl = ctx.createOscillator();
+    shl.type = 'sine';
+    shl.frequency.value = 0.09;
+    var shla = ctx.createGain();
+    shla.gain.value = 0.018;
+    shl.connect(shla); shla.connect(shg.gain);
+    shl.start(t);
+    sh.connect(shg); shg.connect(lp);
+    sh.start(t);
+
+    // slow breathing of the whole pad
     var breath = ctx.createOscillator();
     breath.type = 'sine';
-    breath.frequency.value = 0.07;
+    breath.frequency.value = 0.06;
     var breathAmt = ctx.createGain();
-    breathAmt.gain.value = 0.18;
+    breathAmt.gain.value = 0.15;
     breath.connect(breathAmt); breathAmt.connect(ambGain.gain);
     breath.start(t);
-    ambGain._nodes = true;
   }
 
   function duck(on) {
@@ -162,37 +193,68 @@
     return noiseBuf;
   }
 
+  // light echo for the typing: short delay with a little feedback, low wet mix
+  var echoIn = null;
+  function getEcho() {
+    if (echoIn) return echoIn;
+    echoIn = ctx.createGain();
+    var delay = ctx.createDelay(1.0);
+    delay.delayTime.value = 0.16;
+    var fb = ctx.createGain();
+    fb.gain.value = 0.28;
+    var damp = ctx.createBiquadFilter();
+    damp.type = 'lowpass';
+    damp.frequency.value = 5200;
+    var wet = ctx.createGain();
+    wet.gain.value = 0.22;
+    echoIn.connect(delay);
+    delay.connect(damp); damp.connect(fb); fb.connect(delay);
+    damp.connect(wet); wet.connect(master);
+    return echoIn;
+  }
+
   var lastClick = 0;
   function typeClick() {
     if (!running || !ctx || document.hidden) return;
     var now = performance.now();
-    if (now - lastClick < 70) return;   // throttle so it stays soft
+    if (now - lastClick < 60) return;   // throttle so fast typing does not pile up
     lastClick = now;
     var t = ctx.currentTime;
-    var r = 0.9 + Math.random() * 0.2;  // slight random pitch
+    var r = 0.92 + Math.random() * 0.16;  // slight random pitch
+    var echo = getEcho();
+
+    // crisp, bright key click: short noise burst, high band, sharp attack
     var src = ctx.createBufferSource();
     src.buffer = getNoise();
-    src.playbackRate.value = r;
+    src.playbackRate.value = 1.6 * r;
+    var hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 2400;
     var bp = ctx.createBiquadFilter();
     bp.type = 'bandpass';
-    bp.frequency.value = 2100 * r;
-    bp.Q.value = 1.1;
+    bp.frequency.value = 4600 * r;
+    bp.Q.value = 1.6;
     var g = ctx.createGain();
-    var peak = 0.05 + Math.random() * 0.02;
+    var peak = 0.36 + Math.random() * 0.08;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(peak, t + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
-    src.connect(bp); bp.connect(g); g.connect(master);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.001);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+    src.connect(hp); hp.connect(bp); bp.connect(g);
+    g.connect(master); g.connect(echo);
     src.start(t);
-    src.stop(t + 0.05);
-    // tiny soft body of the key
+    src.stop(t + 0.035);
+
+    // bright key tone, higher pitch, quick decay
     var o = ctx.createOscillator();
-    o.type = 'sine';
-    o.frequency.value = 620 * r;
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(2600 * r, t);
+    o.frequency.exponentialRampToValueAtTime(1700 * r, t + 0.025);
     var og = ctx.createGain();
-    og.gain.setValueAtTime(0.018, t);
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.13, t + 0.001);
     og.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
-    o.connect(og); og.connect(master);
+    o.connect(og);
+    og.connect(master); og.connect(echo);
     o.start(t); o.stop(t + 0.04);
   }
 
