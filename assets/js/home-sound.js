@@ -1,6 +1,6 @@
 /* Homepage sound (preview, branch home-sound).
    Small fixed speaker toggle. Default OFF. When ON:
-   - calm healing ambient pad (Web Audio, generated in code, no audio files)
+   - soft hotel-lobby lounge music, healing-tuned (Rhodes chords, warm pad, soft bass; Web Audio, generated in code, no audio files)
    - crisp, brighter typing click with a light echo, synced with the doors typewriter
    - the interview montage card plays with its sound, with its own speaker button
    The choice is remembered in localStorage. If it was ON, sound starts again on the visitor's first tap.
@@ -80,8 +80,8 @@
 
   /* ---------- Web Audio ---------- */
   var ctx = null, master = null, ambGain = null, noiseBuf = null;
-  var AMB = 0.05;        // very low background level
-  var DUCK = 0.012;      // ambient level while the interview plays with sound
+  var AMB = 0.50;        // lounge background level, clearly audible under the typing
+  var DUCK = 0.12;       // ambient level while the interview plays with sound
 
   function ensureCtx() {
     if (ctx) return true;
@@ -99,75 +99,124 @@
     var t = ctx.currentTime;
     ambGain = ctx.createGain();
     ambGain.gain.setValueAtTime(0.0001, t);
-    ambGain.gain.exponentialRampToValueAtTime(AMB, t + 3.0);
+    ambGain.gain.exponentialRampToValueAtTime(AMB, t + 2.2);
 
-    // warm, open tone for the healing pad
+    // warm lounge tone
     var lp = ctx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.value = 1800;
-    lp.Q.value = 0.5;
+    lp.frequency.value = 3200;
+    lp.Q.value = 0.4;
     lp.connect(ambGain);
-    ambGain.connect(master);
+    // gentle glue compression keeps the lounge even, without sharp peaks
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -26;
+    comp.knee.value = 18;
+    comp.ratio.value = 3;
+    comp.attack.value = 0.02;
+    comp.release.value = 0.4;
+    ambGain.connect(comp);
+    comp.connect(master);
 
-    // slow filter movement
-    var lfo = ctx.createOscillator();
-    lfo.type = 'sine';
-    lfo.frequency.value = 0.035;
-    var lfoAmt = ctx.createGain();
-    lfoAmt.gain.value = 500;
-    lfo.connect(lfoAmt); lfoAmt.connect(lp.frequency);
-    lfo.start(t);
+    // soft room reverb for the lobby feel (generated impulse, no audio files)
+    var rev = ctx.createConvolver();
+    var rl = Math.floor(ctx.sampleRate * 2.2);
+    var ir = ctx.createBuffer(2, rl, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var dd = ir.getChannelData(ch);
+      for (var i = 0; i < rl; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rl, 2.6);
+    }
+    rev.buffer = ir;
+    var revWet = ctx.createGain();
+    revWet.gain.value = 0.32;
+    lp.connect(rev); rev.connect(revWet); revWet.connect(ambGain);
 
-    // calm healing pad: soft 216 Hz warmth, 432 Hz root, 528 Hz layer, gentle fifth 648 Hz
-    // each layer swells slowly on its own timing so the pad keeps moving without repeating
-    var layers = [
-      [216.00, 'sine',     0.30, 0.041, 0.0],
-      [432.00, 'sine',     0.34, 0.053, 1.3],
-      [432.40, 'triangle', 0.10, 0.047, 2.1],
-      [528.00, 'sine',     0.20, 0.061, 0.7],
-      [648.00, 'sine',     0.08, 0.037, 2.8]
-    ];
-    layers.forEach(function (v) {
-      var o = ctx.createOscillator();
-      o.type = v[1];
-      o.frequency.value = v[0];
+    // gentle tremolo, like a Rhodes
+    var trem = ctx.createGain();
+    trem.gain.value = 0.86;
+    var tlfo = ctx.createOscillator();
+    tlfo.type = 'sine';
+    tlfo.frequency.value = 4.6;
+    var tamt = ctx.createGain();
+    tamt.gain.value = 0.14;
+    tlfo.connect(tamt); tamt.connect(trem.gain);
+    tlfo.start(t);
+    trem.connect(lp);
+
+    // Rhodes-like electric piano note: soft attack, long decay, bell-like tine at the start
+    function rhodes(freq, at, dur, vel) {
+      var o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2;
+      var o3 = ctx.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 4;
+      var g1 = ctx.createGain(), g2 = ctx.createGain(), g3 = ctx.createGain();
+      g1.gain.setValueAtTime(0.0001, at);
+      g1.gain.exponentialRampToValueAtTime(vel, at + 0.025);
+      g1.gain.exponentialRampToValueAtTime(vel * 0.45, at + 1.6);
+      g1.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      g2.gain.setValueAtTime(0.0001, at);
+      g2.gain.exponentialRampToValueAtTime(vel * 0.22, at + 0.02);
+      g2.gain.exponentialRampToValueAtTime(0.0001, at + Math.min(dur, 2.2));
+      g3.gain.setValueAtTime(0.0001, at);
+      g3.gain.exponentialRampToValueAtTime(vel * 0.10, at + 0.004);
+      g3.gain.exponentialRampToValueAtTime(0.0001, at + 0.35);
+      o1.connect(g1); o2.connect(g2); o3.connect(g3);
+      g1.connect(trem); g2.connect(trem); g3.connect(trem);
+      [o1, o2, o3].forEach(function (o) { o.start(at); o.stop(at + dur + 0.05); });
+    }
+
+    // soft round bass note
+    function bass(freq, at, dur, vel) {
+      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      var o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq;
+      var g = ctx.createGain(), g2 = ctx.createGain();
+      g2.gain.value = 0.18;
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vel, at + 0.06);
+      g.gain.exponentialRampToValueAtTime(vel * 0.5, at + dur * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp);
+      o.start(at); o2.start(at); o.stop(at + dur + 0.05); o2.stop(at + dur + 0.05);
+    }
+
+    // warm sustained pad under the chords
+    function pad(freq, at, dur, vel) {
+      var o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
+      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 1.003;
       var g = ctx.createGain();
-      g.gain.value = v[2];
-      var swell = ctx.createOscillator();
-      swell.type = 'sine';
-      swell.frequency.value = v[3];
-      var swellAmt = ctx.createGain();
-      swellAmt.gain.value = v[2] * 0.45;
-      swell.connect(swellAmt); swellAmt.connect(g.gain);
-      swell.start(t + v[4]);
-      o.connect(g); g.connect(lp);
-      o.start(t);
-    });
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(vel, at + 1.2);
+      g.gain.setValueAtTime(vel, at + dur - 1.0);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur + 0.6);
+      o.connect(g); o2.connect(g); g.connect(lp);
+      o.start(at); o2.start(at); o.stop(at + dur + 0.7); o2.stop(at + dur + 0.7);
+    }
 
-    // very soft shimmer on top (1056 Hz), barely there
-    var sh = ctx.createOscillator();
-    sh.type = 'sine';
-    sh.frequency.value = 1056;
-    var shg = ctx.createGain();
-    shg.gain.value = 0.025;
-    var shl = ctx.createOscillator();
-    shl.type = 'sine';
-    shl.frequency.value = 0.09;
-    var shla = ctx.createGain();
-    shla.gain.value = 0.018;
-    shl.connect(shla); shla.connect(shg.gain);
-    shl.start(t);
-    sh.connect(shg); shg.connect(lp);
-    sh.start(t);
+    // slow hotel-lobby progression, healing-tuned (A = 432 Hz): Fmaj9, Dm9, Bbmaj9, C13
+    var BAR = 4.0;
+    var prog = [
+      { bass: 87.31,  chord: [174.61, 220.00, 261.63, 329.63, 392.00], pad: [174.61, 261.63, 329.63] },
+      { bass: 73.42,  chord: [146.83, 174.61, 220.00, 261.63, 329.63], pad: [146.83, 220.00, 329.63] },
+      { bass: 116.54, chord: [174.61, 220.00, 293.66, 349.23],         pad: [174.61, 233.08, 349.23] },
+      { bass: 65.41,  chord: [164.81, 233.08, 293.66, 440.00],         pad: [164.81, 233.08, 349.23] }
+    ];
+    function playBar(k, at) {
+      var c = prog[k % prog.length];
+      bass(c.bass, at, BAR * 0.55, 0.55);
+      bass(c.bass * 1.5, at + BAR * 0.55, BAR * 0.42, 0.32);
+      c.pad.forEach(function (f) { pad(f, at, BAR, 0.07); });
+      // chord rolled softly, like a hand on the keys
+      c.chord.forEach(function (f, j) { rhodes(f, at + j * 0.045, BAR * 0.95, 0.30); });
+      // light answering chord in the second half of the bar
+      c.chord.slice(1).forEach(function (f, j) { rhodes(f, at + BAR * 0.5 + j * 0.035, BAR * 0.48, 0.16); });
+    }
 
-    // slow breathing of the whole pad
-    var breath = ctx.createOscillator();
-    breath.type = 'sine';
-    breath.frequency.value = 0.06;
-    var breathAmt = ctx.createGain();
-    breathAmt.gain.value = 0.15;
-    breath.connect(breathAmt); breathAmt.connect(ambGain.gain);
-    breath.start(t);
+    var bar = 0;
+    var nextAt = t + 0.05;
+    function schedule() {
+      if (!ctx) return;
+      while (nextAt < ctx.currentTime + 6) { playBar(bar++, nextAt); nextAt += BAR; }
+    }
+    schedule();
+    setInterval(schedule, 1500);
   }
 
   function duck(on) {

@@ -5,8 +5,8 @@
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hl-dots button'));
   var rtl = getComputedStyle(track).direction === 'rtl';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INTERVAL = 4000;      // auto-advance: about 4 s per slide
-  var VIDEO_FALLBACK = 8500; // if the 8 s interview clip cannot play, move on after its length
+  var INTERVAL = 1500;      // auto-advance: every 1.5 s per slide
+  var VIDEO_FALLBACK = 1500; // the interview slide moves on after 1.5 s too
   function current(){
     var best = 0, bd = Infinity, tr = track.getBoundingClientRect();
     var tc = rtl ? tr.right : tr.left;
@@ -17,15 +17,16 @@
     });
     return best;
   }
-  function go(i){
+  function go(i, instant){
     i = (i + slides.length) % slides.length;
     var s = slides[i];
     var delta = rtl ? (s.getBoundingClientRect().right - track.getBoundingClientRect().right) : (s.getBoundingClientRect().left - track.getBoundingClientRect().left);
-    track.scrollBy({left: delta, behavior: reduce ? 'auto' : 'smooth'});
+    // automatic steps switch instantly so every slide, including the wrap back to the first, changes exactly every 1.5 s
+    track.scrollBy({left: delta, behavior: (reduce || instant) ? 'instant' : 'smooth'});
   }
 
   // ---- auto-advance ----
-  var timer = null, shown = -1, hovering = false, touching = false, visible = true, resumeT = null;
+  var timer = null, shown = -1, autoMoved = false, hovering = false, touching = false, visible = true, resumeT = null;
   function clearTimer(){ if(timer){ clearTimeout(timer); timer = null; } }
   function paused(){ return hovering || touching || !visible || document.hidden; }
   function schedule(){
@@ -35,13 +36,12 @@
     var v = slides[c].querySelector('video');
     if(v){
       // the interview slide stays until its clip finishes
-      if(v.ended){ timer = setTimeout(advance, 600); return; }
       timer = setTimeout(advance, VIDEO_FALLBACK);
       return;
     }
     timer = setTimeout(advance, INTERVAL);
   }
-  function advance(){ timer = null; if(paused()) return; go(current()+1); }
+  function advance(){ timer = null; if(paused()) return; go(current()+1, true); autoMoved = true; schedule(); }
   function resumeSoon(delay){
     clearTimeout(resumeT);
     resumeT = setTimeout(function(){ touching = false; schedule(); }, delay || 1200);
@@ -59,13 +59,13 @@
       }
       else v.pause();
     });
-    if(shown !== c){ shown = c; schedule(); }
+    if(shown !== c){ shown = c; if(autoMoved && timer){ autoMoved = false; } else { schedule(); } }
   }
   var video = track.querySelector('video');
   if(video){
     video.loop = false;
     video.addEventListener('ended', function(){
-      if(slides[current()].contains(video) && !reduce){ clearTimer(); if(!paused()) timer = setTimeout(advance, 400); }
+      if(slides[current()].contains(video) && !reduce){ clearTimer(); if(!paused()) timer = setTimeout(advance, INTERVAL); }
     });
   }
   var t;
