@@ -127,7 +127,7 @@ Visible pages still follow the site brief where the article graph is broader or 
 
 | Topic | Visible site | JSON-LD (article file, used as-is) |
 |---|---|---|
-| X handle | Placeholder only: no `x.com` link. “Handle to be confirmed (@AkramGhander3 / @akramghander)” | `sameAs` currently includes `https://x.com/AkramGhander3` |
+| X handle | Placeholder only: no `x.com` link. “Handle to be confirmed (@akramghander / @akramghander)” | `sameAs` currently includes `https://x.com/akramghander` |
 | Preprints on the Research page | The three named papers: NWM v2 `23126628` (concept `22133791`), Space Weather v4 `24474058`, Conditional Resonance v2 `22141871` | The graph also includes *Subjectively available time* (`22798972` / `22798973`) |
 | Space Weather title | The shorter verified title (no parenthetical) | The graph still has the longer registered title with the parenthetical subtitle |
 | Unified bio | Native identity block uses the approved home intro + NWM summary + ORCID | `description` is the article pack’s longer unified bio |
@@ -142,7 +142,7 @@ If Akram wants those four items identical, update the article `schema.json` firs
 
 - [ ] Walk the local preview (Arabic + English, desktop + mobile).
 - [ ] Approve or correct the native identity block, book copy, research DOI list, and official links.
-- [ ] Choose the public X handle, **or** leave the visible placeholder and decide whether JSON-LD should keep `x.com/AkramGhander3` until the move is done.
+- [ ] Choose the public X handle, **or** leave the visible placeholder and decide whether JSON-LD should keep `x.com/akramghander` until the move is done.
 - [ ] Confirm Conditional Resonance should stay linked (this draft links it).
 - [ ] Confirm Gumroad and `akramghander5@gmail.com` may remain on the book / links pages.
 - [ ] Approve this migration plan.

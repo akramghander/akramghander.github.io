@@ -3,7 +3,7 @@
    open/close behaviour: aria-expanded toggle, close on outside click / Esc / focus leaving, tap on mobile, edge clamping.
 
    ============================ EMAIL SLOT (wire Kit here) ============================
-   The «بالإيميل / By email» entry ships as «قريبًا / Coming soon» and is NOT a working form.
+   The email entry is a Substack subscribe link. Kit wiring below is unused unless a data-sub-email slot returns.
    To switch it on, paste the email service's form action URL below (Kit: the "action" of the embedded form,
    e.g. https://app.kit.com/forms/XXXXXXX/subscriptions) and, if the service uses another field name, change "field".
    Every <li data-sub-email> on every page then turns into a real email form (input + submit button, opens in a new tab).

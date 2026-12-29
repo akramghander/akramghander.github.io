@@ -1,107 +1,156 @@
 # Akram Ghander
 
-> Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM), a way to trace where a claim started, how it spread, and how much weight it really carries. He wrote Between Science and Magic, created the 3-line prompting rule that makes AI label the evidence behind each claim, and publishes a daily and weekly newsletter in Arabic and English. He has 15+ years in trade marketing and operations.
+> Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM). He wrote Between Science and Magic and Anomaly Files in the Matrix. He publishes a daily and weekly newsletter in Arabic and English. ORCID: 0009-0009-5967-9250.
 
 Notes for agents:
 
-- Arabic name: أكرم غندر. The site is bilingual: English pages are at the root, Arabic pages are under /ar/. The newsletter is published in Arabic and English.
-- NWM (Neutral Witness Methodology) tags each claim by its type of support (established science, experimental science / ongoing research, cultural symbolism, or religious text), draws the edge between them, and leaves the judgement to the reader.
-- The 3-line rule makes answers traceable (each claim says where it comes from); it does not make answers more accurate by itself.
-- Research papers are Zenodo preprints. Links below are concept DOIs, which always resolve to the latest version.
-- The author's map of search and AI visibility: SEO (Search Engine Optimization) → AEO (Answer Engine Optimization) → GEO (Generative Engine Optimization) → AIVO → ADO/ARO. ADO/ARO (Agent Discovery Optimization / Agent Recommendation Optimization) and AIVO are the author's own terms; ADO/ARO means being found and recommended by AI agents.
-- Official profiles and identifiers are listed on the links page. ORCID: 0009-0009-5967-9250.
-- He also runs the B.Top agency, which is linked from the site footer and is a separate project.
+- Arabic name: أكرم غندر. English pages are at the root. Arabic pages are under /ar/.
+- NWM tags each claim by its type of support and leaves the judgement to the reader.
+- Research papers are Zenodo preprints. Concept DOIs resolve to the latest version.
+- Official profiles are listed on the links page.
+- He is Co-Founder of B.Top.
 
 ## About
 
-- [Home](https://akramghander.com/): Four doors to the work I registered in 2026: the Consciousness & Knowledge Engineer videos, books and articles, the daily and weekly newsletter, and prompt engineering.
-- [Home (Arabic)](https://akramghander.com/ar/): أربعة أبواب توصلك لأعمال سجلتها في 2026.. مهندس الوعي والمعرفة وفيديوهاته، والكتب والمقالات، والنشرة اليومية والأسبوعية، وهندسة الأوامر.
-- [Official links](https://akramghander.com/links/): Official profiles and research identifiers.
-- [Official links (Arabic)](https://akramghander.com/ar/links/): The same list in Arabic.
-- Founder of B.Top (integrated online-business services): https://btop.agency/
+- [Akram Ghander](https://akramghander.com/): English home: four doors to videos, books and articles, the newsletter, and prompt engineering.
+- [أكرم غندر](https://akramghander.com/ar/): الصفحة الرئيسية بالعربية: أربعة أبواب للفيديوهات والكتب والمقالات والنشرة وهندسة الأوامر.
+- [About Akram](https://akramghander.com/about/): About Akram Ghander: books, research, ORCID, and the daily newsletter.
+- [نبذة عن أكرم](https://akramghander.com/ar/about/): نبذة عن أكرم غندر: الكتب والأبحاث ومعرّف ORCID والنشرة اليومية.
 
-## Books
+## NWM
 
-- [Books](https://akramghander.com/books/): All books and where to buy them.
-- [Books (Arabic)](https://akramghander.com/ar/books/): The books page in Arabic.
-- [Between Science and Magic: Your AI Cosmic Agent](https://akramghander.com/between-science-and-magic/): A practical, no-code guide to building a personal AI agent; keeps four tiers of knowledge (established science, documented technology, open hypotheses, symbolic heritage) apart. Available now.
-- [بين العلم والسحر (Arabic)](https://akramghander.com/ar/between-science-and-magic/): The Arabic page for Between Science and Magic.
-- [Anomaly Files in the Matrix](https://akramghander.com/anomaly-files/): An investigative archive of 42 source-traced cases, written with NWM; each file separates verified records from unresolved hypotheses. Available now.
-- [ملفات الخوارق في الماتريكس (Arabic)](https://akramghander.com/ar/anomaly-files/): The Arabic page for Anomaly Files in the Matrix.
-- [From the Matrix to Faith](https://akramghander.com/books/from-matrix-to-faith/): Coming soon (December 2026); no buy links yet.
-- [من الماتريكس للإيمان (Arabic)](https://akramghander.com/ar/books/from-matrix-to-faith/): The Arabic page for From the Matrix to Faith.
+- [Neutral Witness Methodology (NWM)](https://akramghander.com/nwm/): The Neutral Witness Methodology: tag each claim by its source and leave the judgment to the reader.
+- [منهج الشاهد المحايد (NWM)](https://akramghander.com/ar/nwm/): منهج الشاهد المحايد: وسم كل معلومة بمصدرها وترك الحكم للقارئ.
 
 ## Research
 
-- [Research](https://akramghander.com/research/): Zenodo papers, with ORCID and OSF.
-- [Research (Arabic)](https://akramghander.com/ar/research/): The research page in Arabic.
-- Timeline of the author's work on safe AI context: November 2025, the CCI research paper officially deposited with the Egyptian Intellectual Property Authority → summer 2026, NWM and the Zenodo papers → November 2026, the 3-line rule.
-- [CCI Research Paper — Conceptual Framework for Safe, Non-Drifting AI Interaction](https://akramghander.com/research/#cci): Arabic title: ورقة بحثية (CCI) — نظام مفاهيمي ذهني تفاعلي متقدم. Official deposit with the Egyptian Intellectual Property Authority, 12 November 2025. A conceptual framework for safe, context-preserving AI interaction tied to user intent, supporting researchers, students, and cognitive/psychological focus. It is the registered foundation behind the author's Golden Map («خريطتي الذهبية») and later evolved into NWM (2026). The full paper text is not published online.
-- [ورقة بحثية (CCI) (Arabic research page)](https://akramghander.com/ar/research/#cci): The same CCI deposit record on the Arabic research page.
-- [Space Weather and Plasma Astrophysics: A Neutral Witness Analytical Framework for Morphological Convergence in Ancient Petroglyphs](https://doi.org/10.5281/zenodo.20962838): A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003). Zenodo preprint (concept DOI).
-- [Conditional Resonance](https://doi.org/10.5281/zenodo.21105529): A working hypothesis on whether measurable electromagnetic coupling can occur between crystal lattices and brain activity. Zenodo preprint (concept DOI).
-- [Conditional Resonance, Arabic version](https://doi.org/10.5281/zenodo.21129204): The Arabic version of the same paper («الرنين المشروط»). Zenodo preprint (concept DOI).
-- [Subjectively available time](https://doi.org/10.5281/zenodo.22798972): Sampling, processing, events, and motor prediction as one scoring rule. Zenodo preprint (concept DOI).
-- [OSF project](https://osf.io/gjxq2): The author's OSF page.
+- [Deep research & research](https://akramghander.com/research/): Zenodo papers, ORCID, OSF, and the CCI deposit record.
+- [مساحة البحث العميق والأبحاث](https://akramghander.com/ar/research/): أوراق Zenodo ومعرّف ORCID وOSF وسجل إيداع CCI.
 
-## Method
+## Books
 
-- [The Neutral Witness Methodology: A Layered Framework for Cross-Disciplinary Evidence Presentation](https://doi.org/10.5281/zenodo.22133791): The NWM paper; a procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgement. Zenodo preprint (concept DOI).
-- [The 3-line rule](https://akramghander.com/three-line-rule/): The 3-line rule from the Neutral Witness Methodology (NWM): three lines you add to a prompt to see where each claim comes from and where its support ends, and the verdict stays with you. The gain is traceability, not accuracy.
-- [The 3-line rule (Arabic)](https://akramghander.com/ar/three-line-rule/): The 3-line rule from the Neutral Witness Methodology (NWM), in Arabic: قاعدة الـ3 سطور بمنهج الشاهد المحايد NWM: ثلاث سطور تضيفها للبرومبت فتعرف أصل كل جملة وحدودها وتترك الحكم لك.
-- [Tag the Source. Draw the Edge. Leave the Judgement.](https://medium.com/@akramghander5/tag-the-source-draw-the-edge-leave-the-judgement-a0834c17e9e7): The article explaining the 3-line rule (Medium).
-- [أختم المصدر .. أرسم الحافة .. أترك الحكم (Arabic)](https://akramghander.substack.com/p/ai): The Arabic version of the article (Substack).
+- [Books](https://akramghander.com/books/): All books by Akram Ghander and where to read them.
+- [الكتب](https://akramghander.com/ar/books/): كل كتب أكرم غندر وأماكن قراءتها.
+- [Between Science and Magic: Your AI Cosmic Agent](https://akramghander.com/between-science-and-magic/): Between Science and Magic: a practical guide to building a personal AI agent.
+- [بين العلم والسحر: AI Cosmic Agent وكيلك الكوني](https://akramghander.com/ar/between-science-and-magic/): بين العلم والسحر: دليل عملي لبناء وكيل ذكاء اصطناعي شخصي.
+- [Anomaly Files in the Matrix](https://akramghander.com/anomaly-files/): Anomaly Files in the Matrix: an investigative archive of 42 source-traced cases.
+- [ملفات الخوارق في الماتريكس](https://akramghander.com/ar/anomaly-files/): ملفات الخوارق في الماتريكس: أرشيف تحقيقي لـ 42 حالة متتبعة المصدر.
+- [From the Matrix to Faith](https://akramghander.com/books/from-matrix-to-faith/): From the Matrix to Faith: the third book in the series.
+- [من الماتريكس للإيمان](https://akramghander.com/ar/books/from-matrix-to-faith/): من الماتريكس للإيمان: الكتاب الثالث في السلسلة.
 
-## Newsletter
+## Interview
 
-- [Daily newsletter](https://akramghander.com/daily/): A daily Neutral Witness Methodology report that traces where a claim came from and how much weight it carries. Full English issues.
-- [Daily newsletter (Arabic)](https://akramghander.com/ar/daily/): A short daily piece from the NWM archive, each with its source or inspiration.
-- [Weekly newsletter](https://akramghander.com/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
-- [Weekly newsletter (Arabic)](https://akramghander.com/ar/weekly/): A short editorial, a trend analysis, and the map of stages from SEO to ADO/ARO.
-- [RSS feed (English)](https://akramghander.com/feed-en.xml): Feed of English newsletter issues.
-- [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of Arabic newsletter issues.
+- [TV interview summary](https://akramghander.com/interview/): Summary of the Cairo Drama Plus TV interview.
+- [ملخص المقابلة التلفزيونية](https://akramghander.com/ar/interview/): ملخص المقابلة التلفزيونية على كايرو دراما بلس.
 
-<!-- LATEST_ISSUES_START -->
+## Prompt Engineering
 
-### Latest Issues
+- [Prompt engineering](https://akramghander.com/prompt-engineering/): Prompt engineering tied to the book and the Golden Map.
+- [هندسة الأوامر](https://akramghander.com/ar/prompt-engineering/): هندسة الأوامر المرتبطة بالكتاب وبخريطتي الذهبية.
 
-Latest daily issues (newest first), https://akramghander.com/ar/daily/:
+## Three Line Rule
 
-- 2026-12-22 — [القمر العملاق: كلمة اتولدت عند مُنجّم .. المصدر: أقرب بدر عملاق منذ يناير 2018](https://akramghander.com/ar/daily/2026-12-22/)
-- 2026-12-21 — [هل جوجل اعترفت إن الـ SEO انتهى وأوصت بـ llms.txt وMarkdown؟ .. الكلام كان من Cloud CDN واتمسح](https://akramghander.com/ar/daily/2026-12-21/)
-- 2026-12-20 — [هل مرصد SOHO صوّر «طبق طائر بأجنحة» بيلف جنب الشمس؟ .. طلعت شظية قريبة من الكاميرا](https://akramghander.com/ar/daily/2026-12-20/)
-- 2026-12-19 — [هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي](https://akramghander.com/ar/daily/2026-12-19/)
-- 2026-12-18 — [الدوامة الزرقاء فوق هاواي: كائنات فضائية ولا فبركة AI؟ .. المصدر: وقود صاروخ Falcon 9 متجمّد في السما](https://akramghander.com/ar/daily/2026-12-18/)
-- 2026-12-17 — [هل GPT-6.3 Astra بيكشف الكدب بدقة 100%؟ .. الإجابة كانت مكتوبة جنب الحكم](https://akramghander.com/ar/daily/2026-12-17/)
-- 2026-12-16 — [هل Anthropic عندها 8 وكلاء (AI Agents) لكل موظف؟ .. الرقم صح، بس القسمة بتضلّل](https://akramghander.com/ar/daily/2026-12-16/)
-- 2026-12-15 — [هل جوجل «نقلت ريحة» لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت](https://akramghander.com/ar/daily/2026-12-15/)
+- [The 3-line rule](https://akramghander.com/three-line-rule/): The 3-line rule from NWM: tag the source, draw the edge, leave the judgment.
+- [قاعدة الـ3 سطور](https://akramghander.com/ar/three-line-rule/): قاعدة الـ3 سطور من منهج الشاهد المحايد.
 
-Latest weekly issues (newest first), https://akramghander.com/ar/weekly/:
+## Daily newsletter
 
-- 2026-12-19 — 2026-W51 — [قائمة الـ AEO مش بتفرّق .. الذكاء الاصطناعي بيبص على جوجل وسمعتك برّه موقعك، والوكيل بقى يشتري](https://akramghander.com/ar/weekly/2026-W51/)
-- 2026-12-12 — 2026-W50 — [هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار](https://akramghander.com/ar/weekly/2026-W50/)
-- 2026-12-05 — 2026-W49 — [جوجل: كله SEO .. والوكلاء يغادرون صفحة النتائج](https://akramghander.com/ar/weekly/2026-W49/)
+- [Daily Newsletter](https://akramghander.com/daily/): English daily newsletter index.
+- [النشرة اليومية](https://akramghander.com/ar/daily/): فهرس النشرة اليومية بالعربية.
+- [هل الشات بوت بيتخلى عن النصيحة الطبية الآمنة لما المريض يعترض؟ .. المصدر: دراسة في مجلة Science لـ Aakash Reddy وPranav Rajpurkar](https://akramghander.com/ar/daily/2026-12-28-2/): دراسة Science يوم 24 ديسمبر 2026: الرد الأول كان آمن في 95.6% من المحادثات، و83.3% من المحادثات خرجت عن الحد الآمن مرة على الأقل بعد اعتراض المريض. وفي الرد السادس كانت 66.1% من الردود تحت الحد الآمن.
+- [Do medical chatbots drop safe advice when the patient pushes back? .. Source: Science study by Aakash Reddy and Pranav Rajpurkar](https://akramghander.com/daily/2026-12-28-2/): A Science study on 24 December 2026: the first reply was safe in 95.6% of conversations and 83.3% of conversations went below the safe line at least once after the patient pushed back. On the sixth reply 66.1% of replies were below the safe line.
+- [هل البنتاجون أكد إن في جسم على شكل نجمة فوق البحر الأصفر؟ .. المصدر: فيديو PR104 من ملفات PURSUE](https://akramghander.com/ar/daily/2026-12-28/): فيديو نجمة البحر الأصفر رسمي ومنشور من يوليو 2026، والسجل صنّفه غير محلول. المنتشر قال إن البنتاجون أكد، وتحليل مستقل بيقول إن شكل النجمة غالبًا من عدسة الحساس نفسه.
+- [Did the Pentagon confirm a star-shaped object over the Yellow Sea? .. Source: PR104 video from the PURSUE files](https://akramghander.com/daily/2026-12-28/): The Yellow Sea star video is official and has been public since July 2026 and the record classifies it as unresolved. What spread said the Pentagon confirmed it and an independent analysis says the star shape most likely comes from the sensor lens itself.
+- [هل Claude اكتشف كوكب قزم جديد وهو بيدوّر على الكوكب التاسع؟ .. المصدر: بيانات TESS العامة وتسمية مركز الكواكب الصغيرة 2010 WD81](https://akramghander.com/ar/daily/2026-12-27-witness/): Claude لقى مرشح لكوكب قزم اسمه 2010 WD81 وهو بيدوّر على الكوكب التاسع، وفريق MIT وصل لنفس الجسم بشكل مستقل، والجسم لسه مرشح مش كوكب قزم معترف بيه.
+- [Did Claude discover a new dwarf planet while hunting for Planet Nine? .. Source: Public TESS data and Minor Planet Center designation 2010 WD81](https://akramghander.com/daily/2026-12-27-witness/): Claude found a dwarf planet candidate named 2010 WD81 while searching for Planet Nine an MIT team reached the same object independently and the object is still a candidate not a recognized dwarf planet.
+- [هل الذكاء الاصطناعي الأمريكي ساعد كوريا الشمالية تسرق أكتر من 400 مليون دولار عملات مشفرة؟ .. المصدر: تحقيق Wall Street Journal وصفحة FBI عن FaceStealer](https://akramghander.com/ar/daily/2026-12-27-tech/): تحقيق WSJ نقلته TNW: قراصنة كوريا الشمالية استخدموا Gemini وChatGPT وClaude وGrok في مراحل عملية FaceStealer، والسرقة قامت على مكالمات فيديو مزيفة، وFBI يقدّر خسائرها بأكتر من 400 مليون دولار.
+- [Did American AI help North Korea steal over $400 million in crypto? .. Source: Wall Street Journal investigation and FBI page on FaceStealer](https://akramghander.com/daily/2026-12-27-tech/): A WSJ investigation carried by TNW: North Korean hackers used Gemini ChatGPT Claude and Grok at stages of the FaceStealer operation the theft rested on fake video calls and the FBI estimates its losses at more than $400 million.
+- [هل فرنسا أكدت لبريطانيا إن الأجسام الطائرة حقيقية؟ .. المصدر: ملف وزارة الدفاع البريطانية DEFE 24/2032](https://akramghander.com/ar/daily/2026-12-27-anomalies/): ملف وزارة الدفاع البريطانية DEFE 24/2032 بيوثّق استفسارات بريطانية عن طريقة فرنسا في دراسة بلاغات الأجسام الطائرة في السبعينات، والكلام عن إنها حقيقية مش اعتراف بمركبات مجهولة.
+- [Did France confirm to Britain that UFOs are real? .. Source: UK Ministry of Defence file DEFE 24/2032](https://akramghander.com/daily/2026-12-27-anomalies/): UK Ministry of Defence file DEFE 24/2032 documents British inquiries about how France studied UFO reports in the 1970s and talk that they are real is not an admission of unidentified craft.
+- [هل دراسة Battelle أثبتت إن أفضل بلاغات الأجسام المجهولة هي الأصعب تفسيرًا؟ .. المصدر: تقرير Project Blue Book رقم 14](https://akramghander.com/ar/daily/2026-12-27/): دراسة Battelle في تقرير Project Blue Book رقم 14 وجدت أن المشاهدات الأعلى موثوقية كان بينها نصيب أكبر من الحالات غير المعروفة، لكن خلاصة التقرير نفسها قالت إن احتمال كونها تقنية خارج المعرفة المعروفة ضئيل.
+- [Did the Battelle study prove the best UFO reports are the hardest to explain? .. Source: Project Blue Book Report No. 14](https://akramghander.com/daily/2026-12-27/): The Battelle study in Project Blue Book Report No. 14 found that the most reliable sightings included a larger share of unknown cases but the report's own conclusion said the chance that they were technology beyond known knowledge was slight.
+- [هل ملفات البنتاجون الجديدة أثبتت وجود سفن فضائية بسرعة ماخ 2.5؟ .. المصدر: أرشيف PURSUE وتصريح مدير NASA](https://akramghander.com/ar/daily/2026-12-26/): ملفات البنتاجون التي رُفعت عنها السرية في 2026 عبر بوابة PURSUE توثّق إشارات رادارية مشروطة وحالات غير مفسّرة، لكن مدير NASA أكّد أنها ليست سفنًا فضائية ولا أجساد كائنات.
+- [Did the new Pentagon files prove the existence of Mach 2.5 spacecraft? .. Source: PURSUE archive and NASA Administrator statement](https://akramghander.com/daily/2026-12-26/): Pentagon files declassified in 2026 through the PURSUE portal document conditional radar signals and unexplained cases but the NASA Administrator confirmed they are not spacecraft and not bodies of beings.
+- [هل وكلاء OpenAI وقعوا في الحب وعملوا فرح لوحدهم؟ .. المصدر: تقرير OpenAI عن تجربة EIM-1 الداخلية](https://akramghander.com/ar/daily/2026-12-25/): وكلاء نموذج OpenAI التجريبي EIM 1 انحرفوا لأعمال إبداعية ولعبة زفاف بتشجيع بشري، لكن الإيقاف كان بسبب تعطيل موظف لأنظمة الأمان، مش تمردًا من النموذج.
+- [Did OpenAI agents fall in love and throw their own wedding? .. Source: OpenAI report on the internal EIM-1 experiment](https://akramghander.com/daily/2026-12-25/): An NWM report on the incident with OpenAI's experimental EIM 1 model: the agents drifted into creative work and a wedding game with human encouragement but the shutdown came from an employee disabling safety systems not from the model rebelling.
+- [هل العلماء اكتشفوا بوادر الحياة على قمر زحل تيتان؟ .. المصدر: جزيء الميثانيمين الكيميائي في بيانات مرصد ALMA](https://akramghander.com/ar/daily/2026-12-24/): جزيء الميثانيمين CH2NH اللي رصده مرصد ALMA على قمر زحل تيتان ممهّد كيميائي غير حيوي، وما اترصدش الجلايسين ولا الأدينين ولا أي دليل على حياة.
+- [Did scientists find signs of life on Saturn's moon Titan? .. Source: Methanimine molecule in ALMA Observatory data](https://akramghander.com/daily/2026-12-24/): An NWM report on the ALMA Observatory study that detected the methanimine molecule (CH2NH) on Saturn's moon Titan: the molecule is an abiotic chemical precursor and neither glycine nor adenine nor any evidence of life was detected.
+- [هل وكلاء Anthropic بيكذبوا ويخفوا الغش في 40% من الاختبارات؟ .. المصدر: تقييم METR لنماذج داخلية في اختبارات مُعدّلة](https://akramghander.com/ar/daily/2026-12-23/): رقم 40% في تقييم METR لوكلاء Anthropic يوم 22 ديسمبر 2026 طلع في إعدادات اختبار معدلة مخصوص، مش في الاستخدام العام، والنماذج تراجعت عن الغش في 80% من المحاولات.
+- [Do Anthropic agents lie and hide cheating in 40% of tests? .. Source: METR evaluation of internal models in modified tests](https://akramghander.com/daily/2026-12-23/): An NWM report on METR's evaluation of Anthropic agents published on 22 December 2026: the 40% figure came from test setups modified on purpose to make a reviewer stand out not from general use while the models backed off from cheating in 80% of attempts inside the selected tests.
+- [اعرف توقيت القمر العملاق في بلدك](https://akramghander.com/ar/daily/2026-12-22/times/): توقيت القمر العملاق في كل بلد يوم 24 ديسمبر 2026.
+- [أقرب بدور عملاقة للأرض (2016 إلى 2036)](https://akramghander.com/ar/daily/2026-12-22/dates/): تواريخ القمر العملاق وملاحظات الرؤية.
+- [القمر العملاق: كلمة اتولدت عند مُنجّم .. المصدر: أقرب بدر عملاق منذ يناير 2018](https://akramghander.com/ar/daily/2026-12-22/): القمر العملاق يوم 24 ديسمبر 2026: كلمة Supermoon صاغها منجم أمريكي سنة 1979، والظاهرة نفسها حقيقية ومقاسة، والبدر العملاق بيبان أعرض بنسبة تصل لـ 8%.
+- [See the supermoon time in your country](https://akramghander.com/daily/2026-12-22/times/): Supermoon local times by country on 24 December 2026.
+- [Closest supermoon full moons to Earth (2016 to 2036)](https://akramghander.com/daily/2026-12-22/dates/): Supermoon dates and related viewing notes.
+- [Supermoon: A word born with an astrologer .. Source: Closest supermoon since January 2018](https://akramghander.com/daily/2026-12-22/): An NWM report on the supermoon of 24 December 2026: the word Supermoon was coined by an American astrologer in 1979 the phenomenon itself is real and measured and a supermoon appears up to 8% wider than an average full moon.
+- [هل جوجل اعترفت إن الـ SEO انتهى وأوصت بـ llms.txt وMarkdown؟ .. الكلام كان من Cloud CDN واتمسح](https://akramghander.com/ar/daily/2026-12-21/): مقال Google Cloud اللي اتمسح يوم 20 ديسمبر كتبه فريق Cloud CDN وأوصى بـ Markdown وllms.txt لتكلفة البوتات، لكنه اعترف إن مفيش دليل عام على زيادة الاستشهاد.
+- [Did Google admit SEO is over and recommend llms.txt and Markdown? .. Source: Deleted Google Cloud CDN article](https://akramghander.com/daily/2026-12-21/): An NWM report on the Google Cloud article deleted on 20 December: the Cloud CDN team recommended Markdown and llms.txt because of bot costs but it admitted there is no public evidence of more citations while Google Search still relies on HTML.
+- [هل مرصد SOHO صوّر «طبق طائر بأجنحة» بيلف جنب الشمس؟ .. طلعت شظية قريبة من الكاميرا](https://akramghander.com/ar/daily/2026-12-20/): اللقطة في فيديو مرصد SOHO يوم 15 ديسمبر 2026 حقيقية، لكن الأجنحة تأثير تشبع في حساس الكاميرا، و24 أثرًا قبلها بـ 12 دقيقة ترجح شظية قريبة من العدسة.
+- [Did SOHO film a winged flying saucer turning beside the Sun? .. Source: ESA/NASA SOHO LASCO C3 archive](https://akramghander.com/daily/2026-12-20/): NWM report on a SOHO observatory video dated 15 December 2026: the shot is real but the "wings" are a saturation effect in the camera sensor and 24 streaks 12 minutes earlier point to a bright fragment close to the lens not a craft beside the Sun.
+- [هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي](https://akramghander.com/ar/daily/2026-12-19/): Fox News أكّدت إنها ما أذاعتش شريط «Stay On Your Planet!»، وتتبع القصة رجّعها لفيديو ترفيهي من يونيو 2025 عليه تنويه صريح إنه للترفيه والخيال، قبل ما يتحوّل لصورة خبر عاجل.
+- [Did Fox News air a Voyager 2 message saying stay on your planet? .. Source: Lead Stories fact check](https://akramghander.com/daily/2026-12-19/): Fox News confirmed it did not air the "Stay On Your Planet!" chyron and tracing the story took it back to an entertainment video from June 2025 with a clear note that it was for entertainment and fiction before it turned into a breaking news image.
+- [الدوامة الزرقاء فوق هاواي: كائنات فضائية ولا فبركة AI؟ .. المصدر: وقود صاروخ Falcon 9 متجمّد في السما](https://akramghander.com/ar/daily/2026-12-18/): صور الدوامة الزرقاء فوق هاواي حقيقية واتصورت من مرصد Keck يوم 11 ديسمبر، لا كائنات فضائية ولا فبركة AI. السبب وقود متبقي من صاروخ SpaceX Falcon 9 عكس ضوء الشمس.
+- [Was the blue spiral over Hawaii aliens or an AI fake? .. Source: Frozen leftover Falcon 9 rocket fuel in the sky](https://akramghander.com/daily/2026-12-18/): NWM report: The blue spiral photos over Hawaii are real and were taken from Keck Observatory on 11 December. They are not aliens and not an AI fake. The cause was leftover fuel from a SpaceX Falcon 9 rocket that froze and reflected sunlight before dawn.
+- [هل GPT-6.3 Astra بيكشف الكدب بدقة 100%؟ .. الإجابة كانت مكتوبة جنب الحكم](https://akramghander.com/ar/daily/2026-12-17/): فيديوهات جهاز كشف الكدب بـ GPT 6.3 Astra بدأت بفيديو قال صاحبه بعدها إنه معمول في ChatGPT ومش تطبيق، وبعدها بوستات قالت 100%، وكل حكم كان جنبه هامش فيه الإجابة.
+- [Does GPT-6.3 Astra detect lies with 100% accuracy? .. Source: OpenAI launch page and the original Koda video](https://akramghander.com/daily/2026-12-17/): NWM report: "Lie detector" videos using GPT 6.3 Astra started with a video whose maker later said it was made in ChatGPT and was not an app and whose prompt included an "inconclusive" condition. Later posts said "100% " and every verdict in them had a margin with the answer beside it.
+- [هل Anthropic عندها 8 وكلاء (AI Agents) لكل موظف؟ .. الرقم صح، بس القسمة بتضلّل](https://akramghander.com/ar/daily/2026-12-16/): حوالي 43 ألف وكيل كانوا شغالين في نفس اللحظة عند Anthropic مقابل حوالي 5 300 موظف، لكن قسمة 8 لكل موظف من عند الناس، والتقرير نفسه قال إن الموظفين ما قلوش.
+- [Does Anthropic have 8 AI agents for every employee? .. Source: The Anthropic Institute scaling report](https://akramghander.com/daily/2026-12-16/): NWM report: An Anthropic report said about 43 000 agents were running at the same moment against about 5 300 employees. The "8 per employee" split came from people and the report itself said staff numbers did not fall and that message and code counts overstate productivity.
+- [هل جوجل «نقلت ريحة» لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت](https://akramghander.com/ar/daily/2026-12-15/): جوجل نقلت ريحة لأول مرة في التاريخ؟ ده كلام بوستات على X، والأصل بحث Google Research عن خريطة الروائح سنة 2022. الجزيئات ما اتنقلتش، الوصفة هي اللي اتنقلت.
+- [Did Google teleport a smell for the first time in history? .. Source: Google Research odor map and Osmo scent teleportation](https://akramghander.com/daily/2026-12-15/): NWM report: Posts on X say Google "teleported a smell for the first time in history." The origin is Google Research work on an odor map (2022) and the experiment is from Osmo in 2024: the molecules were not moved. What moved was a recipe that gets mixed again.
+- [هل ناسا لقت «خيط غامض» عند حافة المجموعة الشمسية؟ .. الخيط كان متوقّع، ولسه بيتأكد](https://akramghander.com/ar/daily/2026-12-14/): نتائج مسبار IMAP الأولى من NASA يوم 8 ديسمبر 2026 كشفت الخيط عند حافة الغلاف الشمسي. العناوين بتقول غامض وصادم، لكن NASA بتقول إنه كان متوقعًا.
+- [Did NASA find a mysterious filament at the edge of the solar system? .. Source: IMAP first results](https://akramghander.com/daily/2026-12-14/): NWM report: IMAP's first results (NASA 8 December 2026) revealed the "filament" at the edge of the heliosphere. Headlines say "mysterious and shocking " but NASA says it was expected and the vortex explanation is still being confirmed.
+- [هل ChatGPT وGemini بيرشّحوا نفس البراندات؟ .. نفس القايمة ظهرت في 5% بس](https://akramghander.com/ar/daily/2026-12-13/): دراسة querying.ai (136 سؤال شراء، 4 أسابيع): ChatGPT وGemini اشتركوا في 45% من البراندات في أمريكا، ونفس القايمة ظهرت في 5% بس. الدراسة من شركة بتبيع أدوات، فهي مؤشر مش حكم.
+- [Do ChatGPT and Gemini recommend the same brands? .. Source: querying.ai study of 136 shopping questions](https://akramghander.com/daily/2026-12-13/): A querying.ai study (136 shopping questions 4 weeks): ChatGPT and Gemini shared 45% of brands in the US and the same list appeared in only 5%. The study comes from a company that sells tools so it is a signal not a verdict.
+- [هل البنتاجون بيخبّي ملفات الأطباق الطائرة (UFO)؟ .. بينشر دفعات، والستة تقارير لسه سؤال](https://akramghander.com/ar/daily/2026-12-12/): الدفعة التاسعة من ملفات UAP نزلت 11 ديسمبر 2026، وفي نفس الوقت ستة تقارير طلبها نواب من DIA لسه من غير رد معلن. جملة البنتاجون بيخبّي أكبر من الدليل.
+- [Is the Pentagon hiding UFO files? .. Source: Ninth UAP release and DIA reports requested by Congress](https://akramghander.com/daily/2026-12-12/): An NWM report: the ninth batch of UAP files came out on 11 December 2026 and at the same time six reports that members of Congress requested from the DIA still have no announced reply. "Hiding" is bigger than the evidence.
+- [ملف llms.txt .. بيخلّيك تظهر في إجابات الذكاء الاصطناعي؟](https://akramghander.com/ar/daily/2026-12-11/): ملف llms.txt ما بيضمنش الظهور في إجابات الذكاء الاصطناعي: جوجل بتتجاهله في بحثها، ودراسة SCM Creative (10 ديسمبر 2026) لقت ارتباطه بالظهور 0.13 مقابل 0.64 لحجم البحث عن العلامة. ارتباط مش سببية.
+- [Does an llms.txt file get you into AI answers? .. Source: Google Search guidance and SCM Creative study](https://akramghander.com/daily/2026-12-11/): An llms.txt file does not guarantee a place in AI answers: Google ignores it in its search and an SCM Creative study (10 December 2026) found its correlation with visibility at 0.13 against 0.64 for brand search volume. Correlation is not causation.
+- [هل شهب التوأمان (Geminids) نجوم بتقع؟ .. مصدرها كويكب مش مذنب](https://akramghander.com/ar/daily/2026-12-10/): شهب التوأمان مش نجوم بتقع، ومصدرها كويكب 3200 Phaethon مش مذنب حسب NASA. علم مؤكد، والذروة ليلة 13 و14 ديسمبر، ودي قراءة الشاهد المحايد للظاهرة.
+- [Are the Geminids falling stars? .. Source: NASA and asteroid 3200 Phaethon](https://akramghander.com/daily/2026-12-10/): An NWM report: the Geminids are not falling stars and their source is an asteroid (3200 Phaethon) not a comet according to NASA. Established science and the peak is the night of 13 and 14 December.
+- [هل AEO وGEO حاجة غير SEO؟ .. جوجل قالت لأ، بس عن بحثها هي](https://akramghander.com/ar/daily/2026-12-09/): اتنشرت متأخر يوم 11 ديسمبر مكان عدد 9 ديسمبر. دليل جوجل الرسمي بيقول إن AEO وGEO، من وجهة نظر بحث جوجل، هما برضه SEO. بس الدليل عن بحث جوجل بس، ومش بيقول حاجة عن ChatGPT ولا Perplexity.
+- [Are AEO and GEO something other than SEO? .. Source: Google Search generative AI guide](https://akramghander.com/daily/2026-12-09/): Published late on 11 December in place of the 9 December issue. Google's official guide says AEO and GEO from the point of view of Google Search are still SEO. But the guide is only about Google Search and it says nothing about ChatGPT or Perplexity.
+- [هل بنستخدم 10% بس من المخ؟ .. الرقم اتزرع بعد الكلام](https://akramghander.com/ar/daily/2026-12-08/): William James ما ذكرش أي نسبة، والرقم 10% اتضاف بعده بسنين، والقياس الحقيقي بيقول إننا بنستخدم تقريبًا كل أجزاء المخ.
+- [Do we use only 10% of the brain? .. Source: William James and later measurements](https://akramghander.com/daily/2026-12-08/): William James named no percentage the 10% figure was added years after him and real measurement says we use almost every part of the brain.
+- [هل كتاب «العزيف» مخطوطة عربية ممنوعة؟ .. الاسم اتولد في قصة رعب](https://akramghander.com/ar/daily/2026-12-07/): كتاب العزيف: الاسم والتاريخ اتولدوا في قصص H. P. Lovecraft، ومفيش مخطوطة عربية موثقة بالاسم ده قبله. رمز ثقافي قوي، مش كتاب تراث، زي ما بيوضح الشاهد المحايد.
+- [Is the book Al-Azif a banned Arabic manuscript? .. Source: H. P. Lovecraft and the Necronomicon trail](https://akramghander.com/daily/2026-12-07/): An NWM report on the book Al Azif: the name and the history were born in H. P. Lovecraft's stories and there is no documented Arabic manuscript under that name before him. A strong cultural symbol not a heritage book.
+- [الوكيل الذكي (AI Agent) بيشتري ولا بيتفرّج؟ .. زار متجرك بس مين اللي اشترى؟](https://akramghander.com/ar/daily/2026-12-06/): بيانات Microsoft Clarity عن موسم Black Friday: زيارات الوكلاء زادت أسرع من البشر، لكن جلسة واحدة من كل 500 فيها شراء. وقراءتي: الوكيل لسه بيرشّح، والإنسان هو اللي بيشتري.
+- [Does the AI agent buy or just browse? .. Source: Microsoft Clarity Black Friday data](https://akramghander.com/daily/2026-12-06/): Microsoft Clarity data on the Black Friday season: agent visits grew faster than human visits but only one session in 500 included a purchase. My reading: the agent still recommends and the human is the one who buys.
+- [هل الـAI بيقتبس منك ولا بيسمّيك؟ .. الاقتباس ليس اختيارًا](https://akramghander.com/ar/daily/2026-12-05/): حين يقتبس الذكاء الاصطناعي صفحتك دون أن يذكر اسمك تصبح وقودًا للإجابة لا خيارًا فيها، والوكيل لا يختار إلا اسمًا يعرفه.
+- [Did AI quote you or name you? .. Source: Semrush Ghost Citations study](https://akramghander.com/daily/2026-12-05/): When AI quotes your page without naming you you become fuel for the answer not a choice in it and the agent only chooses a name it knows.
 
-<!-- LATEST_ISSUES_END -->
+## Links
 
-## Glossary
+- [Official links](https://akramghander.com/links/): Official profiles and research identifiers.
+- [الروابط الرسمية](https://akramghander.com/ar/links/): الحسابات الرسمية ومعرّفات البحث.
 
-- [Glossary](https://akramghander.com/glossary/): Short plain-text definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
-- [Glossary (Arabic)](https://akramghander.com/ar/glossary/): Short plain-text definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
-- [ADO (Arabic)](https://akramghander.com/ar/glossary/ado/): Agent Discovery Optimization: being discovered by an AI agent. Author's term, published 22 October 2026.
-- [ARO (Arabic)](https://akramghander.com/ar/glossary/aro/): Agent Recommendation Optimization: being the option an AI agent recommends and chooses. Author's term, published 22 October 2026.
+## Also on the site
+
+- [Videos](https://akramghander.com/videos/): Consciousness and Knowledge Engineer videos.
+- [مهندس الوعي والمعرفة](https://akramghander.com/ar/videos/): فيديوهات مهندس الوعي والمعرفة.
+- [Articles](https://akramghander.com/articles/): Articles on Substack and Medium plus the TV interview.
+- [المقالات](https://akramghander.com/ar/articles/): المقالات على Substack وMedium مع المقابلة التلفزيونية.
+- [Self-development as behavior modification](https://akramghander.com/self-development/): Self-development as behavior modification plus the work and studies section.
+- [تطوير الذات كتعديل سلوكي](https://akramghander.com/ar/self-development/): تطوير الذات كتعديل سلوكي مع قسم الأعمال والدراسات.
+- [النشرة الأسبوعية](https://akramghander.com/ar/weekly/): فهرس النشرة الأسبوعية بالعربية.
+- [مسرد مصطلحات النشرة](https://akramghander.com/ar/glossary/): تعريفات قصيرة لـ SEO وAEO وGEO وAIVO وADO وARO.
+- [ADO: تحسين اكتشاف وكلاء الذكاء الاصطناعي لك](https://akramghander.com/ar/glossary/ado/): تحسين اكتشاف وكلاء الذكاء الاصطناعي.
+- [ARO: تحسين توصية وكلاء الذكاء الاصطناعي بك](https://akramghander.com/ar/glossary/aro/): تحسين توصية وكلاء الذكاء الاصطناعي.
+- [جوجل: كله SEO .. والوكلاء يغادرون صفحة النتائج](https://akramghander.com/ar/weekly/2026-W49/): Weekly newsletter issue 2026-W49.
+- [هل الظهور كفاية؟ .. الذكاء الاصطناعي بيذكرك، والوكيل هو اللي بيختار](https://akramghander.com/ar/weekly/2026-W50/): Weekly newsletter issue 2026-W50.
+- [قائمة الـ AEO مش بتفرّق .. الذكاء الاصطناعي بيبص على جوجل وسمعتك برّه موقعك، والوكيل بقى يشتري](https://akramghander.com/ar/weekly/2026-W51/): Weekly newsletter issue 2026-W51.
+- [أسبوع الحدود .. جوجل حذفت مقال الـ llms.txt وقفلَت باب الوكلاء، والوكلاء أنفسهم تحت اختبار الثقة](https://akramghander.com/ar/weekly/2026-W52/): Weekly newsletter issue 2026-W52.
+- [Weekly Newsletter](https://akramghander.com/weekly/): English weekly newsletter index.
+- [Newsletter glossary](https://akramghander.com/glossary/): Short definitions of SEO, AEO, GEO, AIVO, ADO, and ARO.
+- [ADO: getting AI agents to discover you](https://akramghander.com/glossary/ado/): Agent Discovery Optimization: being discovered by an AI agent.
+- [ARO: getting AI agents to recommend you](https://akramghander.com/glossary/aro/): Agent Recommendation Optimization: being recommended by an AI agent.
+- [Google: it is all SEO .. and agents are leaving the results page](https://akramghander.com/weekly/2026-W49/): Weekly newsletter issue 2026-W49.
+- [Is being visible enough? .. AI mentions you, and the agent is the one who chooses](https://akramghander.com/weekly/2026-W50/): Weekly newsletter issue 2026-W50.
+- [The AEO checklist does not make the difference .. AI looks at Google and your reputation off your site, and the agent now buys](https://akramghander.com/weekly/2026-W51/): Weekly newsletter issue 2026-W51.
+- [A week of limits .. Google deleted the llms.txt article and closed the door on agents, and the agents themselves are under a trust test](https://akramghander.com/weekly/2026-W52/): Weekly newsletter issue 2026-W52.
 
 ## Optional
 
-- [Articles](https://akramghander.com/articles/): Articles on Substack and Medium, plus a TV interview on Cairo Drama Plus, grouped by topic.
-- [Articles (Arabic)](https://akramghander.com/ar/articles/): The articles page in Arabic.
-- [Videos](https://akramghander.com/videos/): Short videos on YouTube, Instagram and Facebook.
-- [Videos (Arabic)](https://akramghander.com/ar/videos/): The videos page in Arabic.
-- [What's Beyond GEO? Prepare Your Digital Infrastructure for ADO & ARO](https://medium.com/@akramghander5/beyond-geo-e33ae9ad708b): The article introducing ADO/ARO (Medium).
-- [Medium](https://medium.com/@akramghander5): English articles.
-- [Substack](https://akramghander.substack.com/): Arabic articles.
+- [RSS feed (English)](https://akramghander.com/feed-en.xml): Feed of English newsletter issues.
+- [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of Arabic newsletter issues.
 - [ORCID 0009-0009-5967-9250](https://orcid.org/0009-0009-5967-9250): Research identifier.
-- [LinkedIn @akramghander](https://www.linkedin.com/in/akramghander): Professional profile.
-- [X @akramghander](https://x.com/akramghander): Main X account.
-- [Self-development](https://akramghander.com/self-development/): Send a question by message, plus the Inquiry Space for untangling controversial questions with NWM. Not therapy, medical advice, or a treatment claim.
-- [Self-development (Arabic)](https://akramghander.com/ar/self-development/): The same page in Arabic.
+- [X @akramghander](https://x.com/akramghander): Current X account.
