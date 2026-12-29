@@ -1315,3 +1315,34 @@ a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-col
   box-shadow: var(--shadow);
 }
 [dir="rtl"] .ask-gemini-toast { transform: translateX(50%); }
+
+.matrix-cover-slot {
+  width: min(280px, 100%);
+  aspect-ratio: 2 / 3;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #14213d 0%, #1e4fa8 62%, #c4843c 100%);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.matrix-cover-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.matrix-cover-fallback {
+  display: none;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  padding: 1rem;
+}
+.matrix-cover-slot.is-missing .matrix-cover-fallback { display: block; }
+.work-grid .card h3 { margin: 0.2rem 0 0.5rem; font-size: 1.15rem; }
+.work-grid .card p { margin: 0 0 0.55rem; }
