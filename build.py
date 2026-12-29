@@ -54,7 +54,7 @@ SCHEMA_SOURCE = "built-in (article schema not found at generate time)"
 
 
 X_URL = "https://x.com/akramghander"  # main X account (approved 2026-12-13)
-X_OLD_URL = "https://x.com/AkramGhander3"  # older account, kept in sameAs only
+X_OLD_URL = "https://x.com/akramghander"  # older account, kept in sameAs only
 BSM_AR_KINDLE = f"https://www.amazon.com/dp/{ASIN_AR}"
 BSM_EN_KINDLE = f"https://www.amazon.com/dp/{ASIN_EN}"
 ANOMALY_AR_KINDLE = "https://www.amazon.com/dp/B0HB2BZNWW"

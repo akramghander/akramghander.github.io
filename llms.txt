@@ -153,4 +153,4 @@ Notes for agents:
 - [RSS feed (English)](https://akramghander.com/feed-en.xml): Feed of English newsletter issues.
 - [RSS feed (Arabic)](https://akramghander.com/feed.xml): Feed of Arabic newsletter issues.
 - [ORCID 0009-0009-5967-9250](https://orcid.org/0009-0009-5967-9250): Research identifier.
-- [X @AkramGhander3](https://x.com/AkramGhander3): Current X account.
+- [X @akramghander](https://x.com/akramghander): Current X account.
