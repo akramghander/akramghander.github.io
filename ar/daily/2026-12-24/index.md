@@ -46,4 +46,4 @@ _المصدر: NASA / JPL-Caltech / Space Science Institute (Cassini) (عبر Wi
 - [Live Science: Scientists discover precursor to building blocks of life on Saturn's giant moon Titan (23 Dec 2026)](https://www.livescience.com/space/saturn/scientists-discover-precursor-to-building-blocks-of-life-on-saturns-giant-moon-titan)
 - [Wikimedia Commons / NASA Cassini: Haze Layers on Titan (Public Domain)](https://commons.wikimedia.org/wiki/File:Haze_Layers_on_Titan.jpg)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

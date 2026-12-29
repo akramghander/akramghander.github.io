@@ -37,4 +37,4 @@ _المصدر: NASA/NRL — ملكية عامة_
 - [Royal Observatory Greenwich: Night sky highlights, December 2026](https://www.rmg.co.uk/stories/space-astronomy/astronomy/night-sky-highlights-december-2026)
 - [Popular Science: December 2026 stargazing guide](https://www.popsci.com/science/skygazing-guide-december-2026/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

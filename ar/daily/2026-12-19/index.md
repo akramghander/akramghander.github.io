@@ -1,4 +1,4 @@
-# هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول «خليكوا على كوكبكم»؟ .. طلعت شاشة مفبركة من فيديو ترفيهي
+# هل Fox News أذاعت رسالة من مسبار Voyager 2 بتقول خليكوا على كوكبكم؟ .. طلعت شاشة مفبركة من فيديو ترفيهي
 
 > Fox News أكّدت إنها ما أذاعتش شريط «Stay On Your Planet!»، وتتبع القصة رجّعها لفيديو ترفيهي من يونيو 2025 عليه تنويه صريح إنه للترفيه والخيال، قبل ما يتحوّل لصورة خبر عاجل.
 
@@ -32,4 +32,4 @@ _المصدر: NASA/JPL عبر Wikimedia Commons — ملكية عامة (NASA) 
 - [Lead Stories: Fact Check: Fox News Did NOT Broadcast A Chyron That Said 'Stay On Your Planet!' About A Message Received From Voyager 2 (18 ديسمبر 2026)](https://leadstories.com/hoax-alert/2026/12/fact-check-fox-news-did-not-broadcast-a-chyron-that-said-stay-on-your-planet-about-a-message-received-from-voyager-2.html)
 - [NASA Science: Voyager 2 — First To Visit All Four Giants](https://science.nasa.gov/mission/voyager/voyager-2/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

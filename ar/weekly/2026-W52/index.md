@@ -97,4 +97,4 @@ SEO ← AEO ← GEO ← AIVO ← ADO/ARO
 - [OpenAI — A Sonnet for Another Machine: A report of surprising agent behavior in EIM-1 (23 Dec 2026)](https://openai.com/index/surprising-agent-behavior-in-eim1/)
 - [Search Engine Roundtable — Google AI Mode Previous Threads Prediction Change (Dec 2026)](https://www.seroundtable.com/google-ai-mode-previous-threads-42808.html)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

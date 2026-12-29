@@ -89,4 +89,4 @@ SEO ← AEO ← GEO ← AIVO ← ADO/ARO
 - [querying.ai: Do ChatGPT, Gemini and Naver AI Tab recommend the same brands? (1 ديسمبر 2026، غُطيت في اليومية 13 ديسمبر)](https://querying.ai/en/blog/chatgpt-vs-gemini-brand-recommendations)
 - [Google Search Central Blog: Deeper insights into your Search generative AI and property group performance in Search Console (1 ديسمبر 2026)](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

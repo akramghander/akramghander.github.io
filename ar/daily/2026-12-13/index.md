@@ -30,4 +30,4 @@ _صورة توضيحية_
 
 - [querying.ai: Do ChatGPT, Gemini and Naver AI Tab recommend the same brands? (1 ديسمبر 2026)](https://querying.ai/en/blog/chatgpt-vs-gemini-brand-recommendations)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

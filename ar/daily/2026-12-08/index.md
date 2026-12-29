@@ -50,4 +50,4 @@ _المصدر: Gray's Anatomy عبر Wikimedia Commons — ملكية عامة_
 - [BBC Future: Do we only use 10% of our brains? (Claudia Hammond، 13 نوفمبر 2012)](https://www.bbc.com/future/article/20121112-do-we-only-use-10-of-our-brains)
 - [Wikipedia: Ten-percent-of-the-brain myth](https://en.wikipedia.org/wiki/Ten_percent_of_the_brain_myth)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

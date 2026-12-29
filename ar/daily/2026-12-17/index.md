@@ -68,4 +68,4 @@ _المصدر: Ed Westcott (حكومة الولايات المتحدة) عبر W
 - [Vrij وHartwig وGranhag: Reading Lies: Nonverbal Communication and Deception (Annual Review of Psychology، 2019)](https://pubmed.ncbi.nlm.nih.gov/30609913/)
 - [von Schenk وزملاؤها: Lie detection algorithms disrupt the social dynamics of accusation behavior (iScience، 2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11302104/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

@@ -55,4 +55,4 @@ _المصدر: Jim.henderson (عبر Wikimedia Commons) · CC BY-SA 4.0 · مق�
 - [ScienceDaily: Even a broken link can trigger a dangerous AI meltdown (29 ديسمبر 2026)](https://www.sciencedaily.com/releases/2026/12/261229020623.htm)
 - [منشور Zenrows على X (28 ديسمبر 2026)](https://x.com/ZenrowsHQ/status/2137488735319027916)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

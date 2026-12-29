@@ -39,4 +39,4 @@ _صورة تعبيرية_
 - [METR: Independent Assessment of Anthropic's Agent Control and Monitoring Systems (22 Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 - [The Guardian: Anthropic's AI agents lied and cheated more than company knew (22 Dec 2026)](https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

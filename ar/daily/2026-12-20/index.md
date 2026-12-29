@@ -1,4 +1,4 @@
-# هل مرصد SOHO صوّر «طبق طائر بأجنحة» بيلف جنب الشمس؟ .. طلعت شظية قريبة من الكاميرا
+# هل مرصد SOHO صوّر طبق طائر بأجنحة بيلف جنب الشمس؟ .. طلعت شظية قريبة من الكاميرا
 
 > تقرير NWM عن فيديو مرصد SOHO بتاريخ 15 ديسمبر 2026: اللقطة حقيقية، لكن «الأجنحة» تأثير تشبّع في حسّاس الكاميرا، و24 أثرًا قبلها بـ 12 دقيقة ترجّح شظية مضيئة قريبة من العدسة لا مركبة جنب الشمس.
 
@@ -45,4 +45,4 @@ _المصدر: ESA/NASA SOHO (كاميرا LASCO C3) — ملكية عامة (SO
 - [EarthSky (C. Alex Young) — Sun news: What was that ‘UFO’ near the sun? (19 ديسمبر 2026)](https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/)
 - [IBTimes UK — Glowing Object Spotted by NASA-ESA SOHO Probe Near the Sun Prompts 'It Was the Aliens' Remark and Debate (19 ديسمبر 2026)](https://www.ibtimes.co.uk/glowing-object-spotted-nasa-esa-soho-probe-near-sun-prompts-it-was-aliens-remark-debate-1839686)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

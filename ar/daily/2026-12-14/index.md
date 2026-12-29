@@ -1,4 +1,4 @@
-# هل ناسا لقت «خيط غامض» عند حافة المجموعة الشمسية؟ .. الخيط كان متوقّع، ولسه بيتأكد
+# هل ناسا لقت خيط غامض عند حافة المجموعة الشمسية؟ .. الخيط كان متوقّع، ولسه بيتأكد
 
 > تقرير NWM: نتائج مسبار IMAP الأولى (NASA، 8 ديسمبر 2026) كشفت «الخيط» عند حافة الغلاف الشمسي. العناوين بتقول «غامض وصادم»، لكن NASA بتقول إنه كان متوقّعًا، وتفسيره بدوامة لسه بيتأكد.
 
@@ -48,4 +48,4 @@ _المصدر: NASA (تصوّر فني) — إرشادات NASA للصور · م
 - [Scientific American: The sun's sphere of influence is finally coming into focus (13 ديسمبر 2026)](https://www.scientificamerican.com/article/nasa-reveals-shocking-new-details-about-the-force-field-that-protects-our-solar-system/)
 - [University of Waikato: Waikato researchers hunt for the source of a mysterious streak in NASA's sky map (14 ديسمبر 2026)](https://www.waikato.ac.nz/news-events/news/waikato-researchers-hunt-for-the-source-of-a-mysterious-streak/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

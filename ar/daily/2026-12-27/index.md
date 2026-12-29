@@ -53,4 +53,4 @@ _المصدر: U.S. Air Force (Project Blue Book Special Report No. 14) (عبر 
 - [Wikimedia Commons: Project Blue Book Special Report No. 14 (5 May 1955), public domain](https://commons.wikimedia.org/wiki/File:Project_Blue_Book,_BBA-PBSR14-300.pdf)
 - [The Black Vault: Project Blue Book Special Report #14, May 5, 1955](https://www.theblackvault.com/documentarchive/project-blue-book-special-report-14-may-5-1955/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

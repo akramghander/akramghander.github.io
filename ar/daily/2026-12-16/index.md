@@ -61,4 +61,4 @@ _صورة توضيحية_
 - [Cybersecurity News: Anthropic has 43,000 Claude AI agents, Outnumbering Employees by 8 to 1 (16 ديسمبر 2026)](https://cybersecuritynews.com/anthropic-claude-ai-agents/)
 - [البوست المنتشر على X: «Anthropic says its AI agents now substantially outnumber employees» (15 ديسمبر 2026)](https://x.com/CryptooIndia/status/2132916171251028288)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

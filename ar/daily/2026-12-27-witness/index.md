@@ -70,4 +70,4 @@ Claude كتب كود ودوّر في أرشيف عام، ولقى مرشح،
 - [IAU Minor Planet Center: 2010 WD81](https://www.minorplanetcenter.net/db_search/show_object?object_id=2010+WD81)
 - [arXiv: Te Han et al., Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS (2611.18452)](https://arxiv.org/abs/2611.18452)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

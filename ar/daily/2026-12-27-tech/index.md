@@ -63,4 +63,4 @@ _صورة تعبيرية_
 - [TNW: North Korean hackers used US AI to steal faces and crypto, WSJ reports (26 Dec 2026)](https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj)
 - [FBI: FaceStealer Cryptocurrency Theft Scheme](https://www.fbi.gov/investigate/cyber/facestealer-cryptocurrency-theft-scheme)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

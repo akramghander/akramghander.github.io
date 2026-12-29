@@ -67,4 +67,4 @@ _صورة تعبيرية_
 - [New Space Economy: British Defense Files Trace UK Inquiries Into French UFO Investigations (26 Dec 2026)](https://newspaceeconomy.ca/2026/12/26/british-defense-files-french-ufo-investigations/)
 - [CNES: GEIPAN](https://cnes.fr/en/projects/geipan)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

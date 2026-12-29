@@ -63,4 +63,4 @@ _المصدر: U.S. Department of War (DOW-UAP-PR104) (عبر DVIDS) — ملك�
 - [Maeil Business (MK): U.S. Department of Defense Posts Star-Shaped Anomaly Over the Yellow Sea (27 ديسمبر 2026)](https://www.mk.co.kr/en/world/12243485)
 - [منشور على X يوم 27 ديسمبر 2026](https://x.com/i/status/2137258795243815203)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

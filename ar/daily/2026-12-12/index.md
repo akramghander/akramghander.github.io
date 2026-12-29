@@ -49,4 +49,4 @@ _المصدر: David B. Gleason عبر Wikimedia Commons — CC BY-SA 2.0 · م�
 - [CBS News: New UFO files include report on a "smoke-like object" (11 ديسمبر 2026)](https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/)
 - [U.S. Department of War: Eighth release of UAP files (20 نوفمبر 2026)](https://www.war.gov/News/Releases/Release/Article/4655441/department-of-war-publishes-eighth-release-of-unidentified-anomalous-phenomena/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

@@ -1,4 +1,4 @@
-# هل جوجل «نقلت ريحة» لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت
+# هل جوجل نقلت ريحة لأول مرة في التاريخ؟ .. الريحة ما اتنقلتش، الوصفة هي اللي اتنقلت
 
 > تقرير NWM: بوستات على X بتقول إن جوجل «نقلت ريحة لأول مرة في التاريخ». الأصل بحث Google Research عن خريطة الروائح (2022)، والتجربة لشركة Osmo من 2024: الجزيئات ما اتنقلتش، اللي اتنقل وصفة بتتخلط من جديد.
 
@@ -59,4 +59,4 @@ _المصدر: Javier martinlo عبر Wikimedia Commons — CC0 1.0 · مقصو�
 - [Glitchwire: A Startup Spun Out of Google Brain Says It Can Record and Reproduce Smell With AI (14 ديسمبر 2026)](https://glitchwire.com/news/a-startup-spun-out-of-google-brain-says-it-can-record-and/)
 - [البوست المنتشر على X: «Google has achieved scent teleportation» (14 ديسمبر 2026)](https://x.com/i/status/2132423602293166327)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

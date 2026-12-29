@@ -46,4 +46,4 @@ _المصدر: U.S. Navy / Lt. Cmdr. Josh Hammond (VFA-11) (عبر Wikimedia Com
 - [IBTimes UK: Pentagon UFO Files Reveal 1,650 mph Radar Estimate, Navy Contact and Nevada Vault Plans (25 Dec 2026)](https://www.ibtimes.co.uk/pentagon-ufo-files-reveal-1650-mph-radar-estimate-navy-contact-nevada-vault-plans-1840942)
 - [Disclosure Times: Daily brief, 26 Dec 2026: No new official release as year-end reviews revisit the 2026 UAP files](https://www.disclosuretimes.com/brief/2026-12-26/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

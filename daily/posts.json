@@ -398,5 +398,20 @@
     ],
     "section": "tech",
     "minutes": 3
+  },
+  {
+    "title": "Do AI agents behave unsafely 65% of the time? .. Source: Cornell University research on agents facing errors",
+    "date": "2026-12-29",
+    "slug": "2026-12-29",
+    "excerpt": "According to Cornell University research, unsafe behavior occurred in 1,297 of 2,000 trials in which researchers introduced simulated errors for AI agents, or 64.85%.",
+    "tags": [
+      "NWM",
+      "Witness Page",
+      "AI",
+      "agents",
+      "measurement"
+    ],
+    "section": "tech",
+    "minutes": 2
   }
 ]

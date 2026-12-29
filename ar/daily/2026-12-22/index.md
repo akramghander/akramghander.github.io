@@ -98,4 +98,4 @@
 - [NASA Science — Supermoons: In Depth](https://science.nasa.gov/solar-system/skywatching/what-is-a-supermoon/)
 - [Richard Nolle — SuperMoon: What It Is, What It Means](https://astropro.com/features/articles/supermoon/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

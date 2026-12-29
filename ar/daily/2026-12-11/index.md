@@ -53,4 +53,4 @@ _صورة توضيحية_
 - [Search Engine Journal: Google's updated guidance on llms.txt (17 يونيو 2026)](https://www.searchenginejournal.com/googles-says-its-fine-to-use-llms-txt-for-ai-seo/579608/)
 - [meedia.de: GEO: Bekanntheit schlägt Backlinks (10 ديسمبر 2026)](https://meedia.de/news/beitrag/25633-geo-bekanntheit-schlaegt-backlinks.html)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

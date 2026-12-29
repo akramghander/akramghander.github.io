@@ -6,7 +6,16 @@
     <atom:link href="https://akramghander.com/feed-en.xml" rel="self" type="application/rss+xml"/>
     <description>Daily and weekly Neutral Witness Methodology issues by Akram Ghander, in English.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 15:32:53 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:23:50 +0200</lastBuildDate>
+    <item>
+      <title>Do AI agents behave unsafely 65% of the time? .. Source: Cornell University research on agents facing errors</title>
+      <link>https://akramghander.com/daily/2026-12-29/</link>
+      <guid isPermaLink="true">https://akramghander.com/daily/2026-12-29/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:23:50 +0200</pubDate>
+      <dc:creator>Akram Ghander</dc:creator>
+      <category>Daily</category>
+      <description>According to Cornell University research, unsafe behavior occurred in 1,297 of 2,000 trials in which researchers introduced simulated errors for AI agents, or 64.85%.</description>
+    </item>
     <item>
       <title>Did the Pentagon confirm a star-shaped object over the Yellow Sea? .. Source: PR104 video from the PURSUE files</title>
       <link>https://akramghander.com/daily/2026-12-28/</link>

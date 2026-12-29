@@ -161,4 +161,4 @@ SEO ← AEO ← GEO ← AIVO ← ADO/ARO
 - [amazon.com/robots.txt (فُحص 12 ديسمبر 2026)](https://www.amazon.com/robots.txt)
 - [9to5Mac: Claude Duet drops waitlist, expands to more than 150 countries (10 ديسمبر 2026)](https://www.9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

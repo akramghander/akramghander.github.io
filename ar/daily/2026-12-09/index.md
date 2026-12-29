@@ -52,4 +52,4 @@ _اتنشرت متأخر يوم 11 ديسمبر 2026، مكان عدد 9 ديس�
 - [Search Engine Journal: Google's new AI search guide (15 مايو 2026)](https://www.searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026/)
 - [PPC Land: Google drops its 18-month-old AI search help page (4 ديسمبر 2026)](https://ppc.land/google-drops-its-18-month-old-ai-search-help-page-as-mostly-outdated/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM

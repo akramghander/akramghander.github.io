@@ -42,4 +42,4 @@ _صورة توضيحية_
 - [Search Engine Roundtable (Barry Schwartz) — Google Confirms: Far Fewer People Click Through To See The Source (20 ديسمبر 2026)](https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html)
 - [Search Engine Watch (Khushal Bherwani) — Google Cloud removes blog post discussing AI search and source clicks (21 ديسمبر 2026)](https://searchenginewatch.com/google-cloud-removes-blog-post-discussing-ai-search-and-source-clicks/)
 
-أ.غ — أرشيف NWM
+أ.غ .. أرشيف NWM
