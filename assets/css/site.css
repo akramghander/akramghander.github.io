@@ -1346,3 +1346,7 @@ a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-col
 .matrix-cover-slot.is-missing .matrix-cover-fallback { display: block; }
 .work-grid .card h3 { margin: 0.2rem 0 0.5rem; font-size: 1.15rem; }
 .work-grid .card p { margin: 0 0 0.55rem; }
+.matrix-scientists { margin-top: 0.5rem; }
+.matrix-scientists .card h3 { margin: 0 0 0.35rem; }
+.matrix-scientists .card .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.4rem; }
+.matrix-scientists .card blockquote { margin: 0.7rem 0; color: var(--ink-soft); }
