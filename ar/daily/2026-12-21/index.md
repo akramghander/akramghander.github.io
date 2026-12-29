@@ -12,19 +12,19 @@ _صورة توضيحية_
 
 **صفحة الشاهد**
 
-- **المنتشر:** بوستات ومنشورات متخصصة انتشرت يومي 20 و21 ديسمبر بتقول إن جوجل أخيرًا اعترفت رسميًا إن «عقد الـ SEO القديم بيتكسّر»، وإن عدد الناس اللي بتدوس على المصادر قلّ جدًا، وأوصت المواقع تنشر ملف `llms.txt` ونسخ Markdown لصفحاتها — وبعدها مسحت المقال لما اتكشفت.
-- **الأصل:** المقال اتنشر فعلًا يوم 15 ديسمبر 2026 على مدونة Google Cloud بعنوان «Is your website AI-crawler ready? How to optimize content so bots can read it»، وكتبه Vinod Muralidhar (مدير منتج لـ Cloud CDN) وMike Hansen (مهندس عملاء مؤسسات).
-  المقال كتب حرفيًا إن ناس أقل بكتير بتدوس عشان تشوف المصدر («Far fewer people click through to see the source»)، واقترح توفير نسخ Markdown مسبقة التجهيز وملف `llms.txt` لزاحفات الذكاء الاصطناعي — ثم حذفت Google Cloud المقال يوم 20 ديسمبر 2026 وبقى رابطه بيرجّع 404.
-- **كبر فين؟ (التضخيم):** الكلام كبر لما اتنقل على إنه «اعتراف رسمي من محرك بحث جوجل» و«توصية جديدة لرفع الظهور في إجابات الذكاء الاصطناعي».
+- **المنتشر:** بوستات ومنشورات متخصصة انتشرت يومي 20 و21 ديسمبر بتقول إن جوجل أخيرًا اعترفت رسميًا إن عقد الـ SEO القديم بيتكسّر، وإن عدد الناس اللي بتدوس على المصادر قلّ جدًا، وأوصت المواقع تنشر ملف `llms.txt` ونسخ Markdown لصفحاتها .. وبعدها مسحت المقال لما اتكشفت.
+- **الأصل:** المقال اتنشر فعلًا يوم 15 ديسمبر 2026 على مدونة Google Cloud بعنوان Is your website AI-crawler ready? How to optimize content so bots can read it، وكتبه Vinod Muralidhar (مدير منتج لـ Cloud CDN) وMike Hansen (مهندس عملاء مؤسسات).
+  المقال كتب حرفيًا إن ناس أقل بكتير بتدوس عشان تشوف المصدر (Far fewer people click through to see the source)، واقترح توفير نسخ Markdown مسبقة التجهيز وملف `llms.txt` لزاحفات الذكاء الاصطناعي .. ثم حذفت Google Cloud المقال يوم 20 ديسمبر 2026 وبقى رابطه بيرجّع 404.
+- **كبر فين؟ (التضخيم):** الكلام كبر لما اتنقل على إنه اعتراف رسمي من محرك بحث جوجل وتوصية جديدة لرفع الظهور في إجابات الذكاء الاصطناعي.
   في الواقع، المقال طالع من فريق منتج Google Cloud CDN (اللي بيقدّم أداة AI Content Optimizer لتخديم البوتات على سحابة جوجل)، مش من فريق بحث جوجل (Google Search).
-  فريق بحث جوجل نفسه سبق وأكد إن محرك البحث مش بيستهلك Markdown ولا `llms.txt` حتى في ميزاته التوليدية، ومتحدثه John Mueller وصف تحويل الصفحات العادية لـ Markdown في فبراير 2026 إنه «فكرة غبية»، وقال في مايو إنها ممكن تفيد وثائق المطورين فقط.
+  فريق بحث جوجل نفسه سبق وأكد إن محرك البحث مش بيستهلك Markdown ولا `llms.txt` حتى في ميزاته التوليدية، ومتحدثه John Mueller وصف تحويل الصفحات العادية لـ Markdown في فبراير 2026 إنه فكرة غبية، وقال في مايو إنها ممكن تفيد وثائق المطورين فقط.
 - **اتهمّش فين؟:** ثلاث تفاصيل أساسية كانت مكتوبة جوّا نفس المقال المحذوف اتسابت على جنب وسط الضجة:
   
   أولًا: الكاتبين نفسهم قالوا صراحة إنه مفيش أي دليل عام لحد دلوقتي إن وجود نسخة Markdown بيغيّر عدد المرات اللي إجابات الذكاء الاصطناعي بتستشهد فيها بالصفحة، ولا فيه تبنّي واسع أو دليل عام لفايدة `llms.txt`.
   
   ثانيًا: المقال أوصى إن Googlebot وزاحفات البحث التقليدية يفضلوا يستلموا HTML العادي للموقع، لأن ميزات جوجل التوليدية (زي AI Overviews) بتبني إجاباتها على زحف Googlebot العادي مش على Markdown.
   
-  ثالثًا: حجّة الكاتبين كانت مبنية على تكلفة ترافيك البوتات والتحكم في قراءة الجداول والأسعار (بمثال صفحة منتج وزنها 150 KB كـ HTML مقابل 2 KB كـ Markdown قبل الضغط) — مش على ضمان ترتيب أو استشهاد.
+  ثالثًا: حجّة الكاتبين كانت مبنية على تكلفة ترافيك البوتات والتحكم في قراءة الجداول والأسعار (بمثال صفحة منتج وزنها 150 KB كـ HTML مقابل 2 KB كـ Markdown قبل الضغط) .. مش على ضمان ترتيب أو استشهاد.
 - **تصنيف المعلومة:** حسب المصادر: علم تجريبي / قيد البحث
 
 **تحليل الباحث أ.غ:** القصة دي مش مجرد خلاف داخلي بين فريق السحابة وفريق البحث في شركة واحدة.
@@ -38,8 +38,8 @@ _صورة توضيحية_
 
 ## المصدر / الإلهام
 
-- [Search Engine Journal (Matt G. Southern) — Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots (20 ديسمبر 2026، محدث بحذف المقال)](https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/)
-- [Search Engine Roundtable (Barry Schwartz) — Google Confirms: Far Fewer People Click Through To See The Source (20 ديسمبر 2026)](https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html)
-- [Search Engine Watch (Khushal Bherwani) — Google Cloud removes blog post discussing AI search and source clicks (21 ديسمبر 2026)](https://searchenginewatch.com/google-cloud-removes-blog-post-discussing-ai-search-and-source-clicks/)
+- [Search Engine Journal (Matt G. Southern) .. Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots (20 ديسمبر 2026، محدث بحذف المقال)](https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/)
+- [Search Engine Roundtable (Barry Schwartz) .. Google Confirms: Far Fewer People Click Through To See The Source (20 ديسمبر 2026)](https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html)
+- [Search Engine Watch (Khushal Bherwani) .. Google Cloud removes blog post discussing AI search and source clicks (21 ديسمبر 2026)](https://searchenginewatch.com/google-cloud-removes-blog-post-discussing-ai-search-and-source-clicks/)
 
 أ.غ .. أرشيف NWM

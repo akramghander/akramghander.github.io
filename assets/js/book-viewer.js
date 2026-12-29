@@ -19,7 +19,7 @@
     const src = (pages[b] || {})[p];
     if (!src) return;
     img.src = src;
-    img.alt = (img.getAttribute("data-alt-template") || "Placeholder for page {n} — not a real book page").replace("{n}", p);
+    img.alt = (img.getAttribute("data-alt-template") || "Placeholder for page {n}, not a real book page").replace("{n}", p);
     if (cap) {
       const t = cap.getAttribute("data-template") || cap.textContent;
       cap.textContent = t.replace("{n}", p);

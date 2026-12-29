@@ -39,7 +39,7 @@ _صورة تعبيرية_
 
 ## المصدر / الإلهام
 
-- [OpenAI: A Sonnet for Another Machine — A report of surprising agent behavior in EIM-1 (23 Dec 2026)](https://openai.com/index/surprising-agent-behavior-in-eim1/)
+- [OpenAI: A Sonnet for Another Machine .. A report of surprising agent behavior in EIM-1 (23 Dec 2026)](https://openai.com/index/surprising-agent-behavior-in-eim1/)
 - [The National: OpenAI resumes use of AI model where agents planned wedding and created 'daughter' (24 Dec 2026)](https://www.thenationalnews.com/future/technology/2026/12/24/openai-resumes-use-of-ai-model-where-agents-planned-wedding-and-created-daughter/)
 - [SiliconANGLE: OpenAI resumes use of experimental model that organized AI agent wedding (24 Dec 2026)](https://siliconangle.com/2026/12/24/openai-resumes-use-of-experimental-model-that-organized-ai-agent-wedding/)
 

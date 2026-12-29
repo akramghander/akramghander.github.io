@@ -7,7 +7,7 @@
 <!-- NL:IMG -->
 ![مقاتلتان من طراز F/A-18F Super Hornet تابعتان للسرب VFA-11 في البحرية الأمريكية أثناء التحليق](cover.jpg)
 
-_المصدر: U.S. Navy / Lt. Cmdr. Josh Hammond (VFA-11) (عبر Wikimedia Commons) — ملكية عامة (U.S. Navy)_
+_المصدر: U.S. Navy / Lt. Cmdr. Josh Hammond (VFA-11) (عبر Wikimedia Commons) .. ملكية عامة (U.S. Navy)_
 <!-- /NL:IMG -->
 
 **صفحة الشاهد**

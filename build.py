@@ -19,7 +19,7 @@ SCHEMA_OUT = ROOT / "schema" / "person.json"
 ARTICLE_SCHEMA = SCHEMA_OUT
 
 # Approved site identity paragraph (Akram, 2026-12-11): visible on the homepages + home meta descriptions.
-SITE_INTRO_AR = "أكرم غندر (مهندس الوعي) باحث مستقل وكاتب من مصر، وصاحب منهج الشاهد المحايد (NWM) لفحص المعلومة: بدأت منين، وكبرت إزاي، ووزنها الحقيقي قد إيه. مؤلف كتاب «بين العلم والسحر»، وصاحب قاعدة الـ3 سطور اللي بتخلي الذكاء الاصطناعي يعلّم مصدر كل معلومة، وبيكتب نشرة يومية وأسبوعية بالعربي. وعنده أكثر من 15 سنة خبرة في التسويق التجاري والعمليات."
+SITE_INTRO_AR = "أكرم غندر (مهندس الوعي) باحث مستقل وكاتب من مصر، وصاحب منهج الشاهد المحايد (NWM) لفحص المعلومة: بدأت منين، وكبرت إزاي، ووزنها الحقيقي قد إيه. مؤلف كتاب بين العلم والسحر، وصاحب قاعدة الـ3 سطور اللي بتخلي الذكاء الاصطناعي يعلّم مصدر كل معلومة، وبيكتب نشرة يومية وأسبوعية بالعربي. وعنده أكثر من 15 سنة خبرة في التسويق التجاري والعمليات."
 SITE_INTRO_EN = "Akram Ghander (مهندس الوعي) is an independent researcher and author in Egypt and the creator of the Neutral Witness Methodology (NWM), a way to trace where a claim started, how it spread, and how much weight it really carries. He wrote Between Science and Magic, created the 3-line prompting rule that makes AI label the evidence behind each claim, and publishes an Arabic daily and weekly newsletter. He has 15+ years in trade marketing and operations."
 
 NWM_SUMMARY_AR = (
@@ -133,7 +133,7 @@ def load_schema() -> dict:
             desc = node.get("description")
             if isinstance(desc, str):
                 node["description"] = desc.replace(
-                    "space weather — including the preprint Conditional Resonance — with",
+                    "space weather, including the preprint Conditional Resonance, with",
                     "space weather (including the preprint Conditional Resonance) with",
                 )
             break
@@ -298,8 +298,8 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
         )
     # Home pages only: quiet founder mention on the footer B.Top link (NWM stays the hero focus).
     if path in ("/", "/ar/"):
-        btop_label = ("مؤسس B.Top — خدمات متكاملة للبيزنس أونلاين" if lang == "ar"
-                      else "Founder of B.Top — integrated online-business services")
+        btop_label = ("مؤسس B.Top .. خدمات متكاملة للبيزنس أونلاين" if lang == "ar"
+                      else "Founder of B.Top, integrated online-business services")
     else:
         btop_label = "B.Top"
     btop_footer = (f'        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">{esc(btop_label)}</a>\n'
@@ -490,7 +490,7 @@ def path_cards(lang: str) -> str:
             ("كتب", "الكتب والشراء", "كل كتاب بشرحه وروابط الشراء، وتحتيه روابط الفيديوهات المتعلقة به.", "شوف الكتب", "/ar/books/", False),
             ("مقالات", "المقالات", "كل مقال بعنوانه، ورابط مباشر إليه.", "اقرأ المقالات", "/ar/articles/", False),
             ("خدمة", "تطوير الذات كتعديل سلوكي", "ابعت سؤالًا وتواصل بالرسائل. مش علاج ومش ادعاء معالجة.", "ابعت سؤال", "/ar/self-development/", False),
-            ("هندسة الأوامر", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع «خريطتي الذهبية».", "ادخل المسار", "/ar/prompt-engineering/", False),
+            ("هندسة الأوامر", "هندسة الأوامر", "من كتاب بين العلم والسحر، مع خريطتي الذهبية.", "ادخل المسار", "/ar/prompt-engineering/", False),
             ("بحث", "مساحة البحث العميق والأبحاث", "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.", "ادخل المساحة", "/ar/research/", False),
         ]
     else:
@@ -551,14 +551,14 @@ def home_page(lang: str) -> str:
     # Author photos: real frames from the Cairo Drama Plus interview (ordinary photo edits only, no AI).
     if lang == "ar":
         p_alt = "أكرم غندر، صورة أبيض وأسود من لقائه على قناة كايرو دراما بلس"
-        i_alt = "أكرم غندر في استوديو برنامج «أحلى يوم» على قناة كايرو دراما بلس أثناء اللقاء، وشعار القناة في الركن"
-        i_cap = "من لقائي على كايرو دراما بلس، برنامج «أحلى يوم»"
+        i_alt = "أكرم غندر في استوديو برنامج أحلى يوم على قناة كايرو دراما بلس أثناء اللقاء، وشعار القناة في الركن"
+        i_cap = "من لقائي على كايرو دراما بلس، برنامج أحلى يوم"
         beach_alt = "أكرم غندر على صخور البحر"
         beach_cap = "أكرم غندر"
     else:
         p_alt = "Akram Ghander, black-and-white portrait from his interview on Cairo Drama Plus"
-        i_alt = "Akram Ghander in the studio of «Ahla Yom» on Cairo Drama Plus during the interview, with the channel logo in the corner"
-        i_cap = "From my interview on Cairo Drama Plus, «Ahla Yom»"
+        i_alt = "Akram Ghander in the studio of Ahla Yom on Cairo Drama Plus during the interview, with the channel logo in the corner"
+        i_cap = "From my interview on Cairo Drama Plus, Ahla Yom"
         beach_alt = "Akram Ghander on the rocks by the sea"
         beach_cap = "Akram Ghander"
     portrait = f"""
@@ -628,8 +628,8 @@ def buy_buttons() -> str:
     return f"""
       <p class="meta-line">Available now · متاح الآن · ISBN {ISBN} · ASIN EN {ASIN_EN} · ASIN AR {ASIN_AR}</p>
       <div class="btn-row buy-row">
-        <a class="btn btn-gold" href="https://www.amazon.com/dp/{ASIN_EN}">Amazon — English (ASIN {ASIN_EN})</a>
-        <a class="btn btn-gold" href="https://www.amazon.com/dp/{ASIN_AR}">Amazon — العربية (ASIN {ASIN_AR})</a>
+        <a class="btn btn-gold" href="https://www.amazon.com/dp/{ASIN_EN}">Amazon, English (ASIN {ASIN_EN})</a>
+        <a class="btn btn-gold" href="https://www.amazon.com/dp/{ASIN_AR}">Amazon .. العربية (ASIN {ASIN_AR})</a>
         <a class="btn btn-ghost" href="https://play.google.com/store/books/details?id=AhLaEQAAQBAJ">Google Play</a>
         <a class="btn btn-ghost" href="https://akram4life.gumroad.com/l/sbceco">Gumroad</a>
         <a class="btn btn-ghost" href="https://payhip.com/b/Xio2e">Payhip</a>
@@ -643,20 +643,20 @@ def book_viewer(lang: str) -> str:
         title = "تصفّح صفحة من الكتاب"
         intro = (
             "اختار الكتاب، وبعدين رقم الصفحة، والصورة تفتح هنا. "
-            "الصور الحالية placeholders مؤشّرة بوضوح — مش صفحات حقيقية من الكتاب."
+            "الصور الحالية placeholders مؤشّرة بوضوح .. مش صفحات حقيقية من الكتاب."
         )
         book_l, page_l = "الكتاب", "رقم الصفحة"
-        cap = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب."
-        alt_t = "صورة مؤقتة للصفحة {n} — ليست صفحة حقيقية من الكتاب"
+        cap = "صورة مؤقتة للصفحة {n} .. ليست صفحة حقيقية من الكتاب."
+        alt_t = "صورة مؤقتة للصفحة {n} .. ليست صفحة حقيقية من الكتاب"
     else:
         title = "Open a book page"
         intro = (
             "Pick a book, then a page number, and that page’s image opens here. "
-            "The images below are clearly marked placeholders — not real pages from the book."
+            "The images below are clearly marked placeholders, not real pages from the book."
         )
         book_l, page_l = "Book", "Page number"
-        cap = "Placeholder for page {n} — not a real book page."
-        alt_t = "Placeholder for page {n} — not a real book page"
+        cap = "Placeholder for page {n}, not a real book page."
+        alt_t = "Placeholder for page {n}, not a real book page"
     return f"""
       <div class="viewer" data-placeholder="true">
         <h3>{esc(title)}</h3>
@@ -752,7 +752,7 @@ def bsm_article(lang: str) -> str:
             <span class="badge">متاح الآن</span>
             <h2>{esc(BOOK_AR)}</h2>
             <p>{esc(BOOK_EN)}</p>
-            <p>دليل عملي — بدون أكواد — لبناء وكيلك الكوني الذكي.</p>
+            <p>دليل عملي .. بدون أكواد .. لبناء وكيلك الكوني الذكي.</p>
             <div class="btn-row">
               <a class="btn btn-ink" href="/ar/between-science-and-magic/">صفحة الكتاب</a>
               <a class="btn btn-gold" href="{BSM_AR_KINDLE}" target="_blank" rel="noopener noreferrer">Kindle بالعربي على أمازون</a>
@@ -780,10 +780,10 @@ def bsm_article(lang: str) -> str:
 
 POSTERS = {
     # key: (width, height, Arabic work name, English work name) — AI-made cinematic posters, credits cropped off.
-    "knowledge-series": (869, 1200, "«سلسلة المعرفة»", "“The Knowledge Series”"),
-    "between-science-and-magic": (884, 1200, "«بين العلم والسحر»", "“Between Science & Magic”"),
-    "between-words": (942, 1200, "«بين الكلمات»", "“Between Words”"),
-    "neutral-witness": (992, 1200, "«الشاهد المحايد»", "“The Neutral Witness”"),
+    "knowledge-series": (869, 1200, "سلسلة المعرفة", "“The Knowledge Series”"),
+    "between-science-and-magic": (884, 1200, "بين العلم والسحر", "“Between Science & Magic”"),
+    "between-words": (942, 1200, "بين الكلمات", "“Between Words”"),
+    "neutral-witness": (992, 1200, "الشاهد المحايد", "“The Neutral Witness”"),
 }
 POSTER_CAPTION_AR = "بوستر إيحائي للرحلة الفكرية بشكل سينمائي، اتعمل بالذكاء الاصطناعي."
 POSTER_CAPTION_EN = "A cinematic-style poster evoking the intellectual journey, made with AI."
@@ -856,16 +856,16 @@ def book1_ar() -> str:
       <p class="note">دليل عملي (بدون أكواد برمجية) لبناء وكيلك الكوني الذكي.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
-      <blockquote class="quote">«أي تكنولوجيا متقدمة بما يكفي — لا تختلف عن السحر»<cite>آرثر سي. كلارك</cite></blockquote>
+      <blockquote class="quote">أي تكنولوجيا متقدمة بما يكفي .. لا تختلف عن السحر<cite>آرثر سي. كلارك</cite></blockquote>
       <p>تسمع عن الذكاء الاصطناعي كل يوم. وتسمع عن تطوير الذات، وعن الوعي والروح والعلم.</p>
-      <p>هذا كتاب يبني نظامًا عمليًا — بدون كود، بأوامر جاهزة للنسخ (Prompt Only) — لوكيلك الكوني الذكي.</p>
+      <p>هذا كتاب يبني نظامًا عمليًا .. بدون كود، بأوامر جاهزة للنسخ (Prompt Only) .. لوكيلك الكوني الذكي.</p>
       <p>ستجد فيه فهمًا موثّقًا لأنماط تفكيرك، وكيف يؤثر تركيزك فيما تجذبه من فرص وأفكار، وما يكشفه العلم الحديث في رموز الحضارات وكيف يلتقي بتكنولوجيا اليوم.</p>
       <h2>ماذا ستجد داخل الكتاب</h2>
       <ul class="list">
-        <li>العلم وراء تفكيرك — فهم حقيقي وموثّق لأنماط تفكيرك، بدون تبسيط سطحي.</li>
-        <li>وكيلك الشخصي — بدون كود — تبنيه بأوامر جاهزة للنسخ والتطبيق الفوري (Prompt Only).</li>
-        <li>تردّدك الذهني ونتائجك — كيف تؤثر تركيزاتك الفكرية فعليًا على ما تجذبه من فرص وأفكار.</li>
-        <li>حكمة الحضارات القديمة — ما اكتشفه العلم الحديث في رموز الحضارات، وكيف يلتقي بالتكنولوجيا اليوم.</li>
+        <li>العلم وراء تفكيرك .. فهم حقيقي وموثّق لأنماط تفكيرك، بدون تبسيط سطحي.</li>
+        <li>وكيلك الشخصي .. بدون كود .. تبنيه بأوامر جاهزة للنسخ والتطبيق الفوري (Prompt Only).</li>
+        <li>تردّدك الذهني ونتائجك .. كيف تؤثر تركيزاتك الفكرية فعليًا على ما تجذبه من فرص وأفكار.</li>
+        <li>حكمة الحضارات القديمة .. ما اكتشفه العلم الحديث في رموز الحضارات، وكيف يلتقي بالتكنولوجيا اليوم.</li>
       </ul>
       <div class="cover-row"><img src="/assets/img/cosmic_agent_cover.jpg" alt="غلاف كتاب بين العلم والسحر"></div>
       {buy_buttons()}
@@ -886,14 +886,14 @@ def book1_en() -> str:
     <section class="section"><div class="wrap prose">
       <blockquote class="quote">“Any sufficiently advanced technology is indistinguishable from magic.”<cite>Arthur C. Clarke</cite></blockquote>
       <p>You hear about artificial intelligence every day. You hear about self-development every day. You hear about consciousness, spirit, and science every day.</p>
-      <p>This is a practical no-code system — with ready-to-copy prompts — for building your own AI Cosmic Agent.</p>
+      <p>This is a practical no-code system, with ready-to-copy prompts, for building your own AI Cosmic Agent.</p>
       <p>Inside: a documented understanding of your thinking patterns; how your mental focus shapes the opportunities and ideas you attract; and what modern science has uncovered in ancient symbols, and how it meets today’s technology.</p>
       <h2>What’s inside</h2>
       <ul class="list">
-        <li>The Science Behind Your Thinking — a real, documented understanding of your thinking patterns — no superficial oversimplification.</li>
-        <li>Your Personal Agent — No Code — build your own AI agent with ready-to-copy prompts (Prompt Only).</li>
-        <li>Your Mental Frequency and Your Results — how your mental focus actually shapes the opportunities and ideas you attract.</li>
-        <li>The Wisdom of Ancient Civilizations — what modern science has uncovered in ancient symbols, and how it meets today’s technology.</li>
+        <li>The Science Behind Your Thinking, a real, documented understanding of your thinking patterns, no superficial oversimplification.</li>
+        <li>Your Personal Agent, No Code, build your own AI agent with ready-to-copy prompts (Prompt Only).</li>
+        <li>Your Mental Frequency and Your Results, how your mental focus actually shapes the opportunities and ideas you attract.</li>
+        <li>The Wisdom of Ancient Civilizations, what modern science has uncovered in ancient symbols, and how it meets today’s technology.</li>
       </ul>
       <div class="cover-row"><img src="/assets/img/cosmic_agent_cover.jpg" alt="Cover of BETWEEN SCIENCE AND MAGIC"></div>
       {buy_buttons()}
@@ -925,7 +925,7 @@ def book3_ar() -> str:
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>إنه كتاب لفهم المصفوفة الفيزيائية للحياة، من شواهد كونية وثوابت لا تتغيّر.</p>
-      <p>رحلة من التشكيك للتصديق — بمنهج الشاهد المحايد.</p>
+      <p>رحلة من التشكيك للتصديق .. بمنهج الشاهد المحايد.</p>
       <p>إعادة تشكيل وعيك، وضبط إدراكك للماتريكس.</p>
     </div></section>
     """
@@ -940,7 +940,7 @@ def book3_en() -> str:
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>A book for understanding the physical matrix of life, through cosmic evidence and constants that do not change.</p>
-      <p>A journey from doubt to faith — by the Neutral Witness method.</p>
+      <p>A journey from doubt to faith, by the Neutral Witness method.</p>
       <p>A reshaping of awareness, and a recalibration of how you perceive the matrix.</p>
     </div></section>
     """
@@ -955,7 +955,7 @@ def ask_ar() -> str:
     <section class="section"><div class="wrap">
       <div class="btn-row">
         <a class="btn btn-gold" href="mailto:akramghander5@gmail.com">البريد</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook — مهندس الوعي</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook .. مهندس الوعي</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/akramghander">Instagram</a>
       </div>
     </div></section>
@@ -971,7 +971,7 @@ def ask_en() -> str:
     <section class="section"><div class="wrap">
       <div class="btn-row">
         <a class="btn btn-gold" href="mailto:akramghander5@gmail.com">Email</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook — مهندس الوعي</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook .. مهندس الوعي</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/akramghander">Instagram</a>
       </div>
     </div></section>
@@ -1006,7 +1006,7 @@ def research_page(lang: str) -> str:
       </div>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
-        <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
+        <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF, osf.io/gjxq2</a>
       </div>
     </div></section>
     <section class="section"><div class="wrap">
@@ -1047,7 +1047,7 @@ def research_page(lang: str) -> str:
       <p class="intro">Conditional Resonance, Arabic version: <a href="{DOI_CR_AR}">10.5281/zenodo.21129204</a></p>
       <div class="btn-row">
         <a class="btn btn-ink" href="{ORCID}">ORCID {ORCID_ID}</a>
-        <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF — osf.io/gjxq2</a>
+        <a class="btn btn-ghost" href="{OSF}" target="_blank" rel="noopener noreferrer">OSF, osf.io/gjxq2</a>
       </div>
     </div></section>
     <section class="section"><div class="wrap">
@@ -1083,8 +1083,8 @@ TV_EPISODE_URL = "https://www.youtube.com/watch?v=5ixNDls0UeQ"
 TV_THUMB = "https://i.ytimg.com/vi/0xOn5kWWMTU/hqdefault.jpg"
 TV_UPLOAD_ISO = "2026-08-01"
 # Real YouTube title (kept for reference, not displayed): "برنامج احلي يوم1 ح1 تقديم مروة الحاج وفقرة الصدفه جمعتنا مع ٱ/أكرم غندر - مدير البرنامج هبة شاهين"
-TV_TITLE = "أحلى يوم 1، الحلقة 1: فقرة «الصدفة جمعتنا» مع أكرم غندر"
-TV_TITLE_EN = "«أحلى يوم 1», episode 1: the «الصدفة جمعتنا» segment with Akram Ghander"
+TV_TITLE = "أحلى يوم 1، الحلقة 1: فقرة الصدفة جمعتنا مع أكرم غندر"
+TV_TITLE_EN = "أحلى يوم 1, episode 1: the الصدفة جمعتنا segment with Akram Ghander"
 
 _ARABIC = re.compile(r"[\u0600-\u06FF]")
 _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9’'&.,:?!/()\- ]*[A-Za-z0-9?!.)]|[A-Za-z]")
@@ -1161,11 +1161,11 @@ def tv_pointer(lang: str) -> str:
     if lang == "ar":
         title, line = TV_TITLE, "اتكلمت فيها عن نفس فكرة المقال، على قناة كايرو دراما بلس."
         more, href, label = "النسخة الكاملة في صفحة الفيديوهات ←", "/ar/videos/", "المقابلة التلفزيونية"
-        alt = "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
+        alt = "صورة مصغّرة لفقرة الصدفة جمعتنا مع أكرم غندر"
     else:
         title, line = TV_TITLE_EN, "I talked about the same idea as this article, on Cairo Drama Plus (كايرو دراما بلس)."
         more, href, label = "Full card on the videos page →", "/videos/", "TV interview"
-        alt = "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
+        alt = "Thumbnail of the الصدفة جمعتنا segment with Akram Ghander"
     return (f'<div class="tv-pointer"><a class="tv-mini" href="{TV_SEGMENT_URL}" target="_blank" rel="noopener">'
             f'<img src="{TV_THUMB}" alt="{esc(alt)}" loading="lazy" width="120" height="68"><span class="tv-play" aria-hidden="true">▶</span></a>'
             f'<div class="tv-pointer-text"><span class="kicker-sm">{esc(label)}</span>'
@@ -1286,29 +1286,29 @@ def topic_groups(lang: str, **kw) -> str:
 def tv_interview_card(lang: str) -> str:
     """The full TV interview card (videos page, in date order)."""
     if lang == "ar":
-        title, alt = TV_TITLE, "صورة مصغّرة لفقرة «الصدفة جمعتنا» مع أكرم غندر"
+        title, alt = TV_TITLE, "صورة مصغّرة لفقرة الصدفة جمعتنا مع أكرم غندر"
         lines = [
-            "برنامج «أحلى يوم 1»، الحلقة الأولى. فقرة «الصدفة جمعتنا» تقديم مروة الحاج. مدير البرنامج: هبة شاهين.",
+            "برنامج أحلى يوم 1، الحلقة الأولى. فقرة الصدفة جمعتنا تقديم مروة الحاج. مدير البرنامج: هبة شاهين.",
             "اتذاعت على كايرو دراما بلس (Cairo Drama Plus)، والنسخة على يوتيوب من رفع موقع مصر الحدث.",
         ]
         watch, full = "شاهد الفقرة (8:40)", "الحلقة كاملة (22:33)"
         rel = (f'<p class="tv-related">اتكلمت فيها عن نفس فكرة مقال قطار <bdi dir="ltr">AI Era</bdi>: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "المقابلة التلفزيونية"
-        quote = (f'<blockquote class="quote tv-quote"><p>«اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة»</p>'
+        quote = (f'<blockquote class="quote tv-quote"><p>اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة</p>'
                  f'<figure class="tv-quote-clip"><video controls playsinline preload="none" poster="/assets/video/interview-quote.jpg" width="640" height="360" title="أكرم غندر يقول الجملة في لقاء كايرو دراما بلس"><source src="/assets/video/interview-quote.mp4" type="video/mp4"></video><figcaption>اسمع الجملة بصوتي (٧ ثواني من اللقاء)</figcaption></figure>'
                  f'<cite>من لقائي على كايرو دراما بلس · <a href="{TV_SEGMENT_URL}&amp;t=323s" target="_blank" rel="noopener">5:23</a></cite></blockquote>')
     else:
-        title, alt = TV_TITLE_EN, "Thumbnail of the «الصدفة جمعتنا» segment with Akram Ghander"
+        title, alt = TV_TITLE_EN, "Thumbnail of the الصدفة جمعتنا segment with Akram Ghander"
         lines = [
-            "The show «أحلى يوم 1», episode 1. The segment «الصدفة جمعتنا» is hosted by Marwa El-Hag (مروة الحاج). Program manager: هبة شاهين.",
+            "The show أحلى يوم 1, episode 1. The segment الصدفة جمعتنا is hosted by Marwa El-Hag (مروة الحاج). Program manager: هبة شاهين.",
             "It aired on Cairo Drama Plus (كايرو دراما بلس). The YouTube copy was uploaded by مصر الحدث.",
         ]
         watch, full = "Watch the segment (8:40)", "Full episode (22:33)"
         rel = (f'<p class="tv-related">I talked about the same idea as my article “The AI Era Train”: '
                f'<a href="{AI_ERA_SUBSTACK}">Substack</a> · <a href="{AI_ERA_MEDIUM}">Medium</a></p>')
         label = "TV interview"
-        quote = (f'<blockquote class="quote tv-quote"><p lang="ar" dir="rtl">«اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة»</p>'
+        quote = (f'<blockquote class="quote tv-quote"><p lang="ar" dir="rtl">اللي يقدر ياخد ٥٠ فكرة من الـ <bdi dir="ltr" lang="en">AI</bdi> ويطلع فكرة واحدة بس ممتازة</p>'
                  f'<p class="tv-quote-en">“Whoever can take 50 ideas from AI and come out with just one excellent idea.” <span class="tv-quote-note">(translation)</span></p>'
                  f'<figure class="tv-quote-clip"><video controls playsinline preload="none" poster="/assets/video/interview-quote.jpg" width="640" height="360" title="Akram Ghander saying the line in the Cairo Drama Plus interview"><source src="/assets/video/interview-quote.mp4" type="video/mp4"></video><figcaption>Hear it in my voice (7 seconds from the interview)</figcaption></figure>'
                  f'<cite>From my interview on Cairo Drama Plus (<bdi dir="rtl" lang="ar">كايرو دراما بلس</bdi>) · <a href="{TV_SEGMENT_URL}&amp;t=323s" target="_blank" rel="noopener">5:23</a></cite></blockquote>')
@@ -1359,11 +1359,11 @@ def prompts_page(lang: str) -> str:
     <section class="page-hero"><div class="wrap">
       <p class="kicker">من كتاب بين العلم والسحر</p>
       <h1>هندسة الأوامر</h1>
-      <p class="lede">المسار مربوط بكتاب {esc(BOOK_AR)}، ومربوط بنظام «خريطتي الذهبية»، من غير اختراع تفاصيل غير موثّقة.</p>
+      <p class="lede">المسار مربوط بكتاب {esc(BOOK_AR)}، ومربوط بنظام خريطتي الذهبية، من غير اختراع تفاصيل غير موثّقة.</p>
     </div></section>
     <section class="section"><div class="wrap prose">
       <p>في كتاب بين العلم والسحر، هندسة الأوامر جزء من بناء وكيل شخصي: جودة الأمر تحدد جودة النتيجة، ومعها هندسة الأوامر والسياق الرمزي.</p>
-      <p>«خريطتي الذهبية» نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في ١٢ نوفمبر ٢٠٢٥.</p>
+      <p>خريطتي الذهبية نظام ترميز أنشأه أكرم في منتصف عام ٢٠٢٥، وسُجّل كملكية فكرية في ١٢ نوفمبر ٢٠٢٥.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="/ar/between-science-and-magic/">كتاب بين العلم والسحر</a>
       </div>
@@ -1391,7 +1391,7 @@ def prompts_page(lang: str) -> str:
       </div>
       <p>ملخص كلامهم: شرحوا الـ3 سطور، واتجربت على Claude في 3 أسئلة عن خرافات علمية.</p>
       <p>وقالوا إن مكسبها إنك تقدر ترجع لمصدر كل جملة، مش دقة أعلى، وإن العلامة لوحدها مش معناها إن المصدر اتراجع.</p>
-      <p>ودي نفس فكرة «الشاهد المحايد»:</p>
+      <p>ودي نفس فكرة الشاهد المحايد:</p>
       <p>Tag the Source .. Draw the Edge .. Leave the Judgement.</p>
       <p><a href="/ar/daily/">شوف صفحات الشاهد</a></p>
     </div></section>
@@ -1491,7 +1491,7 @@ def self_page(lang: str) -> str:
       <div class="prose">
         <p>ابعت سؤالك من النموذج، أو اكتب رسالة مباشرة. مفيش خادم خلف الصفحة: النموذج بيفتح تطبيق البريد عندك.</p>
       </div>
-      <form class="contact-form" id="question-form" data-email="{email}" data-subject="سؤال — تطوير الذات كتعديل سلوكي" data-status="هيُفتح تطبيق البريد…">
+      <form class="contact-form" id="question-form" data-email="{email}" data-subject="سؤال .. تطوير الذات كتعديل سلوكي" data-status="هيُفتح تطبيق البريد…">
         <label>الاسم
           <input type="text" name="name" autocomplete="name" required>
         </label>
@@ -1502,9 +1502,9 @@ def self_page(lang: str) -> str:
         <p class="form-status" role="status"></p>
       </form>
       <div class="msg-row">
-        <a class="btn btn-ink" href="mailto:{email}">البريد — {email}</a>
+        <a class="btn btn-ink" href="mailto:{email}">البريد .. {email}</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/akramghander">Instagram</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook — مهندس الوعي</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook .. مهندس الوعي</a>
       </div>
     </div></section>
     {inquiry_space("ar")}
@@ -1521,7 +1521,7 @@ def self_page(lang: str) -> str:
       <div class="prose">
         <p>Send your question with the form, or write a message directly. There is no server behind this page: the form opens your email app.</p>
       </div>
-      <form class="contact-form" id="question-form" data-email="{email}" data-subject="Question — self-development as behavior modification" data-status="Opening your email app…">
+      <form class="contact-form" id="question-form" data-email="{email}" data-subject="Question, self-development as behavior modification" data-status="Opening your email app…">
         <label>Name
           <input type="text" name="name" autocomplete="name" required>
         </label>
@@ -1532,9 +1532,9 @@ def self_page(lang: str) -> str:
         <p class="form-status" role="status"></p>
       </form>
       <div class="msg-row">
-        <a class="btn btn-ink" href="mailto:{email}">Email — {email}</a>
+        <a class="btn btn-ink" href="mailto:{email}">Email, {email}</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/akramghander">Instagram</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook — مهندس الوعي</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61588300691201">Facebook .. مهندس الوعي</a>
       </div>
     </div></section>
     {inquiry_space("en")}
@@ -1733,7 +1733,7 @@ TV_INTERVIEW_LD = {
  "@context": "https://schema.org",
  "@type": "VideoObject",
  "name": TV_TITLE,
- "description": "برنامج «أحلى يوم 1»، الحلقة الأولى، فقرة «الصدفة جمعتنا» تقديم مروة الحاج مع أكرم غندر. مدير البرنامج: هبة شاهين. اتذاعت على كايرو دراما بلس (Cairo Drama Plus)، والنسخة على يوتيوب من رفع موقع مصر الحدث.",
+ "description": "برنامج أحلى يوم 1، الحلقة الأولى، فقرة الصدفة جمعتنا تقديم مروة الحاج مع أكرم غندر. مدير البرنامج: هبة شاهين. اتذاعت على كايرو دراما بلس (Cairo Drama Plus)، والنسخة على يوتيوب من رفع موقع مصر الحدث.",
  "uploadDate": TV_UPLOAD_ISO,
  "duration": "PT8M40S",
  "thumbnailUrl": TV_THUMB,
@@ -1752,7 +1752,7 @@ TV_INTERVIEW_LD = {
 }
 _TV_LD_EN = dict(TV_INTERVIEW_LD)
 _TV_LD_EN["name"] = TV_TITLE_EN
-_TV_LD_EN["description"] = ("The show «أحلى يوم 1», episode 1. The segment «الصدفة جمعتنا» is hosted by Marwa El-Hag (مروة الحاج) with Akram Ghander. "
+_TV_LD_EN["description"] = ("The show أحلى يوم 1, episode 1. The segment الصدفة جمعتنا is hosted by Marwa El-Hag (مروة الحاج) with Akram Ghander. "
                             "Program manager: هبة شاهين. It aired on Cairo Drama Plus (كايرو دراما بلس). The YouTube copy was uploaded by مصر الحدث.")
 
 
@@ -1865,56 +1865,56 @@ def build() -> None:
     SCHEMA_OUT.write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     pages = [
-        ("/", "en", "home", "/", "Akram Ghander | أكرم غندر — مهندس الوعي والمعرفة",
+        ("/", "en", "home", "/", "Akram Ghander | أكرم غندر .. مهندس الوعي والمعرفة",
          SITE_INTRO_EN,
          home_page("en"), None),
-        ("/ar/", "ar", "home", "/ar/", "أكرم غندر | Akram Ghander — مهندس الوعي والمعرفة",
+        ("/ar/", "ar", "home", "/ar/", "أكرم غندر | Akram Ghander .. مهندس الوعي والمعرفة",
          SITE_INTRO_AR,
          home_page("ar"), None),
-        ("/books/", "en", "books", "/books/", "Books — Akram Ghander | مهندس الوعي والمعرفة",
+        ("/books/", "en", "books", "/books/", "Books .. Akram Ghander | مهندس الوعي والمعرفة",
          "BETWEEN SCIENCE AND MAGIC and Anomaly Files in the Matrix are available now. From the Matrix to Faith is coming soon.",
          books_hub("en"), None),
-        ("/ar/books/", "ar", "books", "/ar/books/", "الكتب — أكرم غندر | مهندس الوعي والمعرفة",
+        ("/ar/books/", "ar", "books", "/ar/books/", "الكتب .. أكرم غندر | مهندس الوعي والمعرفة",
          "بين العلم والسحر وملفات الخوارق في الماتريكس متاحان الآن. من الماتريكس للإيمان قريبًا.",
          books_hub("ar"), None),
-        ("/books/from-matrix-to-faith/", "en", "book3", "/books/", "From the Matrix to Faith — coming soon",
+        ("/books/from-matrix-to-faith/", "en", "book3", "/books/", "From the Matrix to Faith, coming soon",
          "A book for understanding the physical matrix of life. Coming in December 2026.", book3_en(), None),
-        ("/ar/books/from-matrix-to-faith/", "ar", "book3", "/ar/books/", "من الماتريكس للإيمان — قريبًا",
+        ("/ar/books/from-matrix-to-faith/", "ar", "book3", "/ar/books/", "من الماتريكس للإيمان .. قريبًا",
          "كتاب لفهم المصفوفة الفيزيائية للحياة. يصدر في ديسمبر ٢٠٢٦.", book3_ar(), None),
-        ("/research/", "en", "research", "/research/", "Deep research & research — Akram Ghander",
+        ("/research/", "en", "research", "/research/", "Deep research & research, Akram Ghander",
          "Deep research: articles and books. Research: Zenodo papers, with ORCID and OSF.",
          research_page("en"), None),
-        ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث — أكرم غندر",
+        ("/ar/research/", "ar", "research", "/ar/research/", "مساحة البحث العميق والأبحاث .. أكرم غندر",
          "البحث العميق: المقالات والكتب. الأبحاث: أوراق Zenodo مع ORCID وOSF.",
          research_page("ar"), None),
-        ("/videos/", "en", "videos", "/videos/", "Videos — Akram Ghander (مهندس الوعي والمعرفة)",
+        ("/videos/", "en", "videos", "/videos/", "Videos .. Akram Ghander (مهندس الوعي والمعرفة)",
          "Short videos by Akram Ghander on YouTube, Instagram and Facebook.",
          videos_page("en"), None),
-        ("/ar/videos/", "ar", "videos", "/ar/videos/", "مهندس الوعي والمعرفة — الفيديوهات — أكرم غندر",
+        ("/ar/videos/", "ar", "videos", "/ar/videos/", "مهندس الوعي والمعرفة .. الفيديوهات .. أكرم غندر",
          "فيديوهات قصيرة لأكرم غندر على يوتيوب وإنستغرام وفيسبوك.",
          videos_page("ar"), None),
-        ("/articles/", "en", "articles", "/articles/", "Articles — Akram Ghander",
+        ("/articles/", "en", "articles", "/articles/", "Articles, Akram Ghander",
          "Articles by Akram Ghander on Substack and Medium, plus a TV interview on Cairo Drama Plus, grouped by topic.",
          articles_page("en"), None),
-        ("/ar/articles/", "ar", "articles", "/ar/articles/", "المقالات — أكرم غندر",
+        ("/ar/articles/", "ar", "articles", "/ar/articles/", "المقالات .. أكرم غندر",
          "مقالات أكرم غندر على Substack وMedium، ومعاها مقابلته التلفزيونية على كايرو دراما بلس، مرتبة بالموضوع.",
          articles_page("ar"), None),
-        ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering — The Golden Map — Akram Ghander",
+        ("/prompt-engineering/", "en", "prompts", "/prompt-engineering/", "Prompt engineering, The Golden Map, Akram Ghander",
          "Prompt engineering as framed in Science and Magic, and the Golden Map system registered on 12 November 2025.",
          prompts_page("en"), None),
-        ("/ar/prompt-engineering/", "ar", "prompts", "/ar/prompt-engineering/", "هندسة الأوامر — خريطتي الذهبية — أكرم غندر",
+        ("/ar/prompt-engineering/", "ar", "prompts", "/ar/prompt-engineering/", "هندسة الأوامر .. خريطتي الذهبية .. أكرم غندر",
          "هندسة الأوامر كما وردت في كتاب بين العلم والسحر، ونظام خريطتي الذهبية المسجّل في ١٢ نوفمبر ٢٠٢٥.",
          prompts_page("ar"), None),
-        ("/self-development/", "en", "self", "/self-development/", "Self-development as behavior modification — Akram Ghander",
+        ("/self-development/", "en", "self", "/self-development/", "Self-development as behavior modification, Akram Ghander",
          "A behavior-modification service: send a question and get in touch by message. Not therapy or treatment. Followed by work and studies (B.Top).",
          self_page("en"), "/assets/js/question-form.js"),
-        ("/ar/self-development/", "ar", "self", "/ar/self-development/", "تطوير الذات كتعديل سلوكي — أكرم غندر",
+        ("/ar/self-development/", "ar", "self", "/ar/self-development/", "تطوير الذات كتعديل سلوكي .. أكرم غندر",
          "خدمة تعديل سلوكي: ابعت سؤال وتواصل بالرسائل. مش علاج ومش ادعاء معالجة. وبعدها أعمال ودراسات (B.Top).",
          self_page("ar"), "/assets/js/question-form.js"),
-        ("/links/", "en", "links", "/links/", "Official links — Akram Ghander | مهندس الوعي والمعرفة",
+        ("/links/", "en", "links", "/links/", "Official links .. Akram Ghander | مهندس الوعي والمعرفة",
          "Official profiles and research identifiers for Akram Ghander (مهندس الوعي والمعرفة).",
          links_page("en"), None),
-        ("/ar/links/", "ar", "links", "/ar/links/", "الروابط الرسمية — أكرم غندر | مهندس الوعي والمعرفة",
+        ("/ar/links/", "ar", "links", "/ar/links/", "الروابط الرسمية .. أكرم غندر | مهندس الوعي والمعرفة",
          "الحسابات الرسمية والمعرّفات البحثية لأكرم غندر (مهندس الوعي والمعرفة).",
          links_page("ar"), None),
     ]

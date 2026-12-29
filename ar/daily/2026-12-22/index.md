@@ -1,6 +1,6 @@
 # القمر العملاق يوم 24 ديسمبر 2026.. الكلمة اتولدت عند منجّم، والقمر نفسه ظاهرة فلكية
 
-> تقرير NWM عن القمر العملاق يوم 24 ديسمبر 2026: كلمة «Supermoon» صاغها منجّم أمريكي سنة 1979، والظاهرة نفسها حقيقية ومقاسة، والبدر العملاق بيبان أعرض بنسبة تصل لـ 8% من البدر المتوسط.
+> تقرير NWM عن القمر العملاق يوم 24 ديسمبر 2026: كلمة Supermoon صاغها منجّم أمريكي سنة 1979، والظاهرة نفسها حقيقية ومقاسة، والبدر العملاق بيبان أعرض بنسبة تصل لـ 8% من البدر المتوسط.
 
 ٢٢ ديسمبر ٢٠٢٦ · 3 دقائق قراءة · NWM, صفحة الشاهد, القمر العملاق, Supermoon, فلك
 
@@ -10,13 +10,13 @@
 
 **المنتشر**
 
-«القمر العملاق هيبقى ضخم في السما، وممكن يأثر على نومنا ومزاجنا وأحداث الأرض.»
+القمر العملاق هيبقى ضخم في السما، وممكن يأثر على نومنا ومزاجنا وأحداث الأرض.
 
 ومع كل قمر عملاق، الجملة دي بترجع تاني على السوشيال ميديا وفي العناوين.
 
 **الأصل**
 
-كلمة «Supermoon» نفسها ما طلعتش من NASA ولا من علماء الفلك.
+كلمة Supermoon نفسها ما طلعتش من NASA ولا من علماء الفلك.
 
 صاغها المنجّم الأمريكي Richard Nolle في مقال في سبتمبر 1979 في مجلة Dell Horoscope.
 
@@ -26,7 +26,7 @@
 
 **كبر فين**
 
-الكلمة كانت أخف على اللسان من المصطلح الفلكي «perigee-syzygy»،
+الكلمة كانت أخف على اللسان من المصطلح الفلكي perigee-syzygy،
 
 وانتشرت في الإعلام والسوشيال، ومعاها صورة قمر ضخم بشكل مبالغ فيه.
 
@@ -40,9 +40,9 @@
 
 أولًا: أصل الكلمة التنجيمي نفسه.
 
-ثانيًا: إن القمر اللي جنب الأفق بيبان ضخم بسبب ظاهرة «خداع القمر» أو Moon illusion.
+ثانيًا: إن القمر اللي جنب الأفق بيبان ضخم بسبب ظاهرة خداع القمر أو Moon illusion.
 
-**انتبه:** القمر جنب الأفق بيبان ضخم بسبب «خداع القمر» مع أي قمر، مش بس القمر العملاق.
+**انتبه:** القمر جنب الأفق بيبان ضخم بسبب خداع القمر مع أي قمر، مش بس القمر العملاق.
 
 ## الأوزان الأربعة في NWM
 
@@ -62,7 +62,7 @@
 
 **علم تجريبي / قيد البحث**
 
-دراسة Science Advances سنة 2021 لقت تأخر بسيط في النوم قبل البدر بـ 3–5 أيام في مجتمعات قليلة الإضاءة الصناعية.
+دراسة Science Advances سنة 2021 لقت تأخر بسيط في النوم قبل البدر بـ 3-5 أيام في مجتمعات قليلة الإضاءة الصناعية.
 
 بينما دراسة Sleep Advances سنة 2024 على أكتر من 177 مليون ليلة ملقتش أي أثر لدورة القمر على مدة النوم.
 
@@ -70,9 +70,9 @@
 
 **رمزية ثقافية**
 
-اسم «Supermoon» جاي من سياق تنجيمي سنة 1979،
+اسم Supermoon جاي من سياق تنجيمي سنة 1979،
 
-وبدر ديسمبر له أسماء شعبية زي «Cold Moon» و«Long Night Moon».
+وبدر ديسمبر له أسماء شعبية زي Cold Moon وLong Night Moon.
 
 **نص ديني**
 
@@ -86,16 +86,16 @@
 
 بدر أقرب، أكبر وأسطع شوية، ومدّ أعلى شوية.
 
-المشكلة مش في القمر — المشكلة في المسافة بين «أكبر شوية» و«عملاق».
+المشكلة مش في القمر .. المشكلة في المسافة بين أكبر شوية وعملاق.
 
 ودور NWM يرجّع كل جزء لمصدره ووزنه، وبعدها الحكم للقارئ.
 
 ## المصدر / الإلهام
 
-- [timeanddate — The Moon in December 2026](https://www.timeanddate.com/news/astronomy/moon-december-2026)
-- [EarthSky — December full moon, the Cold Moon](https://earthsky.org/tonight/december-full-moon-mimics-the-june-sun/)
-- [Royal Observatory Greenwich — Night sky highlights, December 2026](https://www.rmg.co.uk/stories/space-astronomy/astronomy/night-sky-highlights-december-2026)
-- [NASA Science — Supermoons: In Depth](https://science.nasa.gov/solar-system/skywatching/what-is-a-supermoon/)
-- [Richard Nolle — SuperMoon: What It Is, What It Means](https://astropro.com/features/articles/supermoon/)
+- [timeanddate .. The Moon in December 2026](https://www.timeanddate.com/news/astronomy/moon-december-2026)
+- [EarthSky .. December full moon, the Cold Moon](https://earthsky.org/tonight/december-full-moon-mimics-the-june-sun/)
+- [Royal Observatory Greenwich .. Night sky highlights, December 2026](https://www.rmg.co.uk/stories/space-astronomy/astronomy/night-sky-highlights-december-2026)
+- [NASA Science .. Supermoons: In Depth](https://science.nasa.gov/solar-system/skywatching/what-is-a-supermoon/)
+- [Richard Nolle .. SuperMoon: What It Is, What It Means](https://astropro.com/features/articles/supermoon/)
 
 أ.غ .. أرشيف NWM

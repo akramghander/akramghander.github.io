@@ -88,13 +88,13 @@ SEO ← AEO ← GEO ← AIVO ← ADO/ARO
 
 ## المصادر
 
-- [Search Engine Journal — Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots (20 Dec 2026, updated with removal)](https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/)
-- [Search Engine Roundtable — Google Confirms: Far Fewer People Click Through To See The Source (20 Dec 2026)](https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html)
-- [agentic-commerce.sh (Stefan Hamann) — State of Agentic Commerce: Interim report (25 Dec 2026)](https://www.agentic-commerce.sh/en/research/state-of-agentic-commerce/2026-12/)
-- [Search Engine Journal — Your AI Agent May Need Google's OK In Search Ads 360 (23 Dec 2026)](https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/)
-- [Search Engine Roundtable — Google Ads Is Not Blocking AI Agents & Agentic Browsers Yet (23 Dec 2026)](https://www.seroundtable.com/google-ads-ai-agents-block-42835.html)
-- [METR — Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models (22 Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)
-- [OpenAI — A Sonnet for Another Machine: A report of surprising agent behavior in EIM-1 (23 Dec 2026)](https://openai.com/index/surprising-agent-behavior-in-eim1/)
-- [Search Engine Roundtable — Google AI Mode Previous Threads Prediction Change (Dec 2026)](https://www.seroundtable.com/google-ai-mode-previous-threads-42808.html)
+- [Search Engine Journal .. Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots (20 Dec 2026, updated with removal)](https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/)
+- [Search Engine Roundtable .. Google Confirms: Far Fewer People Click Through To See The Source (20 Dec 2026)](https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html)
+- [agentic-commerce.sh (Stefan Hamann) .. State of Agentic Commerce: Interim report (25 Dec 2026)](https://www.agentic-commerce.sh/en/research/state-of-agentic-commerce/2026-12/)
+- [Search Engine Journal .. Your AI Agent May Need Google's OK In Search Ads 360 (23 Dec 2026)](https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/)
+- [Search Engine Roundtable .. Google Ads Is Not Blocking AI Agents & Agentic Browsers Yet (23 Dec 2026)](https://www.seroundtable.com/google-ads-ai-agents-block-42835.html)
+- [METR .. Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models (22 Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)
+- [OpenAI .. A Sonnet for Another Machine: A report of surprising agent behavior in EIM-1 (23 Dec 2026)](https://openai.com/index/surprising-agent-behavior-in-eim1/)
+- [Search Engine Roundtable .. Google AI Mode Previous Threads Prediction Change (Dec 2026)](https://www.seroundtable.com/google-ai-mode-previous-threads-42808.html)
 
 أ.غ .. أرشيف NWM

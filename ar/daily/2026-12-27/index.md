@@ -7,7 +7,7 @@
 <!-- NL:IMG -->
 ![الشكل رقم 8 من تقرير Project Blue Book رقم 14، ويوزّع مشاهدات الأجسام المجهولة حسب درجة موثوقية المشاهدة، وتظهر فيه دائرتا Poor وExcellent](cover.jpg)
 
-_المصدر: U.S. Air Force (Project Blue Book Special Report No. 14) (عبر Wikimedia Commons) — ملكية عامة (U.S. Air Force) · مقصوصة_
+_المصدر: U.S. Air Force (Project Blue Book Special Report No. 14) (عبر Wikimedia Commons) .. ملكية عامة (U.S. Air Force) · مقصوصة_
 <!-- /NL:IMG -->
 
 **صفحة الشاهد**

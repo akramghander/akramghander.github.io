@@ -1279,6 +1279,9 @@ a.ref-link:hover, a.ref-link:focus-visible { color: #1D4ED8; text-decoration-col
 
 /* Ask Gemini: copy a prompt with the exact URL, then open Gemini. */
 .ask-gemini-row { margin: 0.7rem 0 1rem; }
+.ask-gemini-hero-wrap { margin-top: 0.9rem; }
+.ask-gemini-hero-wrap .ask-gemini-row { margin: 0; }
+.ask-gemini-after-hero { margin: 0.9rem 0 0; }
 .ask-gemini {
   display: inline-flex;
   align-items: center;

@@ -14,13 +14,13 @@
 
   function promptFor(url, kind) {
     if (AR) {
-      return kind === "video"
-        ? "لخّص هذا الفيديو وناقشه معي. الرابط: " + url
-        : "لخّص هذا المقال وناقشه معي. الرابط: " + url;
+      if (kind === "video") return "لخّص هذا الفيديو وناقشه معي. الرابط: " + url;
+      if (kind === "page") return "لخّص هذه الصفحة وناقشها معي. الرابط: " + url;
+      return "لخّص هذا المقال وناقشه معي. الرابط: " + url;
     }
-    return kind === "video"
-      ? "Please summarize this video and discuss it with me. URL: " + url
-      : "Please summarize this article and discuss it with me. URL: " + url;
+    if (kind === "video") return "Please summarize this video and discuss it with me. URL: " + url;
+    if (kind === "page") return "Please summarize this page and discuss it with me. URL: " + url;
+    return "Please summarize this article and discuss it with me. URL: " + url;
   }
 
   function copyText(text) {
@@ -117,7 +117,82 @@
     });
   }
 
+  /* Every other page (hubs, books, about, homepages...): one page-level button.
+     Homepages keep it quiet in the footer. Other pages get it right under the H1,
+     unless the H1 sits in a top hero block; then it goes just after that block so
+     the lines right under the H1 stay untouched. */
+  var FALLBACK_CSS = ".ask-gemini-row{margin:.7rem 0 1rem}" +
+    ".ask-gemini{display:inline-flex;align-items:center;gap:.4rem;margin:.45rem 0 0;padding:.38rem .8rem;border-radius:999px;border:1px solid #d8d2c4;background:#fffdf8;color:#0f4c5c;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;line-height:1.2}" +
+    ".ask-gemini:hover,.ask-gemini:focus-visible{border-color:#0f4c5c}" +
+    ".ask-gemini-icon{display:block;flex:none}" +
+    ".ask-gemini-hero-wrap{max-width:1120px;margin:0.9rem auto 0;padding:0 1.2rem;box-sizing:border-box}" +
+    ".ask-gemini-toast{position:fixed;inset-inline-start:50%;bottom:1.2rem;transform:translateX(-50%);z-index:80;background:#0f4c5c;color:#fff;padding:.55rem .95rem;border-radius:999px;font-size:.9rem}" +
+    "[dir=rtl] .ask-gemini-toast{transform:translateX(50%)}";
+  var HOME_CSS = ".site-footer .ask-gemini-row.ask-gemini-home{margin:.35rem 0 0}" +
+    ".site-footer .ask-gemini-home .ask-gemini{margin:0;padding:.26rem .68rem;font-size:.8rem;font-weight:600;background:transparent;color:#eef3f9;border-color:rgba(238,243,249,.38)}" +
+    ".site-footer .ask-gemini-home .ask-gemini:hover,.site-footer .ask-gemini-home .ask-gemini:focus-visible{border-color:#E3BE74;background:rgba(255,255,255,.06)}";
+
+  function addStyle(id, css) {
+    if (document.getElementById(id)) return;
+    var st = document.createElement("style");
+    st.id = id;
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function usesSiteCss() {
+    return !!document.querySelector('link[rel="stylesheet"][href*="/assets/css/site.css"]');
+  }
+
+  function isHome() {
+    var p = location.pathname.replace(/index\.html$/, "");
+    return p === "/" || p === "/ar" || p === "/ar/";
+  }
+
+  function enhancePage() {
+    if (document.querySelector(".ask-gemini-row")) return;
+    var article = document.querySelector("article.nl-article, article.sm22-page, .nl-article");
+    if (article && article.querySelector(".ask-gemini")) return;
+    if (!usesSiteCss()) addStyle("ask-gemini-fallback-style", FALLBACK_CSS);
+    var wrap = document.createElement("p");
+    wrap.className = "ask-gemini-row";
+    if (isHome()) {
+      var foot = document.querySelector("footer.site-footer .wrap");
+      if (!foot) return;
+      addStyle("ask-gemini-home-style", HOME_CSS);
+      wrap.className = "ask-gemini-row ask-gemini-home";
+      wrap.appendChild(makeButton(canonical(), "page"));
+      var small = foot.querySelector("small");
+      if (small) foot.insertBefore(wrap, small);
+      else foot.appendChild(wrap);
+      return;
+    }
+    var h1 = document.querySelector("main h1") || document.querySelector("h1");
+    if (!h1) return;
+    var inArticle = !!(article && article.contains(h1));
+    var hero = inArticle ? null : h1.closest("section.page-hero, section.hero, .hero-head");
+    if (hero && hero.parentNode) {
+      wrap.appendChild(makeButton(canonical(), "page"));
+      wrap.className = "ask-gemini-row ask-gemini-after-hero";
+      if (hero.classList.contains("hero-head")) {
+        if (hero.nextSibling) hero.parentNode.insertBefore(wrap, hero.nextSibling);
+        else hero.parentNode.appendChild(wrap);
+        return;
+      }
+      var inner = document.createElement("div");
+      inner.className = "wrap ask-gemini-hero-wrap";
+      inner.appendChild(wrap);
+      if (hero.nextSibling) hero.parentNode.insertBefore(inner, hero.nextSibling);
+      else hero.parentNode.appendChild(inner);
+      return;
+    }
+    wrap.appendChild(makeButton(canonical(), inArticle ? "article" : "page"));
+    if (h1.nextSibling) h1.parentNode.insertBefore(wrap, h1.nextSibling);
+    else h1.parentNode.appendChild(wrap);
+  }
+
   enhanceArticle();
   enhanceMediaLists();
   enhanceExplicit();
+  enhancePage();
 })();
