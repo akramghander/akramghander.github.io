@@ -36,7 +36,9 @@ Notes for agents:
 - [Anomaly Files in the Matrix](https://akramghander.com/anomaly-files/): Anomaly Files in the Matrix: an investigative archive of 42 source-traced cases.
 - [ملفات الخوارق في الماتريكس](https://akramghander.com/ar/anomaly-files/): ملفات الخوارق في الماتريكس: أرشيف تحقيقي لـ 42 حالة متتبعة المصدر.
 - [From the Matrix to Faith](https://akramghander.com/books/from-matrix-to-faith/): From the Matrix to Faith: the third book in the series.
+- [Sources for From the Matrix to Faith](https://akramghander.com/books/from-matrix-to-faith/q/): The source pages opened by the QR codes in From the Matrix to Faith.
 - [من الماتريكس للإيمان](https://akramghander.com/ar/books/from-matrix-to-faith/): من الماتريكس للإيمان: الكتاب الثالث في السلسلة.
+- [مصادر كتاب من الماتريكس إلى الإيمان](https://akramghander.com/ar/books/from-matrix-to-faith/q/): صفحات المصادر التي تفتحها رموز QR في كتاب من الماتريكس إلى الإيمان.
 
 ## Interview
 
