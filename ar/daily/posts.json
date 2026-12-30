@@ -385,5 +385,18 @@
       "وكلاء"
     ],
     "section": "tech"
+  },
+  {
+    "title": "هل جوجل سرّبت سيرفر MCP رسمي لأداة Search Console؟ .. المصدر: منشور Birkhoff على X وتعليق John Mueller من جوجل",
+    "date": "2026-12-30",
+    "slug": "2026-12-30",
+    "excerpt": "حسب John Mueller من جوجل، سيرفر MCP اللي لقاه مجتمع السيو لأداة Search Console مش رسمي لسه، والطريق المدعوم هو الـ API العادي.",
+    "tags": [
+      "NWM",
+      "صفحة الشاهد",
+      "بحث",
+      "MCP"
+    ],
+    "section": "tech"
   }
 ]
