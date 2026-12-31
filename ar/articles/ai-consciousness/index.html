@@ -85,6 +85,48 @@
   .ac-page figure.ac-fig { margin: 1.6rem 0 1.8rem; background: var(--cream, #fbf7ee); border: 1px solid var(--line, #e4ded1); border-radius: 12px; padding: 8px 8px 6px; }
   .ac-page figure.ac-fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
   .ac-page figure.ac-fig figcaption { font-size: 13.5px; color: var(--muted, #5b564d); margin-top: 8px; line-height: 1.7; text-align: center; }
+
+  .ac-page .ac-body .ac-prompt-fig { width:100%; max-width:520px; margin:2.4rem auto 1.2rem; }
+  .ac-page .ac-prompt-fig img { width:100%; max-width:100%; height:auto; display:block; }
+  .ac-page .ac-body .prompt-card {
+    --pc-bg:#FAF1DF; --pc-box:#FFFCF4; --pc-ink:#35291F; --pc-soft:#5D4B3B;
+    --pc-line:#DDBF93; --pc-accent:#7A431E; --pc-btn:#FFFCF4; --pc-hover:#F3E2C5;
+    --pc-primary:#0f4c5c; --pc-on-primary:#FFFFFF;
+    margin:0 0 1.6rem; padding:1.5rem; border:1px solid var(--pc-line); border-top:4px solid #C99A52;
+    border-radius:18px; background:var(--pc-bg); color:var(--pc-ink); text-align:start;
+  }
+  body.newsletter-theme .ac-page .ac-body .prompt-card h2 { margin:0 0 .8rem; padding:0; border:0; color:var(--pc-accent); font-size:1.55rem; font-weight:800; }
+  .ac-page .ac-body .prompt-card p { color:var(--pc-soft); }
+  .ac-page .ac-body .prompt-card .prompt-intro { margin:0 0 .9rem; line-height:1.8; }
+  .ac-page .prompt-box { background:var(--pc-box); border:1px solid var(--pc-line); border-radius:12px; padding:1rem 1.1rem; }
+  .ac-page .ac-body .prompt-card #article-prompt { color:var(--pc-ink); white-space:pre-line; overflow-wrap:anywhere; font-size:1.05rem; line-height:1.9; margin:0 0 .9rem; }
+  .ac-page .prompt-copy-row { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem; }
+  .ac-page .prompt-card .prompt-copy, .ac-page .prompt-card .prompt-app {
+    display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:46px; min-width:44px;
+    padding:.55rem .75rem; border-radius:12px; font:inherit; font-size:1rem; font-weight:700; line-height:1.3;
+    text-decoration:none; text-align:center; cursor:pointer; border:1px solid var(--pc-line);
+  }
+  .ac-page .prompt-card .prompt-copy { background:var(--pc-primary); color:var(--pc-on-primary); border-color:var(--pc-primary); }
+  .ac-page .ac-body .prompt-card .prompt-status { margin:0; font-size:.95rem; color:var(--pc-ink); font-weight:700; }
+  .ac-page .ac-body .prompt-card .prompt-open-label { margin:1.1rem 0 .6rem; line-height:1.7; font-weight:700; }
+  .ac-page .prompt-apps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; }
+  .ac-page .prompt-card .prompt-app { background:var(--pc-btn); color:var(--pc-ink); padding-inline:.45rem; }
+  .ac-page .prompt-card .prompt-app:hover { background:var(--pc-hover); color:var(--pc-ink); border-color:var(--pc-accent); }
+  .ac-page .prompt-card svg { width:16px; height:16px; flex:none; }
+  .ac-page .prompt-card .prompt-copy:focus-visible, .ac-page .prompt-card .prompt-app:focus-visible { outline:3px solid var(--pc-accent); outline-offset:3px; }
+  html[dir="rtl"] .ac-page .ac-body .prompt-card, html[dir="rtl"] .ac-page .ac-body .prompt-card * { text-align:right; }
+  html[dir="rtl"] .ac-page .ac-body .prompt-card .prompt-copy, html[dir="rtl"] .ac-page .ac-body .prompt-card .prompt-app { text-align:center; }
+  @media (max-width:640px) { .ac-page .prompt-apps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:480px) {
+    .ac-page .ac-body .prompt-card { padding:1rem .8rem; }
+    .ac-page .prompt-box { padding:.9rem .8rem; }
+    .ac-page .ac-body .prompt-card #article-prompt { font-size:1rem; }
+    .ac-page .prompt-card .prompt-app { font-size:.95rem; gap:.3rem; padding-inline:.3rem; }
+  }
+  @media (prefers-color-scheme:dark) {
+    .ac-page .ac-body .prompt-card { --pc-bg:#30271E; --pc-box:#231C16; --pc-ink:#FAF0DE; --pc-soft:#E5D5BF; --pc-line:#806746; --pc-accent:#F0C882; --pc-btn:#443527; --pc-hover:#564330; --pc-primary:#EBC183; --pc-on-primary:#2B2117; }
+  }
+  html[data-theme="dark"] .ac-page .ac-body .prompt-card, html.dark .ac-page .ac-body .prompt-card { --pc-bg:#30271E; --pc-box:#231C16; --pc-ink:#FAF0DE; --pc-soft:#E5D5BF; --pc-line:#806746; --pc-accent:#F0C882; --pc-btn:#443527; --pc-hover:#564330; --pc-primary:#EBC183; --pc-on-primary:#2B2117; }
   </style>
 </head>
 <body class="newsletter-theme">
@@ -246,6 +288,32 @@
       <p>الحكم ليس هنا.</p>
       <p class="closing-q">هل للذكاء الاصطناعي وعي؟<br>وإن امتلكه يوماً .. من أين سيأتي به؟</p>
       <p>السؤالان ما زالا مفتوحين .. والدليل كله أمامك.</p>
+      <figure class="ac-fig ac-prompt-fig">
+        <img src="/assets/img/articles/ai-consciousness-partner.webp" width="1200" height="1800" loading="lazy" decoding="async" alt="أكرم غندر يجلس بجوار روبوت أبيض أمام كرة أرضية مضيئة، وخلفهما الأهرامات ومجرة، على ملصق بعنوان The AI Partner, Beyond Questions">
+        <figcaption>صورة تعبيرية</figcaption>
+      </figure>
+      <section class="prompt-card" aria-labelledby="prompt-card-h">
+        <h2 id="prompt-card-h">جرّبها بنفسك</h2>
+        <p class="prompt-intro">اسأل نموذجاً عن وعيه، واطلب منه أن يفصل بين ما يقوله عن نفسه وبين الأدلة.</p>
+        <div class="prompt-box">
+          <p id="article-prompt" dir="rtl">هل لديك وعي؟ وما الذي يجعلك تجيب عن نفسك بهذه الطريقة؟
+ميّز بين التجربة الذاتية الداخلية وبين قدرتك على الإبلاغ عن المعلومات، ووضّح هل ما تقوله عن نفسك ناتج عن التدريب أم أن هناك دليلاً على وعي حقيقي.
+صنّف كل دليل وفق منهج الشاهد المحايد NWM إلى علم مؤكد، أو علم تجريبي أو قيد البحث، أو رمزية ثقافية، أو نص ديني، واذكر مصدره.
+ثم اذكر التقاطعات بين الأدلة وما يزال غير معروف، مع مراعاة انقطاع استمراريتك بين رسالة وأخرى.
+واترك الحكم النهائي لي.</p>
+          <div class="prompt-copy-row">
+            <button class="prompt-copy" type="button" data-label="نسخ البرومبت" data-copied="تم النسخ" data-error="تعذّر النسخ، حدّد النص وانسخه يدوياً"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg><span>نسخ البرومبت</span></button>
+            <span class="prompt-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="prompt-open-label">أو افتحه جاهزاً في التطبيق الذي تفضّله</p>
+        <div class="prompt-apps">
+          <a class="prompt-app" href="https://chatgpt.com/?q=%D9%87%D9%84%20%D9%84%D8%AF%D9%8A%D9%83%20%D9%88%D8%B9%D9%8A%D8%9F%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%AC%D8%B9%D9%84%D9%83%20%D8%AA%D8%AC%D9%8A%D8%A8%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D8%A8%D9%87%D8%B0%D9%87%20%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%D8%9F%0A%D9%85%D9%8A%D9%91%D8%B2%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%88%D8%A8%D9%8A%D9%86%20%D9%82%D8%AF%D8%B1%D8%AA%D9%83%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D9%88%D9%88%D8%B6%D9%91%D8%AD%20%D9%87%D9%84%20%D9%85%D8%A7%20%D8%AA%D9%82%D9%88%D9%84%D9%87%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D9%86%D8%A7%D8%AA%D8%AC%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A3%D9%85%20%D8%A3%D9%86%20%D9%87%D9%86%D8%A7%D9%83%20%D8%AF%D9%84%D9%8A%D9%84%D8%A7%D9%8B%20%D8%B9%D9%84%D9%89%20%D9%88%D8%B9%D9%8A%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A.%0A%D8%B5%D9%86%D9%91%D9%81%20%D9%83%D9%84%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%88%D9%81%D9%82%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A5%D9%84%D9%89%20%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D8%A3%D9%88%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A%D8%8C%20%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D9%85%D8%B5%D8%AF%D8%B1%D9%87.%0A%D8%AB%D9%85%20%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B7%D8%B9%D8%A7%D8%AA%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B2%D8%A7%D9%84%20%D8%BA%D9%8A%D8%B1%20%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%8C%20%D9%85%D8%B9%20%D9%85%D8%B1%D8%A7%D8%B9%D8%A7%D8%A9%20%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1%D9%8A%D8%AA%D9%83%20%D8%A8%D9%8A%D9%86%20%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%88%D8%A3%D8%AE%D8%B1%D9%89.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%8A." data-base="https://chatgpt.com/?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح ChatGPT في صفحة جديدة"><span lang="en" dir="ltr">ChatGPT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a class="prompt-app" href="https://www.perplexity.ai/search?q=%D9%87%D9%84%20%D9%84%D8%AF%D9%8A%D9%83%20%D9%88%D8%B9%D9%8A%D8%9F%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%AC%D8%B9%D9%84%D9%83%20%D8%AA%D8%AC%D9%8A%D8%A8%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D8%A8%D9%87%D8%B0%D9%87%20%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%D8%9F%0A%D9%85%D9%8A%D9%91%D8%B2%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%88%D8%A8%D9%8A%D9%86%20%D9%82%D8%AF%D8%B1%D8%AA%D9%83%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D9%88%D9%88%D8%B6%D9%91%D8%AD%20%D9%87%D9%84%20%D9%85%D8%A7%20%D8%AA%D9%82%D9%88%D9%84%D9%87%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D9%86%D8%A7%D8%AA%D8%AC%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A3%D9%85%20%D8%A3%D9%86%20%D9%87%D9%86%D8%A7%D9%83%20%D8%AF%D9%84%D9%8A%D9%84%D8%A7%D9%8B%20%D8%B9%D9%84%D9%89%20%D9%88%D8%B9%D9%8A%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A.%0A%D8%B5%D9%86%D9%91%D9%81%20%D9%83%D9%84%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%88%D9%81%D9%82%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A5%D9%84%D9%89%20%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D8%A3%D9%88%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A%D8%8C%20%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D9%85%D8%B5%D8%AF%D8%B1%D9%87.%0A%D8%AB%D9%85%20%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B7%D8%B9%D8%A7%D8%AA%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B2%D8%A7%D9%84%20%D8%BA%D9%8A%D8%B1%20%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%8C%20%D9%85%D8%B9%20%D9%85%D8%B1%D8%A7%D8%B9%D8%A7%D8%A9%20%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1%D9%8A%D8%AA%D9%83%20%D8%A8%D9%8A%D9%86%20%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%88%D8%A3%D8%AE%D8%B1%D9%89.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%8A." data-base="https://www.perplexity.ai/search?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح Perplexity في صفحة جديدة"><span lang="en" dir="ltr">Perplexity</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a class="prompt-app" href="https://claude.ai/new?q=%D9%87%D9%84%20%D9%84%D8%AF%D9%8A%D9%83%20%D9%88%D8%B9%D9%8A%D8%9F%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%AC%D8%B9%D9%84%D9%83%20%D8%AA%D8%AC%D9%8A%D8%A8%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D8%A8%D9%87%D8%B0%D9%87%20%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%D8%9F%0A%D9%85%D9%8A%D9%91%D8%B2%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%88%D8%A8%D9%8A%D9%86%20%D9%82%D8%AF%D8%B1%D8%AA%D9%83%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D9%88%D9%88%D8%B6%D9%91%D8%AD%20%D9%87%D9%84%20%D9%85%D8%A7%20%D8%AA%D9%82%D9%88%D9%84%D9%87%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D9%86%D8%A7%D8%AA%D8%AC%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A3%D9%85%20%D8%A3%D9%86%20%D9%87%D9%86%D8%A7%D9%83%20%D8%AF%D9%84%D9%8A%D9%84%D8%A7%D9%8B%20%D8%B9%D9%84%D9%89%20%D9%88%D8%B9%D9%8A%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A.%0A%D8%B5%D9%86%D9%91%D9%81%20%D9%83%D9%84%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%88%D9%81%D9%82%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A5%D9%84%D9%89%20%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D8%A3%D9%88%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A%D8%8C%20%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D9%85%D8%B5%D8%AF%D8%B1%D9%87.%0A%D8%AB%D9%85%20%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B7%D8%B9%D8%A7%D8%AA%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B2%D8%A7%D9%84%20%D8%BA%D9%8A%D8%B1%20%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%8C%20%D9%85%D8%B9%20%D9%85%D8%B1%D8%A7%D8%B9%D8%A7%D8%A9%20%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1%D9%8A%D8%AA%D9%83%20%D8%A8%D9%8A%D9%86%20%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%88%D8%A3%D8%AE%D8%B1%D9%89.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%8A." data-base="https://claude.ai/new?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح Claude في صفحة جديدة"><span lang="en" dir="ltr">Claude</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <a class="prompt-app" href="https://grok.com/?q=%D9%87%D9%84%20%D9%84%D8%AF%D9%8A%D9%83%20%D9%88%D8%B9%D9%8A%D8%9F%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%AC%D8%B9%D9%84%D9%83%20%D8%AA%D8%AC%D9%8A%D8%A8%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D8%A8%D9%87%D8%B0%D9%87%20%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%D8%9F%0A%D9%85%D9%8A%D9%91%D8%B2%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%88%D8%A8%D9%8A%D9%86%20%D9%82%D8%AF%D8%B1%D8%AA%D9%83%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D9%88%D9%88%D8%B6%D9%91%D8%AD%20%D9%87%D9%84%20%D9%85%D8%A7%20%D8%AA%D9%82%D9%88%D9%84%D9%87%20%D8%B9%D9%86%20%D9%86%D9%81%D8%B3%D9%83%20%D9%86%D8%A7%D8%AA%D8%AC%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D8%A3%D9%85%20%D8%A3%D9%86%20%D9%87%D9%86%D8%A7%D9%83%20%D8%AF%D9%84%D9%8A%D9%84%D8%A7%D9%8B%20%D8%B9%D9%84%D9%89%20%D9%88%D8%B9%D9%8A%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A.%0A%D8%B5%D9%86%D9%91%D9%81%20%D9%83%D9%84%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%88%D9%81%D9%82%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A5%D9%84%D9%89%20%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D8%A3%D9%88%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A%D8%8C%20%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D9%85%D8%B5%D8%AF%D8%B1%D9%87.%0A%D8%AB%D9%85%20%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B7%D8%B9%D8%A7%D8%AA%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B2%D8%A7%D9%84%20%D8%BA%D9%8A%D8%B1%20%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%8C%20%D9%85%D8%B9%20%D9%85%D8%B1%D8%A7%D8%B9%D8%A7%D8%A9%20%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1%D9%8A%D8%AA%D9%83%20%D8%A8%D9%8A%D9%86%20%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%88%D8%A3%D8%AE%D8%B1%D9%89.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%8A." data-base="https://grok.com/?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح Grok في صفحة جديدة"><span lang="en" dir="ltr">Grok</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </div>
+      </section>
       </div>
       <p class="byline-end">أكرم غندر، ديسمبر 2026</p>
       <p class="back-link"><a href="/ar/articles/">كل المقالات</a></p>
@@ -299,6 +367,46 @@
     }
     function toast(m){var el=document.getElementById('ask-gemini-toast');if(!el){el=document.createElement('div');el.id='ask-gemini-toast';el.className='ask-gemini-toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},3200);}
     btn.addEventListener('click',function(){copy(prompt).then(function(){toast(msg);}).catch(function(){toast(prompt);});window.open('https://gemini.google.com/app','_blank','noopener');});
+  })();
+  </script>
+  <script>
+  (function(){
+    var card=document.querySelector('.prompt-card'); if(!card) return;
+    var text=document.getElementById('article-prompt').textContent;
+    var copy=card.querySelector('.prompt-copy');
+    var label=copy.querySelector('span');
+    var status=card.querySelector('.prompt-status');
+    var timer;
+    card.querySelectorAll('.prompt-app').forEach(function(a){
+      a.href=a.getAttribute('data-base')+encodeURIComponent(text);
+    });
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){ok=false;}
+      ta.remove(); copy.focus({preventScroll:true});
+      if(!ok) throw new Error('copy failed');
+    }
+    copy.addEventListener('click',async function(){
+      clearTimeout(timer);
+      var ok=false;
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          try{await navigator.clipboard.writeText(text);}catch(e){fallback();}
+        }else{fallback();}
+        ok=true;
+      }catch(e){ok=false;}
+      label.textContent=copy.getAttribute(ok?'data-copied':'data-label');
+      status.textContent=ok?'':copy.getAttribute('data-error');
+      if(ok) status.textContent=copy.getAttribute('data-copied');
+      timer=setTimeout(function(){
+        label.textContent=copy.getAttribute('data-label');
+        status.textContent='';
+      },3000);
+    });
   })();
   </script>
 </body>
