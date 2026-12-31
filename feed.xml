@@ -6,8 +6,18 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Wed, 30 Dec 2026 12:23:46 +0200</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:17:56 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل صور ناسا أثبتت وجود أهرامات على المريخ؟ .. المصدر: صورة Viking 1 من سنة 1976 وتفسيرات ناسا اللاحقة</title>
+      <link>https://akramghander.com/ar/daily/2026-12-31/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2026-12-31/</guid>
+      <pubDate>Thu, 31 Dec 2026 12:17:56 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>شاهد محايد</category>
+      <description>مقاطع من بودكاست Joe Rogan أعادت الكلام عن أهرامات على المريخ، بينما فسّرت ناسا تشكيلات مشابهة في Cydonia بأنها تلال نحتتها الرياح والتعرية.</description>
+    </item>
     <item>
       <title>هل جوجل سرّبت سيرفر MCP رسمي لأداة Search Console؟ .. المصدر: منشور Birkhoff على X وتعليق John Mueller من جوجل</title>
       <link>https://akramghander.com/ar/daily/2026-12-30/</link>
