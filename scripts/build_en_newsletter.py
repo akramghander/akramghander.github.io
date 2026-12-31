@@ -269,14 +269,14 @@ def witness_html(body: str) -> str | None:
     labels = [
         ("What spread", "What spread"),
         ("Origin", "Origin"),
-        ("Where it grew", "Where it grew? (amplification)"),
+        ("Where it grew", "Where it grew? .. Amplification"),
         ("What was left out", "What was left out?"),
         ("Claim type", "Claim type"),
     ]
     if "**What spread" not in body and "**Origin" not in body:
         return None
     rows = []
-    pattern = r"\*\*(What spread|Origin|Where it grew(?: \(amplification\))?|What was left out|Claim type):?\*\*:?\s*"
+    pattern = r"\*\*(What spread|Origin|Where it grew(?: \(amplification\)|\? \.\. Amplification)?|What was left out|Claim type):?\*\*:?\s*"
     parts = re.split(pattern, body)
     # parts[0] is preamble
     preamble = parts[0].strip()
@@ -304,7 +304,7 @@ def witness_html(body: str) -> str | None:
     for lab, txt in collected:
         display = lab
         if lab.startswith("Where it grew"):
-            display = "Where it grew (amplification)"
+            display = "Where it grew? .. Amplification"
         elif lab.startswith("What was left"):
             display = "What was left out"
         elif lab == "What spread":
