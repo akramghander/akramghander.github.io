@@ -298,8 +298,8 @@ def page_shell(*, lang: str, pair: str | None, path: str, title: str, descriptio
         )
     # Home pages only: quiet founder mention on the footer B.Top link (NWM stays the hero focus).
     if path in ("/", "/ar/"):
-        btop_label = ("مؤسس B.Top .. خدمات متكاملة للبيزنس أونلاين" if lang == "ar"
-                      else "Founder of B.Top, integrated online-business services")
+        btop_label = ("شريك مؤسس في B.Top .. خدمات متكاملة للبيزنس أونلاين" if lang == "ar"
+                      else "Co-Founder of B.Top, integrated online-business services")
     else:
         btop_label = "B.Top"
     btop_footer = (f'        <a href="{BTOP}" target="_blank" rel="noopener noreferrer">{esc(btop_label)}</a>\n'
