@@ -9,6 +9,8 @@ Notes for agents:
 - Research papers are Zenodo preprints. Concept DOIs resolve to the latest version.
 - Official profiles are listed on the links page.
 - He is Co-Founder of B.Top.
+- He is Assistant Editor-in-Chief, [Misr Al-Hadath](https://misralhadath.com/) channel and website.
+<!-- Official Misr Al-Hadath website. This link goes live once misralhadath.com resolves. -->
 
 ## About
 
