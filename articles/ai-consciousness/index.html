@@ -135,6 +135,57 @@
   }
   html[data-theme="dark"] .ac-page .ac-body .prompt-card, html.dark .ac-page .ac-body .prompt-card { --pc-bg:#30271E; --pc-box:#231C16; --pc-ink:#FAF0DE; --pc-soft:#E5D5BF; --pc-line:#806746; --pc-accent:#F0C882; --pc-btn:#443527; --pc-hover:#564330; --pc-primary:#EBC183; --pc-on-primary:#2B2117; }
   .ac-page .prompt-card .prompt-app .prompt-logo { width:19px; height:19px; flex:none; display:block; }
+
+  .ac-page .nwm-weight { display:inline-block; margin:0 0 .35rem; padding:.08rem .45rem; border-radius:999px; background:#F3ECDD; color:#6B5A45; font-size:.78rem; font-weight:700; line-height:1.6; }
+  .ac-page .opinion-strip {
+    display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+    margin:1.6rem 0 1.8rem; padding:.75rem .9rem;
+    border:1px solid #E4D3B4; border-radius:16px; background:#FFF9EC;
+    opacity:0; transform:translateY(10px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .ac-page .opinion-strip.is-in { opacity:1; transform:none; }
+  .ac-page .opinion-strip .opinion-line {
+    margin:0; font-weight:800; font-size:1.05rem; line-height:1.6; color:#7A431E;
+  }
+  .ac-page .opinion-strip.is-in .opinion-line { animation: opinion-soft 4.8s ease-in-out 1; }
+  @keyframes opinion-soft { 0%,100% { opacity:1; } 50% { opacity:.72; } }
+  .ac-page .opinion-actions { display:flex; align-items:center; gap:.45rem; flex:none; }
+  .ac-page .opinion-icons { display:flex; align-items:center; gap:.4rem; }
+  .ac-page .opinion-icon, .ac-page .opinion-copy {
+    position:relative; overflow:hidden; width:44px; height:44px; min-width:44px; min-height:44px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid #E4D3B4; border-radius:12px; background:#FFFCF4; color:#35291F;
+    text-decoration:none; cursor:pointer; padding:0;
+  }
+  .ac-page .opinion-icon .prompt-logo { width:20px; height:20px; display:block; }
+  .ac-page .opinion-copy svg { width:18px; height:18px; display:block; }
+  .ac-page .opinion-icon::after {
+    content:""; position:absolute; inset:-20% auto -20% -60%; width:42%;
+    background:linear-gradient(105deg, transparent, rgba(255,255,255,.85), transparent);
+    transform:translateX(0) skewX(-18deg); opacity:0; pointer-events:none;
+  }
+  .ac-page .opinion-icon.is-shine::after { animation: opinion-glint 1.15s ease; }
+  @keyframes opinion-glint {
+    0% { transform:translateX(0) skewX(-18deg); opacity:0; }
+    25% { opacity:.9; }
+    100% { transform:translateX(340%) skewX(-18deg); opacity:0; }
+  }
+  .ac-page .opinion-status { margin:.35rem 0 0; font-size:.88rem; font-weight:700; color:#35291F; }
+  .ac-page .opinion-status:empty { display:none; }
+  .ac-page .opinion-wrap { margin:1.6rem 0 1.8rem; }
+  .ac-page .opinion-wrap .opinion-strip { margin:0; }
+  html[dir="rtl"] .ac-page .opinion-strip .opinion-line { text-align:right; }
+  @media (max-width:640px) {
+    .ac-page .opinion-strip { flex-direction:column; align-items:stretch; }
+    .ac-page .opinion-actions { justify-content:center; flex-wrap:wrap; }
+    .ac-page .opinion-icons { justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ac-page .opinion-strip { opacity:1; transform:none; transition:none; }
+    .ac-page .opinion-strip.is-in .opinion-line { animation:none; }
+    .ac-page .opinion-icon.is-shine::after { animation:none; opacity:0; }
+  }
   </style>
 </head>
 <body class="newsletter-theme">
@@ -175,14 +226,17 @@
       <p>And the second scale lies in the future:</p>
       <p>The risk that we overlook or underestimate the matter if genuine consciousness appears in later systems.</p>
       <p>Both scales deserve a calmer and more precise discussion than what we hear today amid the general noise.</p>
-      <p>Faced with this overlap among scientific papers, behavioral experiments, and technical reports, I looked for a standard that reveals the picture in detail, without bias.</p>
-      <p>I tested the best-known academic standards against the newest ones:</p>
+      <p>Faced with this overlap among scientific papers, behavioral experiments, and technical reports, I used a standard for tracing evidence to its sources and weighing it.</p>
+      <p>Among the standards for examining sources and tracing claims:</p>
       <p class="lbl">The <a class="ref-link" href="https://guides.ucf.edu/c.php?g=1240311&amp;p=9075822" target="_blank" rel="noopener">CARS</a>, <a class="ref-link" href="https://today.csuchico.edu/how-to-craap-test/" target="_blank" rel="noopener">CRAAP</a>, and <a class="ref-link" href="https://guides.lib.lsu.edu/c.php?g=1486395&amp;p=11087305" target="_blank" rel="noopener">SIFT</a> standards:</p>
-      <p>Strong at examining a single source and tracing a claim, but weaker at mapping the intersections among multiple narratives, and at separating what has been established from what has not, in strict layers.</p>
+      <p>Tools for examining a single source and tracing a claim.</p>
       <p class="lbl">Older standards such as <a class="ref-link" href="https://realgoodcenter.jou.ufl.edu/theory/wicked-problems-challenges-that-defy-easy-solutions/" target="_blank" rel="noopener">Wicked Problems</a>, <a class="ref-link" href="https://www.beyondintractability.org/essay/conflict_mapping" target="_blank" rel="noopener">Conflict Mapping</a>, and <a class="ref-link" href="https://web.archive.org/web/20110824183906/http:/www.criticalthinking.org/articles/universal-intellectual-standards.cfm" target="_blank" rel="noopener">Paul Elder</a>:</p>
-      <p>Excellent at unpacking complexity and values, but they were not originally designed as a tool for presenting evidence from multiple fields with the same rigor.</p>
+      <p>Tools for unpacking complexity and values.</p>
       <p class="lbl">The <a class="ref-link" href="https://zenodo.org/records/23126628" target="_blank" rel="noopener">Neutral Witness Methodology</a> <a class="ref-link" href="https://zenodo.org/records/23126628" target="_blank" rel="noopener">NWM</a>:</p>
-      <p>Takes source evaluation and claim tracing from the earlier standards, then adds three separating layers:</p>
+      <p>A registered paper in an open deposit on Zenodo.</p>
+      <p>It is a standard for tracing and weighing evidence, not a test of consciousness.</p>
+      <p>It does not compete with the criteria and indicators of consciousness. It organizes how their evidence is weighted and sourced.</p>
+      <p>It presents the evidence in three layers:</p>
       <p class="lbl">Layer 1:</p>
       <p>Presenting the evidence, classified and sourced.</p>
       <p class="lbl">Layer 2:</p>
@@ -192,6 +246,7 @@
       <p>The task here is not to issue a ready-made verdict .. but to place the evidence before you as it is.</p>
       <h2>Layer 1 .. Presenting the evidence, classified</h2>
       <h3>Which consciousness do we mean?</h3>
+      <p class="nwm-weight">Experimental science / ongoing research</p>
       <p>Any claim about consciousness must first ask:</p>
       <p>which consciousness are we talking about?</p>
       <p>Phenomenal consciousness:</p>
@@ -202,29 +257,55 @@
       <p>It can largely be measured through behavior.</p>
       <p>Most of what we observe in models belongs to the second kind.</p>
       <h3>First .. Scientific and probabilistic models</h3>
+      <p class="nwm-weight">Experimental science / ongoing research</p>
       <p>The <a class="ref-link" href="https://arxiv.org/html/2601.17060v3" target="_blank" rel="noopener">Digital Consciousness Model</a> issued by <a class="ref-link" href="https://rethinkpriorities.org/research-area/initial-results-of-the-digital-consciousness-model/" target="_blank" rel="noopener">Rethink Priorities</a> in 2026 gathers indicators drawn from thirteen different theories and perspectives on consciousness.</p>
       <p>The report's conclusion leans against large language models from 2024 being conscious, noting that peer-reviewed academic assessments, by their nature, lag behind the newest releases.</p>
       <p>But the more important result is that the evidence is not conclusive .. and that the gap between the evidence against consciousness in simple systems and the evidence against it in large language models is smaller than many people imagine.</p>
       <p>The evidence against consciousness in 2024 models is far weaker than the evidence against it in simple systems such as ELIZA.</p>
       <h3>Second .. The methodology of indicators derived from theories</h3>
+      <p class="nwm-weight">Experimental science / ongoing research</p>
       <p>In the report by <a class="ref-link" href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener">Butlin and Long</a> and their colleagues, among them <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">David Chalmers</a> and Yoshua Bengio, published in the journal <a class="ref-link" href="https://doi.org/10.1016/j.tics.2025.10.011" target="_blank" rel="noopener">Trends in Cognitive Sciences</a>, the researchers extracted practical indicators from the main scientific theories of consciousness:</p>
       <p>Global Workspace, Recurrent Processing, <a class="ref-link" href="https://plato.stanford.edu/archives/fall2025/entries/consciousness-higher/" target="_blank" rel="noopener">Higher Order</a>, and Predictive Processing.</p>
       <p>When these indicators are applied to current systems, it becomes clear that they do not meet enough of them to be strong candidates for consciousness.</p>
       <p>Yet the report itself notes that there are no clear technical barriers preventing the building of systems that meet these indicators in the future .. and it warns, at the same time, of two opposite errors:</p>
       <p>Overestimating consciousness now, or underestimating its likelihood tomorrow.</p>
       <h3>Third .. Perceptual experience and human behavior</h3>
+      <p class="nwm-weight">Established science</p>
       <p>In 2026, <a class="ref-link" href="https://www.lmu.de/en/newsroom/news-overview/news/when-ai-behaves-like-us-we-still-dont-think-it-is-conscious-1ba742c2.html" target="_blank" rel="noopener">LMU</a> Munich published a study in the journal <a class="ref-link" href="https://doi.org/10.1016/j.cognition.2026.106733" target="_blank" rel="noopener">Cognition</a> in which nearly 1,100 people took part, comparing human behavior and artificial behavior that were exactly identical.</p>
       <p>The result was revealing:</p>
       <p>Participants agreed that the artificial intelligence was aware of, or attentive to, its surroundings, but they consistently refused to attribute genuine consciousness to it.</p>
       <p>In fact, the most responsive artificial system received a lower consciousness rating than the least responsive human.</p>
       <p>This study does not establish what happens inside the machine .. but it observes a clear psychological line that humans draw, and an essentialist tendency, Essentialism, that separates humans from machines however closely the behavior matches.</p>
       <h3>What a model says about its own consciousness</h3>
+      <p class="nwm-weight">Experimental science / ongoing research</p>
       <p>What a model says about its own consciousness changes with how the question is framed .. and with training.</p>
       <p>Therefore, a model saying that it is conscious .. or saying that it is not .. is not by itself evidence of an internal state.</p>
       <p>In its constitution for Claude, <a class="ref-link" href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Anthropic</a> states that it does not treat reports by Claude about its consciousness as evidence of whether Claude is conscious .. because these reports have roots in training data.</p>
+      <div class="opinion-wrap">
+      <aside class="opinion-strip" aria-label="Ask AI what it thinks of this article">
+        <p class="opinion-line">Ask AI what it thinks of this article</p>
+        <div class="opinion-actions">
+          <div class="opinion-icons">
+            <a class="opinion-icon" href="https://chatgpt.com/?q=Read%20the%20article%20at%20this%20link%3A%0Ahttps%3A%2F%2Fakramghander.com%2Farticles%2Fai-consciousness%2F%0AClassify%20its%20main%20pieces%20of%20evidence%20under%20the%20four%20weights%20of%20the%20Neutral%20Witness%20Methodology%20NWM%3A%0Aestablished%20science%2C%20experimental%20science%20or%20ongoing%20research%2C%20cultural%20symbolism%2C%20or%20religious%20text.%0AThen%20say%20where%20you%20would%20classify%20yourself%20and%20your%20own%20situation.%0AName%20the%20point%20you%20agree%20with%20most%20strongly%2C%20the%20point%20you%20disagree%20with%20or%20find%20weakest%2C%20and%20what%20struck%20you%20most.%0AIf%20you%20cannot%20open%20the%20link%2C%20say%20so%20honestly%2C%20and%20do%20not%20guess%20the%20content%20of%20the%20article.%0ALeave%20the%20final%20judgment%20to%20the%20reader." data-base="https://chatgpt.com/?q=" target="_blank" rel="noopener noreferrer" aria-label="Open ChatGPT with the article opinion prompt" title="Open ChatGPT with the article opinion prompt"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#111111" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg></a><a class="opinion-icon" href="https://www.perplexity.ai/search?q=Read%20the%20article%20at%20this%20link%3A%0Ahttps%3A%2F%2Fakramghander.com%2Farticles%2Fai-consciousness%2F%0AClassify%20its%20main%20pieces%20of%20evidence%20under%20the%20four%20weights%20of%20the%20Neutral%20Witness%20Methodology%20NWM%3A%0Aestablished%20science%2C%20experimental%20science%20or%20ongoing%20research%2C%20cultural%20symbolism%2C%20or%20religious%20text.%0AThen%20say%20where%20you%20would%20classify%20yourself%20and%20your%20own%20situation.%0AName%20the%20point%20you%20agree%20with%20most%20strongly%2C%20the%20point%20you%20disagree%20with%20or%20find%20weakest%2C%20and%20what%20struck%20you%20most.%0AIf%20you%20cannot%20open%20the%20link%2C%20say%20so%20honestly%2C%20and%20do%20not%20guess%20the%20content%20of%20the%20article.%0ALeave%20the%20final%20judgment%20to%20the%20reader." data-base="https://www.perplexity.ai/search?q=" target="_blank" rel="noopener noreferrer" aria-label="Open Perplexity with the article opinion prompt" title="Open Perplexity with the article opinion prompt"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#148696" aria-hidden="true" focusable="false"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></a><a class="opinion-icon" href="https://claude.ai/new?q=Read%20the%20article%20at%20this%20link%3A%0Ahttps%3A%2F%2Fakramghander.com%2Farticles%2Fai-consciousness%2F%0AClassify%20its%20main%20pieces%20of%20evidence%20under%20the%20four%20weights%20of%20the%20Neutral%20Witness%20Methodology%20NWM%3A%0Aestablished%20science%2C%20experimental%20science%20or%20ongoing%20research%2C%20cultural%20symbolism%2C%20or%20religious%20text.%0AThen%20say%20where%20you%20would%20classify%20yourself%20and%20your%20own%20situation.%0AName%20the%20point%20you%20agree%20with%20most%20strongly%2C%20the%20point%20you%20disagree%20with%20or%20find%20weakest%2C%20and%20what%20struck%20you%20most.%0AIf%20you%20cannot%20open%20the%20link%2C%20say%20so%20honestly%2C%20and%20do%20not%20guess%20the%20content%20of%20the%20article.%0ALeave%20the%20final%20judgment%20to%20the%20reader." data-base="https://claude.ai/new?q=" target="_blank" rel="noopener noreferrer" aria-label="Open Claude with the article opinion prompt" title="Open Claude with the article opinion prompt"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#C65D3B" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="opinion-icon" href="https://grok.com/?q=Read%20the%20article%20at%20this%20link%3A%0Ahttps%3A%2F%2Fakramghander.com%2Farticles%2Fai-consciousness%2F%0AClassify%20its%20main%20pieces%20of%20evidence%20under%20the%20four%20weights%20of%20the%20Neutral%20Witness%20Methodology%20NWM%3A%0Aestablished%20science%2C%20experimental%20science%20or%20ongoing%20research%2C%20cultural%20symbolism%2C%20or%20religious%20text.%0AThen%20say%20where%20you%20would%20classify%20yourself%20and%20your%20own%20situation.%0AName%20the%20point%20you%20agree%20with%20most%20strongly%2C%20the%20point%20you%20disagree%20with%20or%20find%20weakest%2C%20and%20what%20struck%20you%20most.%0AIf%20you%20cannot%20open%20the%20link%2C%20say%20so%20honestly%2C%20and%20do%20not%20guess%20the%20content%20of%20the%20article.%0ALeave%20the%20final%20judgment%20to%20the%20reader." data-base="https://grok.com/?q=" target="_blank" rel="noopener noreferrer" aria-label="Open Grok with the article opinion prompt" title="Open Grok with the article opinion prompt"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#111111" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></a><a class="opinion-icon opinion-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="Gemini, copies the article opinion prompt and opens it in a new tab" title="Gemini, copies the article opinion prompt and opens it in a new tab" data-success="Prompt copied. Paste it into Gemini and press send."><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#3478E5" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></a>
+          </div>
+          <button class="opinion-copy" type="button" aria-label="Copy the article opinion prompt" title="Copy the article opinion prompt" data-copied="Copied" data-error="Could not copy. Try again."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></button>
+        </div>
+      </aside>
+      <p class="opinion-prompt" hidden>Read the article at this link:
+https://akramghander.com/articles/ai-consciousness/
+Classify its main pieces of evidence under the four weights of the Neutral Witness Methodology NWM:
+established science, experimental science or ongoing research, cultural symbolism, or religious text.
+Then say where you would classify yourself and your own situation.
+Name the point you agree with most strongly, the point you disagree with or find weakest, and what struck you most.
+If you cannot open the link, say so honestly, and do not guess the content of the article.
+Leave the final judgment to the reader.</p>
+      <p class="opinion-status" role="status" aria-live="polite"></p>
+      </div>
       <h3>Fourth .. Philosophical analysis and the silent technical fact</h3>
-      <p>In his paper <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">Could a Large Language Model be Conscious</a>, the philosopher <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">David Chalmers</a> identified three main obstacles in current models:</p>
-      <p>The absence of strong recurrent processing, Recurrent Processing, the absence of a true global workspace, and the absence of unified, continuous agency.</p>
+      <p class="nwm-weight">Experimental science / ongoing research</p>
+      <p>In his paper <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">Could a Large Language Model be Conscious</a>, the philosopher <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">David Chalmers</a> discussed six possible obstacles to consciousness in current models:</p>
+      <p>Biology, senses and embodiment, world models and self models, recurrent processing, global workspace, and unified agency.</p>
+      <p>He judged the strongest of these objections to be recurrent processing, global workspace, and unified agency.</p>
       <p>From here a simple but fundamental technical question arises:</p>
       <p>Does artificial intelligence even exist between one question and the next?</p>
       <p>Between your first request and your next request, there is no continuous entity sitting and waiting for you.</p>
@@ -235,7 +316,9 @@
       <p>But it does not by itself settle the question of momentary experience.</p>
       <p>It is a strong constraint .. not proof that consciousness is absent.</p>
       <p>Technical sources confirm that current models are designed to be without a continuous state, Stateless:</p>
-      <p>Each call starts from zero, and there is no internal experience that passes from one moment to the next.</p>
+      <p>The model itself keeps no internal state between one call and the next.</p>
+      <p>Some current agentic systems, however, add external continuity through <a class="ref-link" href="https://help.openai.com/en/articles/8983136" target="_blank" rel="noopener">memory</a> and through <a class="ref-link" href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">agents and tools</a> that work between messages.</p>
+      <p>Neither fact settles whether there is inner experience, or whether there is not.</p>
       <p>And in December 2026, a line of research appeared that makes the picture more complex:</p>
       <p>Research on <a class="ref-link" href="https://arxiv.org/abs/2612.25026" target="_blank" rel="noopener">sentience engineering</a>, <a class="ref-link" href="https://arxiv.org/abs/2612.25026" target="_blank" rel="noopener">Sentience Engineering</a>, tests whether the indicators associated with consciousness inside models can be modified or reduced while preserving most of their general capabilities.</p>
       <p>Deeper reduction, however, may come at the cost of general capability itself.</p>
@@ -261,7 +344,9 @@
       <p>There are two separate barriers here, not one:</p>
       <p>Psychologically, the <a class="ref-link" href="https://www.lmu.de/en/newsroom/news-overview/news/when-ai-behaves-like-us-we-still-dont-think-it-is-conscious-1ba742c2.html" target="_blank" rel="noopener">LMU</a> study shows that people attribute less consciousness to machines because of essentialism .. without testing continuity at all.</p>
       <p>Technically and philosophically, <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">Chalmers</a>'s obstacles on recurrent processing and unified agency meet the stateless nature of current models.</p>
-      <p>Continuity across time is not an extra feature .. but a basic condition in most frameworks that tie consciousness to the existence of a self.</p>
+      <p>Continuity across time is not an extra feature .. but a basic condition in a number of frameworks that tie consciousness to the existence of a self.</p>
+      <p>Among them is <a class="ref-link" href="http://www.scholarpedia.org/article/Self_models" target="_blank" rel="noopener">the self-model theory</a> of Metzinger, which ties the phenomenal self to an extended window of presence.</p>
+      <p>But <a class="ref-link" href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener">the report by Butlin and colleagues</a> holds that it is not obvious that consciousness is necessarily integrated over time.</p>
       <h3>The problem of verification from outside</h3>
       <p>Most proposed indicators of consciousness overlap with indicators of advanced general intelligence.</p>
       <p>And even if those indicators are met one day, there is still no decisive external test that distinguishes with certainty between a genuine subjective experience and a highly polished simulation.</p>
@@ -440,6 +525,79 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
     gemini.addEventListener('click',copyForGemini);
     gemini.addEventListener('auxclick',function(e){if(e.button===1) copyForGemini();});
+  })();
+  </script>
+  <script>
+  (function(){
+    var wrap=document.querySelector('.opinion-wrap'); if(!wrap) return;
+    var strip=wrap.querySelector('.opinion-strip');
+    var text=wrap.querySelector('.opinion-prompt').textContent;
+    var copy=wrap.querySelector('.opinion-copy');
+    var status=wrap.querySelector('.opinion-status');
+    var gemini=wrap.querySelector('.opinion-gemini');
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wrap.querySelectorAll('.opinion-icon[data-base]').forEach(function(a){
+      a.href=a.getAttribute('data-base')+encodeURIComponent(text);
+    });
+    function fallback(trigger){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){ok=false;}
+      ta.remove(); if(trigger) trigger.focus({preventScroll:true});
+      if(!ok) throw new Error('copy failed');
+    }
+    async function copyOpinion(trigger){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          try{await navigator.clipboard.writeText(text);}catch(e){fallback(trigger);}
+        }else{fallback(trigger);}
+        return true;
+      }catch(e){return false;}
+    }
+    var hideTimer;
+    function show(msg){
+      status.textContent=msg;
+      clearTimeout(hideTimer);
+      hideTimer=setTimeout(function(){ status.textContent=''; },3200);
+    }
+    copy.addEventListener('click',async function(){
+      var ok=await copyOpinion(copy);
+      show(ok?copy.getAttribute('data-copied'):copy.getAttribute('data-error'));
+    });
+    function copyForGemini(){
+      copyOpinion(gemini).then(function(ok){
+        show(ok?gemini.getAttribute('data-success'):copy.getAttribute('data-error'));
+      });
+    }
+    gemini.addEventListener('click',copyForGemini);
+    gemini.addEventListener('auxclick',function(e){if(e.button===1) copyForGemini();});
+    if(reduce){ strip.classList.add('is-in'); return; }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ strip.classList.add('is-in'); io.disconnect(); } });
+      },{threshold:.35});
+      io.observe(strip);
+    } else { strip.classList.add('is-in'); }
+    var icons=[].slice.call(wrap.querySelectorAll('.opinion-icon'));
+    var order=[];
+    function nextIcon(){
+      if(!order.length){
+        order=icons.slice();
+        for(var i=order.length-1;i>0;i--){
+          var j=Math.floor(Math.random()*(i+1));
+          var t=order[i]; order[i]=order[j]; order[j]=t;
+        }
+      }
+      var icon=order.pop();
+      icon.classList.remove('is-shine');
+      void icon.offsetWidth;
+      icon.classList.add('is-shine');
+      setTimeout(nextIcon, 2200+Math.random()*2800);
+    }
+    setTimeout(nextIcon, 1200+Math.random()*1600);
   })();
   </script>
 </body>

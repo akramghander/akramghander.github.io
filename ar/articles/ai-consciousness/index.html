@@ -135,6 +135,57 @@
   }
   html[data-theme="dark"] .ac-page .ac-body .prompt-card, html.dark .ac-page .ac-body .prompt-card { --pc-bg:#30271E; --pc-box:#231C16; --pc-ink:#FAF0DE; --pc-soft:#E5D5BF; --pc-line:#806746; --pc-accent:#F0C882; --pc-btn:#443527; --pc-hover:#564330; --pc-primary:#EBC183; --pc-on-primary:#2B2117; }
   .ac-page .prompt-card .prompt-app .prompt-logo { width:19px; height:19px; flex:none; display:block; }
+
+  .ac-page .nwm-weight { display:inline-block; margin:0 0 .35rem; padding:.08rem .45rem; border-radius:999px; background:#F3ECDD; color:#6B5A45; font-size:.78rem; font-weight:700; line-height:1.6; }
+  .ac-page .opinion-strip {
+    display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+    margin:1.6rem 0 1.8rem; padding:.75rem .9rem;
+    border:1px solid #E4D3B4; border-radius:16px; background:#FFF9EC;
+    opacity:0; transform:translateY(10px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .ac-page .opinion-strip.is-in { opacity:1; transform:none; }
+  .ac-page .opinion-strip .opinion-line {
+    margin:0; font-weight:800; font-size:1.05rem; line-height:1.6; color:#7A431E;
+  }
+  .ac-page .opinion-strip.is-in .opinion-line { animation: opinion-soft 4.8s ease-in-out 1; }
+  @keyframes opinion-soft { 0%,100% { opacity:1; } 50% { opacity:.72; } }
+  .ac-page .opinion-actions { display:flex; align-items:center; gap:.45rem; flex:none; }
+  .ac-page .opinion-icons { display:flex; align-items:center; gap:.4rem; }
+  .ac-page .opinion-icon, .ac-page .opinion-copy {
+    position:relative; overflow:hidden; width:44px; height:44px; min-width:44px; min-height:44px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid #E4D3B4; border-radius:12px; background:#FFFCF4; color:#35291F;
+    text-decoration:none; cursor:pointer; padding:0;
+  }
+  .ac-page .opinion-icon .prompt-logo { width:20px; height:20px; display:block; }
+  .ac-page .opinion-copy svg { width:18px; height:18px; display:block; }
+  .ac-page .opinion-icon::after {
+    content:""; position:absolute; inset:-20% auto -20% -60%; width:42%;
+    background:linear-gradient(105deg, transparent, rgba(255,255,255,.85), transparent);
+    transform:translateX(0) skewX(-18deg); opacity:0; pointer-events:none;
+  }
+  .ac-page .opinion-icon.is-shine::after { animation: opinion-glint 1.15s ease; }
+  @keyframes opinion-glint {
+    0% { transform:translateX(0) skewX(-18deg); opacity:0; }
+    25% { opacity:.9; }
+    100% { transform:translateX(340%) skewX(-18deg); opacity:0; }
+  }
+  .ac-page .opinion-status { margin:.35rem 0 0; font-size:.88rem; font-weight:700; color:#35291F; }
+  .ac-page .opinion-status:empty { display:none; }
+  .ac-page .opinion-wrap { margin:1.6rem 0 1.8rem; }
+  .ac-page .opinion-wrap .opinion-strip { margin:0; }
+  html[dir="rtl"] .ac-page .opinion-strip .opinion-line { text-align:right; }
+  @media (max-width:640px) {
+    .ac-page .opinion-strip { flex-direction:column; align-items:stretch; }
+    .ac-page .opinion-actions { justify-content:center; flex-wrap:wrap; }
+    .ac-page .opinion-icons { justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ac-page .opinion-strip { opacity:1; transform:none; transition:none; }
+    .ac-page .opinion-strip.is-in .opinion-line { animation:none; }
+    .ac-page .opinion-icon.is-shine::after { animation:none; opacity:0; }
+  }
   </style>
 </head>
 <body class="newsletter-theme">
@@ -175,14 +226,17 @@
       <p>والكفة الثانية مستقبلية:</p>
       <p>خطر أن نغفل أو نستهين بالأمر إذا ظهر وعي حقيقي في أنظمة لاحقة.</p>
       <p>وكلا الكفتين تستحقان حديثاً أهدأ وأدق مما نسمعه اليوم في الضجيج العام.</p>
-      <p>أمام هذا التداخل بين الأوراق العلمية والتجارب السلوكية والتقارير التقنية، بحثتُ عن معيار يكشف الصورة بتفصيلها دون انحياز.</p>
-      <p>اختبرتُ أشهر المعايير الأكاديمية أمام أحدثها:</p>
+      <p>أمام هذا التداخل بين الأوراق العلمية والتجارب السلوكية والتقارير التقنية، استخدمت معياراً لتتبع الأدلة إلى مصادرها ووزنها.</p>
+      <p>ومن معايير فحص المصادر وتتبع الادعاء:</p>
       <p class="lbl">معايير <a class="ref-link" href="https://guides.ucf.edu/c.php?g=1240311&amp;p=9075822" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">CARS</bdi></a> و<a class="ref-link" href="https://today.csuchico.edu/how-to-craap-test/" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">CRAAP</bdi></a> و<a class="ref-link" href="https://guides.lib.lsu.edu/c.php?g=1486395&amp;p=11087305" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">SIFT</bdi></a>:</p>
-      <p>قوية في فحص المصدر الواحد وتتبع الادعاء، لكنها أضعف في رسم التقاطعات بين روايات متعددة، وفصل ما ثبت عما لم يثبت بشكل طبقي صارم.</p>
+      <p>أدوات لفحص المصدر الواحد وتتبع الادعاء.</p>
       <p class="lbl">المعايير الأقدم مثل <a class="ref-link" href="https://realgoodcenter.jou.ufl.edu/theory/wicked-problems-challenges-that-defy-easy-solutions/" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Wicked Problems</bdi></a> و<a class="ref-link" href="https://www.beyondintractability.org/essay/conflict_mapping" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Conflict Mapping</bdi></a> و<a class="ref-link" href="https://web.archive.org/web/20110824183906/http:/www.criticalthinking.org/articles/universal-intellectual-standards.cfm" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Paul Elder</bdi></a>:</p>
-      <p>ممتازة في تفكيك التعقيد والقيم، لكنها لم تُصمَّم أصلاً كأداة لعرض أدلة متعددة المجالات بالصرامة نفسها.</p>
+      <p>أدوات لتفكيك التعقيد والقيم.</p>
       <p class="lbl"><a class="ref-link" href="https://zenodo.org/records/23126628" target="_blank" rel="noopener">منهج الشاهد المحايد</a> <a class="ref-link" href="https://zenodo.org/records/23126628" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">NWM</bdi></a>:</p>
-      <p>يأخذ من المعايير السابقة تقييم المصدر وتتبع الادعاء، ثم يضيف ثلاث طبقات فاصلة:</p>
+      <p>ورقة مسجلة بإيداع مفتوح على زنودو.</p>
+      <p>وهو معيار لتتبع الأدلة ووزنها، وليس اختباراً للوعي.</p>
+      <p>لا ينافس معايير الوعي ومؤشراته، بل ينظم طريقة وزن أدلتها وتوثيق مصادرها.</p>
+      <p>ويعرض الأدلة في ثلاث طبقات:</p>
       <p class="lbl">الطبقة الأولى:</p>
       <p>عرض الأدلة مصنّفة ومصدّرة.</p>
       <p class="lbl">الطبقة الثانية:</p>
@@ -192,6 +246,7 @@
       <p>المهمة هنا ليست إصدار حكم جاهز .. بل وضع الشواهد أمامك كما هي.</p>
       <h2>الطبقة الأولى .. عرض الأدلة مصنّفة</h2>
       <h3>أي وعي نقصد؟</h3>
+      <p class="nwm-weight">علم تجريبي / قيد البحث</p>
       <p>أي ادعاء عن الوعي يجب أن يسأل أولاً:</p>
       <p>عن أي وعي نتحدث؟</p>
       <p>الوعي الظواهري، Phenomenal consciousness:</p>
@@ -202,29 +257,55 @@
       <p>ويمكن قياسه إلى حد كبير من خلال السلوك.</p>
       <p>ومعظم ما نلاحظه في النماذج ينتمي إلى النوع الثاني.</p>
       <h3>أولاً .. النماذج العلمية والاحتمالية</h3>
+      <p class="nwm-weight">علم تجريبي / قيد البحث</p>
       <p>يجمع <a class="ref-link" href="https://arxiv.org/html/2601.17060v3" target="_blank" rel="noopener">نموذج الوعي الرقمي</a> <a class="ref-link" href="https://arxiv.org/html/2601.17060v3" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Digital Consciousness Model</bdi></a> الصادر عن <a class="ref-link" href="https://rethinkpriorities.org/research-area/initial-results-of-the-digital-consciousness-model/" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Rethink Priorities</bdi></a> عام 2026 مؤشرات مستمدة من ثلاث عشرة نظرية ومنظوراً مختلفاً للوعي.</p>
       <p>خلاصة التقرير تميل ضد كون نماذج اللغة الكبيرة لعام 2024 واعية، مع ملاحظة أن التقييمات الأكاديمية المحكّمة تتأخر بطبعها زمنياً عن أحدث الإصدارات.</p>
       <p>لكن النتيجة الأهم أن الدليل ليس قاطعاً .. وأن الفجوة بين الدليل ضد الوعي في الأنظمة البسيطة، والدليل ضده في النماذج اللغوية الكبيرة، أصغر مما يتصوره كثير من الناس.</p>
       <p>فالدليل ضد وعي نماذج 2024 أضعف بكثير من الدليل ضد وعي أنظمة بسيطة مثل ELIZA.</p>
       <h3>ثانياً .. منهجية المؤشرات المستمدة من النظريات</h3>
+      <p class="nwm-weight">علم تجريبي / قيد البحث</p>
       <p>في تقرير <a class="ref-link" href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Butlin وLong</bdi></a> وزملائهما، ومن بينهم <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">ديفيد تشالمرز</a> ويوشوا بنجيو، المنشور في دورية <a class="ref-link" href="https://doi.org/10.1016/j.tics.2025.10.011" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Trends in Cognitive Sciences</bdi></a>، استخرج الباحثون مؤشرات عملية من النظريات العلمية الرئيسية للوعي:</p>
       <p>Global Workspace وRecurrent Processing و<a class="ref-link" href="https://plato.stanford.edu/archives/fall2025/entries/consciousness-higher/" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Higher Order</bdi></a> وPredictive Processing.</p>
       <p>عند تطبيق هذه المؤشرات على الأنظمة الحالية، يتبين أنها لا تحقق عدداً كافياً منها لتكون مرشحة قوية للوعي.</p>
       <p>غير أن التقرير نفسه يشير إلى أنه لا توجد عوائق تقنية واضحة تمنع بناء أنظمة تحقق هذه المؤشرات مستقبلاً .. ويحذّر في الوقت ذاته من خطأين متقابلين:</p>
       <p>المبالغة في نسب الوعي الآن، أو التقليل من احتماله غداً.</p>
       <h3>ثالثاً .. التجربة الإدراكية والسلوك البشري</h3>
+      <p class="nwm-weight">علم مؤكد</p>
       <p>في عام 2026، نشرت جامعة <a class="ref-link" href="https://www.lmu.de/en/newsroom/news-overview/news/when-ai-behaves-like-us-we-still-dont-think-it-is-conscious-1ba742c2.html" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">LMU</bdi></a> دراسة في دورية <a class="ref-link" href="https://doi.org/10.1016/j.cognition.2026.106733" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Cognition</bdi></a> شارك فيها قرابة 1,100 شخص، قارنت بين سلوك بشري وسلوك اصطناعي متطابقين تماماً.</p>
       <p>النتيجة كانت كاشفة:</p>
       <p>وافق المشاركون على أن الذكاء الاصطناعي مدرك أو منتبه للمحيط، لكنهم رفضوا باستمرار أن ينسبوا إليه وعياً حقيقياً.</p>
       <p>بل إن أكثر الأنظمة الاصطناعية استجابةً نال تقييم وعي أقل من أقل إنسان استجابةً.</p>
       <p>هذه الدراسة لا تثبت ما يحدث داخل الآلة .. لكنها ترصد خطاً نفسياً واضحاً يرسمه البشر، ونزعة جوهرية Essentialism تفصل بين الإنسان والآلة مهما تطابق السلوك.</p>
       <h3>ما يقوله النموذج عن وعيه</h3>
+      <p class="nwm-weight">علم تجريبي / قيد البحث</p>
       <p>ما يقوله النموذج عن وعيه يتغير بحسب صياغة السؤال .. وبحسب التدريب.</p>
       <p>لذلك، قول النموذج إنه واعٍ .. أو قوله إنه ليس واعياً .. ليس في حد ذاته دليلاً على حالة داخلية.</p>
       <p>وتذكر <a class="ref-link" href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">Anthropic</a> في دستور Claude أنها لا تعامل تقارير Claude عن وعيه دليلاً على كونه واعياً أو غير واعٍ .. لأن لهذه التقارير جذوراً في بيانات التدريب.</p>
+      <div class="opinion-wrap">
+      <aside class="opinion-strip" aria-label="اسأل رأي الـ AI عن المقال">
+        <p class="opinion-line">اسأل رأي الـ AI عن المقال</p>
+        <div class="opinion-actions">
+          <div class="opinion-icons">
+            <a class="opinion-icon" href="https://chatgpt.com/?q=%D8%A7%D9%82%D8%B1%D8%A3%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%B9%D9%84%D9%89%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%0Ahttps%3A%2F%2Fakramghander.com%2Far%2Farticles%2Fai-consciousness%2F%0A%D9%88%D8%B5%D9%86%D9%91%D9%81%20%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9%20%D9%88%D9%81%D9%82%20%D8%A3%D9%88%D8%B2%D8%A7%D9%86%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A9%3A%0A%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%2F%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A.%0A%D8%AB%D9%85%20%D9%82%D9%84%20%D8%A3%D9%8A%D9%86%20%D8%AA%D8%B5%D9%86%D9%91%D9%81%20%D9%86%D9%81%D8%B3%D9%83%20%D9%88%D9%88%D8%B6%D8%B9%D9%83%20%D8%A3%D9%86%D8%AA.%0A%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D9%88%D8%A7%D9%81%D9%82%20%D8%B9%D9%84%D9%8A%D9%87%D8%A7%20%D8%A8%D8%A3%D9%82%D9%88%D9%89%20%D8%B5%D9%88%D8%B1%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%AE%D8%A7%D9%84%D9%81%D9%87%D8%A7%20%D8%A3%D9%88%20%D8%AA%D8%B1%D8%A7%D9%87%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B6%D8%B9%D9%81%D8%8C%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%84%D9%81%D8%AA%D9%83%20%D8%A3%D9%83%D8%AB%D8%B1.%0A%D9%88%D8%A5%D8%B0%D8%A7%20%D9%84%D9%85%20%D8%AA%D8%B3%D8%AA%D8%B7%D8%B9%20%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%8C%20%D9%81%D9%82%D9%84%20%D8%B0%D9%84%D9%83%20%D8%A8%D8%B5%D8%B1%D8%A7%D8%AD%D8%A9%20%D9%88%D9%84%D8%A7%20%D8%AA%D8%AE%D9%85%D9%91%D9%86%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%84%D9%82%D8%A7%D8%B1%D8%A6." data-base="https://chatgpt.com/?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح ChatGPT بسؤال الرأي في المقال" title="فتح ChatGPT بسؤال الرأي في المقال"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#111111" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg></a><a class="opinion-icon" href="https://www.perplexity.ai/search?q=%D8%A7%D9%82%D8%B1%D8%A3%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%B9%D9%84%D9%89%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%0Ahttps%3A%2F%2Fakramghander.com%2Far%2Farticles%2Fai-consciousness%2F%0A%D9%88%D8%B5%D9%86%D9%91%D9%81%20%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9%20%D9%88%D9%81%D9%82%20%D8%A3%D9%88%D8%B2%D8%A7%D9%86%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A9%3A%0A%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%2F%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A.%0A%D8%AB%D9%85%20%D9%82%D9%84%20%D8%A3%D9%8A%D9%86%20%D8%AA%D8%B5%D9%86%D9%91%D9%81%20%D9%86%D9%81%D8%B3%D9%83%20%D9%88%D9%88%D8%B6%D8%B9%D9%83%20%D8%A3%D9%86%D8%AA.%0A%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D9%88%D8%A7%D9%81%D9%82%20%D8%B9%D9%84%D9%8A%D9%87%D8%A7%20%D8%A8%D8%A3%D9%82%D9%88%D9%89%20%D8%B5%D9%88%D8%B1%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%AE%D8%A7%D9%84%D9%81%D9%87%D8%A7%20%D8%A3%D9%88%20%D8%AA%D8%B1%D8%A7%D9%87%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B6%D8%B9%D9%81%D8%8C%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%84%D9%81%D8%AA%D9%83%20%D8%A3%D9%83%D8%AB%D8%B1.%0A%D9%88%D8%A5%D8%B0%D8%A7%20%D9%84%D9%85%20%D8%AA%D8%B3%D8%AA%D8%B7%D8%B9%20%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%8C%20%D9%81%D9%82%D9%84%20%D8%B0%D9%84%D9%83%20%D8%A8%D8%B5%D8%B1%D8%A7%D8%AD%D8%A9%20%D9%88%D9%84%D8%A7%20%D8%AA%D8%AE%D9%85%D9%91%D9%86%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%84%D9%82%D8%A7%D8%B1%D8%A6." data-base="https://www.perplexity.ai/search?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح Perplexity بسؤال الرأي في المقال" title="فتح Perplexity بسؤال الرأي في المقال"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#148696" aria-hidden="true" focusable="false"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></a><a class="opinion-icon" href="https://claude.ai/new?q=%D8%A7%D9%82%D8%B1%D8%A3%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%B9%D9%84%D9%89%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%0Ahttps%3A%2F%2Fakramghander.com%2Far%2Farticles%2Fai-consciousness%2F%0A%D9%88%D8%B5%D9%86%D9%91%D9%81%20%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9%20%D9%88%D9%81%D9%82%20%D8%A3%D9%88%D8%B2%D8%A7%D9%86%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A9%3A%0A%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%2F%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A.%0A%D8%AB%D9%85%20%D9%82%D9%84%20%D8%A3%D9%8A%D9%86%20%D8%AA%D8%B5%D9%86%D9%91%D9%81%20%D9%86%D9%81%D8%B3%D9%83%20%D9%88%D9%88%D8%B6%D8%B9%D9%83%20%D8%A3%D9%86%D8%AA.%0A%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D9%88%D8%A7%D9%81%D9%82%20%D8%B9%D9%84%D9%8A%D9%87%D8%A7%20%D8%A8%D8%A3%D9%82%D9%88%D9%89%20%D8%B5%D9%88%D8%B1%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%AE%D8%A7%D9%84%D9%81%D9%87%D8%A7%20%D8%A3%D9%88%20%D8%AA%D8%B1%D8%A7%D9%87%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B6%D8%B9%D9%81%D8%8C%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%84%D9%81%D8%AA%D9%83%20%D8%A3%D9%83%D8%AB%D8%B1.%0A%D9%88%D8%A5%D8%B0%D8%A7%20%D9%84%D9%85%20%D8%AA%D8%B3%D8%AA%D8%B7%D8%B9%20%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%8C%20%D9%81%D9%82%D9%84%20%D8%B0%D9%84%D9%83%20%D8%A8%D8%B5%D8%B1%D8%A7%D8%AD%D8%A9%20%D9%88%D9%84%D8%A7%20%D8%AA%D8%AE%D9%85%D9%91%D9%86%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%84%D9%82%D8%A7%D8%B1%D8%A6." data-base="https://claude.ai/new?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح Claude بسؤال الرأي في المقال" title="فتح Claude بسؤال الرأي في المقال"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#C65D3B" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="opinion-icon" href="https://grok.com/?q=%D8%A7%D9%82%D8%B1%D8%A3%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%B9%D9%84%D9%89%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%0Ahttps%3A%2F%2Fakramghander.com%2Far%2Farticles%2Fai-consciousness%2F%0A%D9%88%D8%B5%D9%86%D9%91%D9%81%20%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9%20%D9%88%D9%81%D9%82%20%D8%A3%D9%88%D8%B2%D8%A7%D9%86%20%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%87%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%8A%D8%AF%20NWM%20%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A9%3A%0A%D8%B9%D9%84%D9%85%20%D9%85%D8%A4%D9%83%D8%AF%D8%8C%20%D8%A3%D9%88%20%D8%B9%D9%84%D9%85%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%2F%20%D9%82%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D8%8C%20%D8%A3%D9%88%20%D8%B1%D9%85%D8%B2%D9%8A%D8%A9%20%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9%D8%8C%20%D8%A3%D9%88%20%D9%86%D8%B5%20%D8%AF%D9%8A%D9%86%D9%8A.%0A%D8%AB%D9%85%20%D9%82%D9%84%20%D8%A3%D9%8A%D9%86%20%D8%AA%D8%B5%D9%86%D9%91%D9%81%20%D9%86%D9%81%D8%B3%D9%83%20%D9%88%D9%88%D8%B6%D8%B9%D9%83%20%D8%A3%D9%86%D8%AA.%0A%D9%88%D8%A7%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D9%88%D8%A7%D9%81%D9%82%20%D8%B9%D9%84%D9%8A%D9%87%D8%A7%20%D8%A8%D8%A3%D9%82%D9%88%D9%89%20%D8%B5%D9%88%D8%B1%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D9%86%D9%82%D8%B7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%AA%D8%AE%D8%A7%D9%84%D9%81%D9%87%D8%A7%20%D8%A3%D9%88%20%D8%AA%D8%B1%D8%A7%D9%87%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B6%D8%B9%D9%81%D8%8C%20%D9%88%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%84%D9%81%D8%AA%D9%83%20%D8%A3%D9%83%D8%AB%D8%B1.%0A%D9%88%D8%A5%D8%B0%D8%A7%20%D9%84%D9%85%20%D8%AA%D8%B3%D8%AA%D8%B7%D8%B9%20%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%8C%20%D9%81%D9%82%D9%84%20%D8%B0%D9%84%D9%83%20%D8%A8%D8%B5%D8%B1%D8%A7%D8%AD%D8%A9%20%D9%88%D9%84%D8%A7%20%D8%AA%D8%AE%D9%85%D9%91%D9%86%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84.%0A%D9%88%D8%A7%D8%AA%D8%B1%D9%83%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%84%D9%82%D8%A7%D8%B1%D8%A6." data-base="https://grok.com/?q=" target="_blank" rel="noopener noreferrer" aria-label="فتح Grok بسؤال الرأي في المقال" title="فتح Grok بسؤال الرأي في المقال"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#111111" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg></a><a class="opinion-icon opinion-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="Gemini، ينسخ سؤال الرأي عن المقال ويفتحه في صفحة جديدة" title="Gemini، ينسخ سؤال الرأي عن المقال ويفتحه في صفحة جديدة" data-success="اتنسخ البرومبت، الصقه في Gemini واضغط إرسال"><svg class="prompt-logo" viewBox="0 0 24 24" width="19" height="19" fill="#3478E5" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></a>
+          </div>
+          <button class="opinion-copy" type="button" aria-label="نسخ سؤال الرأي عن المقال" title="نسخ سؤال الرأي عن المقال" data-copied="تم النسخ" data-error="تعذّر النسخ، حاول مرة أخرى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></button>
+        </div>
+      </aside>
+      <p class="opinion-prompt" hidden>اقرأ المقال الموجود على هذا الرابط:
+https://akramghander.com/ar/articles/ai-consciousness/
+وصنّف أدلته الرئيسية وفق أوزان منهج الشاهد المحايد NWM الأربعة:
+علم مؤكد، أو علم تجريبي / قيد البحث، أو رمزية ثقافية، أو نص ديني.
+ثم قل أين تصنّف نفسك ووضعك أنت.
+واذكر النقطة التي توافق عليها بأقوى صورة، والنقطة التي تخالفها أو تراها الأضعف، وما الذي لفتك أكثر.
+وإذا لم تستطع فتح الرابط، فقل ذلك بصراحة ولا تخمّن محتوى المقال.
+واترك الحكم النهائي للقارئ.</p>
+      <p class="opinion-status" role="status" aria-live="polite"></p>
+      </div>
       <h3>رابعاً .. التحليل الفلسفي والحقيقة التقنية الصامتة</h3>
-      <p>حدّد الفيلسوف <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">ديفيد تشالمرز</a> في ورقته <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Could a Large Language Model be Conscious</bdi></a> ثلاثة عوائق رئيسية في النماذج الحالية:</p>
-      <p>غياب المعالجة المتكررة القوية Recurrent Processing، وغياب مساحة عمل عالمية حقيقية، وغياب وكالة موحدة مستمرة.</p>
+      <p class="nwm-weight">علم تجريبي / قيد البحث</p>
+      <p>ناقش الفيلسوف <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">ديفيد تشالمرز</a> في ورقته <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Could a Large Language Model be Conscious</bdi></a> ستة عوائق محتملة أمام وعي النماذج الحالية:</p>
+      <p>البيولوجيا، والحواس والتجسيد، ونماذج العالم ونماذج الذات، والمعالجة المتكررة، ومساحة العمل العالمية، والوكالة الموحدة.</p>
+      <p>ورأى أن أقوى هذه الاعتراضات هي المعالجة المتكررة، ومساحة العمل العالمية، والوكالة الموحدة.</p>
       <p>ومن هنا يبرز سؤال تقني بسيط لكنه جوهري:</p>
       <p>هل الذكاء الاصطناعي موجود أصلاً بين السؤال والسؤال؟</p>
       <p>بين طلبك الأول وطلبك التالي، لا يوجد كيان مستمر يجلس في انتظارك.</p>
@@ -235,7 +316,9 @@
       <p>لكنه لا يحسم وحده مسألة التجربة اللحظية.</p>
       <p>إنه قيد قوي .. وليس دليلاً على غياب الوعي.</p>
       <p>المصادر التقنية تؤكد أن النماذج الحالية مصممة لتكون بلا حالة مستمرة Stateless:</p>
-      <p>كل استدعاء يبدأ من الصفر، ولا توجد تجربة داخلية تعبر من لحظة إلى أخرى.</p>
+      <p>النموذج نفسه لا يحتفظ بحالة داخلية بين استدعاء وآخر.</p>
+      <p>لكن بعض الأنظمة الوكيلة الحالية تضيف استمرارية خارجية عبر <a class="ref-link" href="https://help.openai.com/en/articles/8983136" target="_blank" rel="noopener">الذاكرة</a> و<a class="ref-link" href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">الوكلاء والأدوات</a> التي تعمل بين الرسائل.</p>
+      <p>ولا يحسم أي من الأمرين وجود تجربة داخلية أو غيابها.</p>
       <p>وفي ديسمبر 2026، ظهر مسار بحثي يزيد المشهد تعقيداً:</p>
       <p>أبحاث <a class="ref-link" href="https://arxiv.org/abs/2612.25026" target="_blank" rel="noopener">هندسة الإحساس</a> <a class="ref-link" href="https://arxiv.org/abs/2612.25026" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">Sentience Engineering</bdi></a> تختبر إمكانية تعديل المؤشرات المرتبطة بالوعي داخل النماذج أو خفضها مع الحفاظ على معظم قدراتها العامة.</p>
       <p>وإن كان الخفض الأعمق قد يأتي على حساب القدرة العامة نفسها.</p>
@@ -261,7 +344,9 @@
       <p>وهنا حاجزان منفصلان، لا حاجز واحد:</p>
       <p>نفسياً، ترصد دراسة <a class="ref-link" href="https://www.lmu.de/en/newsroom/news-overview/news/when-ai-behaves-like-us-we-still-dont-think-it-is-conscious-1ba742c2.html" target="_blank" rel="noopener"><bdi dir="ltr" lang="en">LMU</bdi></a> أن البشر ينسبون للآلة وعياً أقل بسبب النزعة الجوهرية .. دون أن تختبر مسألة الاستمرارية أصلاً.</p>
       <p>وتقنياً وفلسفياً، تلتقي عوائق <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">تشالمرز</a> حول المعالجة المتكررة والوكالة الموحدة مع طبيعة النماذج عديمة الحالة.</p>
-      <p>الاستمرارية عبر الزمن ليست ميزة إضافية .. بل شرط أساسي في معظم الأطر التي تربط الوعي بوجود ذات.</p>
+      <p>الاستمرارية عبر الزمن ليست ميزة إضافية .. بل شرط أساسي في عدد من الأطر التي تربط الوعي بوجود ذات.</p>
+      <p>ومنها <a class="ref-link" href="http://www.scholarpedia.org/article/Self_models" target="_blank" rel="noopener">نظرية نموذج الذات</a> عند ميتزينغر، التي تربط الذات الظواهرية بنافذة حضور ممتدة.</p>
+      <p>لكن <a class="ref-link" href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener">تقرير بتلين وزملائه</a> يرى أنه ليس من الواضح أن الوعي لا بد أن يكون متكاملاً عبر الزمن.</p>
       <h3>مشكلة التحقق من الخارج</h3>
       <p>معظم المؤشرات المقترحة للوعي تتداخل مع مؤشرات الذكاء العام المتقدم.</p>
       <p>وحتى إن تحققت تلك المؤشرات يوماً ما، فلا يوجد حتى الآن اختبار خارجي حاسم يفرّق بيقين بين تجربة ذاتية حقيقية وبين محاكاة متقنة للغاية.</p>
@@ -440,6 +525,79 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
     gemini.addEventListener('click',copyForGemini);
     gemini.addEventListener('auxclick',function(e){if(e.button===1) copyForGemini();});
+  })();
+  </script>
+  <script>
+  (function(){
+    var wrap=document.querySelector('.opinion-wrap'); if(!wrap) return;
+    var strip=wrap.querySelector('.opinion-strip');
+    var text=wrap.querySelector('.opinion-prompt').textContent;
+    var copy=wrap.querySelector('.opinion-copy');
+    var status=wrap.querySelector('.opinion-status');
+    var gemini=wrap.querySelector('.opinion-gemini');
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wrap.querySelectorAll('.opinion-icon[data-base]').forEach(function(a){
+      a.href=a.getAttribute('data-base')+encodeURIComponent(text);
+    });
+    function fallback(trigger){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){ok=false;}
+      ta.remove(); if(trigger) trigger.focus({preventScroll:true});
+      if(!ok) throw new Error('copy failed');
+    }
+    async function copyOpinion(trigger){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          try{await navigator.clipboard.writeText(text);}catch(e){fallback(trigger);}
+        }else{fallback(trigger);}
+        return true;
+      }catch(e){return false;}
+    }
+    var hideTimer;
+    function show(msg){
+      status.textContent=msg;
+      clearTimeout(hideTimer);
+      hideTimer=setTimeout(function(){ status.textContent=''; },3200);
+    }
+    copy.addEventListener('click',async function(){
+      var ok=await copyOpinion(copy);
+      show(ok?copy.getAttribute('data-copied'):copy.getAttribute('data-error'));
+    });
+    function copyForGemini(){
+      copyOpinion(gemini).then(function(ok){
+        show(ok?gemini.getAttribute('data-success'):copy.getAttribute('data-error'));
+      });
+    }
+    gemini.addEventListener('click',copyForGemini);
+    gemini.addEventListener('auxclick',function(e){if(e.button===1) copyForGemini();});
+    if(reduce){ strip.classList.add('is-in'); return; }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ strip.classList.add('is-in'); io.disconnect(); } });
+      },{threshold:.35});
+      io.observe(strip);
+    } else { strip.classList.add('is-in'); }
+    var icons=[].slice.call(wrap.querySelectorAll('.opinion-icon'));
+    var order=[];
+    function nextIcon(){
+      if(!order.length){
+        order=icons.slice();
+        for(var i=order.length-1;i>0;i--){
+          var j=Math.floor(Math.random()*(i+1));
+          var t=order[i]; order[i]=order[j]; order[j]=t;
+        }
+      }
+      var icon=order.pop();
+      icon.classList.remove('is-shine');
+      void icon.offsetWidth;
+      icon.classList.add('is-shine');
+      setTimeout(nextIcon, 2200+Math.random()*2800);
+    }
+    setTimeout(nextIcon, 1200+Math.random()*1600);
   })();
   </script>
 </body>
