@@ -28,6 +28,8 @@ Notes for agents:
 
 - [Deep research & research](https://akramghander.com/research/): Zenodo papers, ORCID, OSF, and the CCI deposit record.
 - [مساحة البحث العميق والأبحاث](https://akramghander.com/ar/research/): أوراق Zenodo ومعرّف ORCID وOSF وسجل إيداع CCI.
+- [NWM paper](https://akramghander.com/research/nwm/): NWM tags each claim by its source, places evidence from different disciplines side by side without merging them, and leaves the judgment to the reader.
+- [ورقة NWM](https://akramghander.com/ar/research/nwm/): يصنّف منهج الشاهد المحايد NWM كل معلومة حسب مصدرها، ويعرض الأدلة من تخصصات مختلفة جنبًا إلى جنب دون دمجها، ويترك الحكم للقارئ.
 
 ## Books
 
