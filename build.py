@@ -39,7 +39,7 @@ BOOK_AR = "بين العلم والسحر"
 ASIN_EN = "B0H1Z54YFD"
 ASIN_AR = "B0GX2SM22Z"
 ISBN = "9798197143372"
-DOI_NWM = "https://doi.org/10.5281/zenodo.23126628"
+DOI_NWM = "https://doi.org/10.5281/zenodo.25867296"
 DOI_NWM_CONCEPT = "https://doi.org/10.5281/zenodo.22133791"
 DOI_SPACE = "https://doi.org/10.5281/zenodo.24474058"
 DOI_CR = "https://doi.org/10.5281/zenodo.22141871"
@@ -446,7 +446,7 @@ def inquiry_space(lang: str) -> str:
         <p>ونعلّم كل جملة: ده دليل، ولا رأي، ولا ادعاء.</p>
         <p>الهدف صورة أوضح، مش حكم نهائي.</p>
         <p>ابعت سؤالك من <a href="#question-form">نموذج السؤال</a>.</p>
-        <p>المنهج منشور كورقة على <a href="{DOI_NWM}" target="_blank" rel="noopener noreferrer">Zenodo</a>.</p>
+        <p>المنهج منشور كورقة على <a href="{DOI_NWM_CONCEPT}" target="_blank" rel="noopener noreferrer">Zenodo</a>.</p>
       </div>
       <p class="boundary">مساحة للتحليل المعرفي والتوعية، مش بديل عن العلاج النفسي أو الاستشارة الطبية.</p>
     </div></section>"""
@@ -460,7 +460,7 @@ def inquiry_space(lang: str) -> str:
         <p>Label each statement: evidence, opinion, or claim.</p>
         <p>The aim is a clearer picture, not a final verdict.</p>
         <p>Send your question with the <a href="#question-form">question form</a>.</p>
-        <p>The method is published as a paper on <a href="{DOI_NWM}" target="_blank" rel="noopener noreferrer">Zenodo</a>.</p>
+        <p>The method is published as a paper on <a href="{DOI_NWM_CONCEPT}" target="_blank" rel="noopener noreferrer">Zenodo</a>.</p>
       </div>
       <p class="boundary">An educational and analytical space, not therapy, counseling, or medical advice.</p>
     </div></section>"""
@@ -994,7 +994,7 @@ def research_page(lang: str) -> str:
       <p class="intro">{esc(NWM_SUMMARY_AR)}</p>
       {poster_figure("neutral-witness", "ar")}
       <div class="cards">
-        {paper_card("NWM v2", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والعلم التجريبي / قيد البحث، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
+        {paper_card("NWM v3", NWM_TITLE, "إجراء لعرض الأدلة من العلم المؤكد، والعلم التجريبي / قيد البحث، والرمز الثقافي، والنص الديني، من غير دمجها أو إصدار حكم.", "10.5281/zenodo.25867296 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "إعادة قراءة نقوش صخرية قديمة كسجلات محتملة لظواهر بلازما (Z-pinch)، امتدادًا لفرضية بيرات (2003)، مع اقتراح بُعد سلوكي تكميلي.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "فرضية عمل: هل يحدث اقتران كهرومغناطيسي قابل للقياس بين الشبكات البلورية ونشاط الدماغ، بشروط حساسية الفرد البيولوجية؟", "10.5281/zenodo.22141871", DOI_CR)}
         {paper_card("النسخة العربية", CR_AR_TITLE, "النسخة العربية من ورقة Conditional Resonance. نسخة أولية (preprint) على Zenodo، نُشرت في 2 يوليو 2026.", "10.5281/zenodo.21129204 (النسخة 21129205)", DOI_CR_AR)}
@@ -1035,7 +1035,7 @@ def research_page(lang: str) -> str:
       <p class="intro">{esc(NWM_SUMMARY_EN)}</p>
       {poster_figure("neutral-witness", "en")}
       <div class="cards">
-        {paper_card("NWM v2", NWM_TITLE, "A procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.23126628 (concept 22133791)", DOI_NWM)}
+        {paper_card("NWM v3", NWM_TITLE, "A procedure for presenting evidence from confirmed science, experimental science / ongoing research, cultural symbolism, and religious text without merging them or issuing a judgment.", "10.5281/zenodo.25867296 (concept 22133791)", DOI_NWM)}
         {paper_card("v4", SPACE_TITLE, "A rereading of ancient petroglyphs as possible records of Z-pinch plasma phenomena, extending Peratt (2003), and proposing a complementary behavioral dimension.", "10.5281/zenodo.24474058", DOI_SPACE)}
         {paper_card("v2", "Conditional Resonance", "A working hypothesis: can measurable electromagnetic coupling occur between crystal lattices and brain activity, as a function of individual biological sensitivity?", "10.5281/zenodo.22141871", DOI_CR)}
         <a class="card paper" href="https://doi.org/10.5281/zenodo.22798972"><span class="badge">Preprint</span><h3>Subjectively available time</h3><p>Sampling, processing, events, and motor prediction as one scoring rule.</p><p class="doi">10.5281/zenodo.22798972 (version 22798973)</p></a>
@@ -1590,7 +1590,7 @@ def links_page(lang: str) -> str:
     ar = lang == "ar"
     items = [
         ("ORCID", ORCID),
-        ("DOI منهج الشاهد المحايد (الإصدار 2)" if ar else "NWM v2 DOI", DOI_NWM),
+        ("DOI منهج الشاهد المحايد (الإصدار 3)" if ar else "NWM v3 DOI", DOI_NWM),
         ("DOI الجامع لمنهج الشاهد المحايد" if ar else "NWM concept DOI", DOI_NWM_CONCEPT),
         ("DOI ورقة طقس الفضاء (الإصدار 4)" if ar else "Space Weather v4 DOI", DOI_SPACE),
         ("DOI ورقة الرنين المشروط (الإصدار 2)" if ar else "Conditional Resonance v2 DOI", DOI_CR),
