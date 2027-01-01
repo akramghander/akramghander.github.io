@@ -34,7 +34,6 @@
   <link rel="stylesheet" href="/assets/css/doors-home.css">
   <link rel="stylesheet" href="/assets/css/newsletter-theme.css">
   <script src="/assets/js/subscribe.js" defer></script>
-  <script src="/assets/js/ask-gemini.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,12 +73,6 @@
   .ac-page .ac-body .pn { color: var(--petrol, #0f4c5c); }
   .ac-page .ac-body p.closing-q { font-weight: 800; font-size: 1.2rem; line-height: 1.7; margin: 1.2rem 0 .8rem; }
   .ac-page .src-line { margin-bottom: 1.4rem; }
-  .discuss-cta { margin: 2.4rem 0 1rem; padding: 1.2rem 1.3rem; border: 2px solid #C9A24E; border-radius: 16px; background: #FFF9EC; text-align: start; }
-  .discuss-cta .discuss-title { font-weight: 800; font-size: 1.25rem; line-height: 1.6; margin: 0 0 .4rem; color: #0f4c5c; }
-  .discuss-cta .discuss-text { margin: 0 0 .9rem; line-height: 1.9; }
-  .discuss-cta .discuss-btn { display:inline-flex; align-items:center; gap:.45rem; padding:.6rem 1.15rem; border-radius:999px; border:1px solid #0f4c5c; background:#0f4c5c; color:#fff; font:inherit; font-weight:800; cursor:pointer; line-height:1.3; }
-  .discuss-cta .discuss-btn:hover, .discuss-cta .discuss-btn:focus-visible { background:#0b3a47; }
-  .discuss-cta .discuss-note { font-size: .85rem; color: var(--muted, #5b564d); margin: .6rem 0 0; }
   .ac-page .byline-end { margin-top: 1.8rem; font-weight: 700; color: var(--muted, #5b564d); }
   .ac-page .back-link { margin-top: 1.6rem; }
   .ac-page figure.ac-fig { margin: 1.6rem 0 1.8rem; background: var(--cream, #fbf7ee); border: 1px solid var(--line, #e4ded1); border-radius: 12px; padding: 8px 8px 6px; }
@@ -148,8 +141,6 @@
   .ac-page .opinion-strip .opinion-line {
     margin:0; font-weight:800; font-size:1.05rem; line-height:1.6; color:#7A431E;
   }
-  .ac-page .opinion-strip.is-in .opinion-line { animation: opinion-soft 4.8s ease-in-out 1; }
-  @keyframes opinion-soft { 0%,100% { opacity:1; } 50% { opacity:.72; } }
   .ac-page .opinion-actions { display:flex; align-items:center; gap:.45rem; flex:none; }
   .ac-page .opinion-icons { display:flex; align-items:center; gap:.4rem; }
   .ac-page .opinion-icon, .ac-page .opinion-copy {
@@ -165,7 +156,7 @@
     background:linear-gradient(105deg, transparent, rgba(255,255,255,.85), transparent);
     transform:translateX(0) skewX(-18deg); opacity:0; pointer-events:none;
   }
-  .ac-page .opinion-icon.is-shine::after { animation: opinion-glint 1.15s ease; }
+  .ac-page .opinion-icon.is-shine::after { animation: opinion-glint .5s ease; }
   @keyframes opinion-glint {
     0% { transform:translateX(0) skewX(-18deg); opacity:0; }
     25% { opacity:.9; }
@@ -183,7 +174,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .ac-page .opinion-strip { opacity:1; transform:none; transition:none; }
-    .ac-page .opinion-strip.is-in .opinion-line { animation:none; }
     .ac-page .opinion-icon.is-shine::after { animation:none; opacity:0; }
   }
 
@@ -209,6 +199,41 @@
     .ac-page .consciousness-pair .opinion-strip .opinion-line { font-size:1.05rem; }
     .ac-page .consciousness-pair .opinion-actions { justify-content:center; gap:.15rem; }
     .ac-page .consciousness-pair .opinion-icons { gap:.15rem; }
+  }
+
+  .ac-page .motion-surface { position:relative; isolation:isolate; overflow:hidden; background:#FFFCF5; }
+  .ac-page .ac-body .motion-surface { background:rgba(255,250,238,.92); }
+  .ac-page .surface-bg { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; border-radius:inherit; }
+  .ac-page .surface-bg canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .ac-page .surface-tech { position:absolute; inset:0; opacity:.75;
+    background:
+      radial-gradient(circle at center, rgba(126,88,49,.24) 0 1.2px, transparent 1.7px) 8px 8px / 48px 48px,
+      linear-gradient(90deg, transparent 0 47px, rgba(126,88,49,.07) 47px 48px, transparent 48px) 0 0 / 48px 48px,
+      linear-gradient(0deg, transparent 0 47px, rgba(126,88,49,.055) 47px 48px, transparent 48px) 0 0 / 48px 48px;
+  }
+  .ac-page .surface-sweep { position:absolute; inset:-20%; background:linear-gradient(110deg, transparent 25%, rgba(255,255,255,.7) 45%, rgba(164,117,65,.07) 52%, transparent 72%); animation:surface-drift 12s ease-in-out infinite alternate; animation-play-state:paused; transform:translateX(-25%); }
+  .ac-page .surface-veil { position:absolute; inset:0; background:rgba(255,250,238,.38); }
+  .ac-page .motion-surface.is-running .surface-sweep { animation-play-state:running; }
+  .ac-page .ac-body .motion-surface .prompt-box { background:rgba(255,253,247,.78); }
+  @keyframes surface-drift { from { transform:translateX(-30%); } to { transform:translateX(30%); } }
+
+  .ac-page .opinion-line.is-typing { display:grid; min-width:0; animation:none; }
+  .ac-page .opinion-line.is-typing > span { grid-area:1 / 1; min-width:0; }
+  .ac-page .opinion-line .typing-reserve { visibility:hidden; }
+  .ac-page .typing-cursor { display:inline-block; width:2px; height:1em; margin-inline-start:3px; vertical-align:-.12em; background:currentColor; unicode-bidi:isolate; animation:typing-blink .8s step-end infinite; transition:opacity .45s ease; }
+  .ac-page .typing-cursor.is-fading { animation:none; opacity:0; }
+  @keyframes typing-blink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+
+  html[data-theme="dark"] .ac-page .ac-body .prompt-card.motion-surface,
+  html.dark .ac-page .ac-body .prompt-card.motion-surface { background:var(--pc-bg); }
+  html[data-theme="dark"] .ac-page .prompt-card .surface-bg,
+  html.dark .ac-page .prompt-card .surface-bg { display:none; }
+  html[data-theme="dark"] .ac-page .ac-body .prompt-card.motion-surface .prompt-box,
+  html.dark .ac-page .ac-body .prompt-card.motion-surface .prompt-box { background:var(--pc-box); }
+
+  @media (prefers-reduced-motion:reduce) {
+    .ac-page .surface-sweep, .ac-page .motion-surface.is-running .surface-sweep { animation:none; }
+    .ac-page .typing-cursor { animation:none; display:none; }
   }
   </style>
 </head>
@@ -433,12 +458,6 @@ Leave the final judgment to the reader.</p>
       <p>A continuous flow of interconnected sensory inputs, with a system that constantly predicts and corrects its errors .. since some theories hold that subjective experience arises from this continuous predictive integration.</p>
       <p>Each of these four pathways tries to close a specific gap among the obstacles named by <a class="ref-link" href="https://arxiv.org/abs/2303.07103" target="_blank" rel="noopener">Chalmers</a>:</p>
       <p>Continuity, unified agency, or the closed loop with the world.</p>
-      <aside class="discuss-cta" aria-labelledby="discuss-h">
-        <p class="discuss-title" id="discuss-h">Discuss this evidence yourself before you judge</p>
-        <p class="discuss-text">Put the evidence and the intersections to an AI conversation, ask it to discuss them with you through the layers of the Neutral Witness Methodology NWM, and then judge for yourself.</p>
-        <button class="ask-gemini discuss-btn" type="button" data-discuss><svg class="ask-gemini-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.6c.4 3.7 2.7 6 6.4 6.4-3.7.4-6 2.7-6.4 6.4-.4-3.7-2.7-6-6.4-6.4 3.7-.4 6-2.7 6.4-6.4zm7.2 11.2c.2 1.8 1.3 2.9 3.1 3.1-1.8.2-2.9 1.3-3.1 3.1-.2-1.8-1.3-2.9-3.1-3.1 1.8-.2 2.9-1.3 3.1-3.1zM5.2 14.4c.2 1.5 1.1 2.4 2.6 2.6-1.5.2-2.4 1.1-2.6 2.6-.2-1.5-1.1-2.4-2.6-2.6 1.5-.2 2.4-1.1 2.6-2.6z"/></svg><span>Discuss the article with Gemini</span></button>
-        <p class="discuss-note">A neutral, ready-made prompt is copied, and Gemini opens in a new tab so you can paste it there.</p>
-      </aside>
       <h2>Layer 3 .. Reserved for you</h2>
       <p>The evidence has been presented, classified.</p>
       <p>The intersections have been observed, including the fact that the benchmark of human consciousness itself is not yet complete.</p>
@@ -515,26 +534,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       <small>© 2026 Akram Ghander</small>
     </div>
   </footer>
-  <script>
-  /* Mid-article discussion button: same static flow as the site Ask Gemini button.
-     Copies a neutral prompt that contains the page URL, then opens Gemini in a new tab. */
-  (function(){
-    var btn=document.querySelector('[data-discuss]'); if(!btn) return;
-    var AR=(document.documentElement.lang||'').toLowerCase().indexOf('ar')===0;
-    var link=document.querySelector('link[rel="canonical"]');
-    var url=(link&&link.href)||location.href.split('#')[0];
-    var prompt=AR
-      ? 'هذه مقالة بعنوان هل للذكاء الاصطناعي وعي؟ وإن امتلكه يوماً، من أين سيأتي به؟ الرابط: '+url+' . أرجو أن تقرأها وتناقش معي أدلتها بحياد، وفق طبقات منهج الشاهد المحايد NWM: الأدلة المصنفة ومصادرها، ثم التقاطعات والفجوات، مع ترك الحكم النهائي لي. لا تصدر حكماً نيابة عني، ووضّح ما هو موثق وما هو غير محسوم.'
-      : 'This is an article titled Is AI Conscious? And if it possesses it one day, where would it bring it from? URL: '+url+' . Please read it and discuss its evidence with me neutrally, following the layers of the Neutral Witness Methodology NWM: the classified evidence and its sources, then the intersections and gaps, leaving the final judgment to me. Do not decide on my behalf, and make clear what is documented and what remains unresolved.';
-    var msg=AR?'اتنسخ السؤال. الصقه في جيميني.':'Prompt copied. Paste it in Gemini.';
-    function copy(t){
-      if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
-      return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');res();}catch(e){rej(e);}ta.remove();});
-    }
-    function toast(m){var el=document.getElementById('ask-gemini-toast');if(!el){el=document.createElement('div');el.id='ask-gemini-toast';el.className='ask-gemini-toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},3200);}
-    btn.addEventListener('click',function(){copy(prompt).then(function(){toast(msg);}).catch(function(){toast(prompt);});window.open('https://gemini.google.com/app','_blank','noopener');});
-  })();
-  </script>
   <script>
   (function(){
     var card=document.querySelector('.prompt-card'); if(!card) return;
@@ -637,6 +636,82 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       }
       gemini.addEventListener('click',copyForGemini);
       gemini.addEventListener('auxclick',function(e){if(e.button===1) copyForGemini();});
+      var AR_PAGE=document.documentElement.dir==='rtl';
+      /* Typewriter intro: keep each rendered prefix in one text node so Arabic letters join. */
+      (function(){
+        var line=strip.querySelector('.opinion-line');
+        if(!line) return;
+        var full=line.textContent;
+        line.setAttribute('aria-label',full);
+        if(reduce) return;
+
+        var chunks;
+        if(window.Intl && Intl.Segmenter){
+          chunks=Array.from(new Intl.Segmenter(AR_PAGE?'ar':'en',{granularity:'grapheme'}).segment(full),function(s){return s.segment;});
+        }else{
+          chunks=(full.match(/\S(?:\S*?)?|\s+/g)||[full]);
+          if(AR_PAGE) chunks=full.match(/\S+\s*|\s+/g)||[full];
+        }
+
+        var reserve=document.createElement('span');
+        reserve.className='typing-reserve';
+        reserve.setAttribute('aria-hidden','true');
+        reserve.textContent=full;
+        var live=document.createElement('span');
+        live.className='typing-live';
+        live.setAttribute('aria-hidden','true');
+        var typed=document.createElement('span');
+        var cursor=document.createElement('span');
+        cursor.className='typing-cursor';
+        live.appendChild(typed);
+        live.appendChild(cursor);
+        line.textContent='';
+        line.appendChild(reserve);
+        line.appendChild(live);
+        line.classList.add('is-typing');
+
+        var index=0, typingTimer=null, started=false, done=false;
+        function finish(){
+          if(done) return;
+          done=true;
+          clearTimeout(typingTimer);
+          line.textContent=full;
+          line.classList.remove('is-typing');
+        }
+        function tick(){
+          typingTimer=null;
+          if(done) return;
+          if(index<chunks.length){
+            typed.textContent+=chunks[index++];
+            typingTimer=setTimeout(tick,chunks[index-1]===' '?80:48);
+          }else{
+            typingTimer=setTimeout(function(){
+              cursor.classList.add('is-fading');
+              typingTimer=setTimeout(finish,500);
+            },700);
+          }
+        }
+        if('IntersectionObserver' in window){
+          var typeObserver=new IntersectionObserver(function(entries){
+            var en=entries[entries.length-1];
+            if(!started && en.isIntersecting && en.intersectionRatio>=.5){
+              started=true;
+              typeObserver.disconnect();
+              typingTimer=setTimeout(tick,250);
+            }
+          },{threshold:[0,.5]});
+          typeObserver.observe(strip);
+        }else{
+          finish();
+        }
+        if(window.matchMedia){
+          var typeMedia=window.matchMedia('(prefers-reduced-motion: reduce)');
+          var change=function(e){if(e.matches)finish();};
+          if(typeMedia.addEventListener)typeMedia.addEventListener('change',change);
+          else if(typeMedia.addListener)typeMedia.addListener(change);
+        }
+      })();
+
       if(reduce){ strip.classList.add('is-in'); return; }
       if('IntersectionObserver' in window){
         var io=new IntersectionObserver(function(entries){
@@ -645,23 +720,175 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         io.observe(strip);
       } else { strip.classList.add('is-in'); }
       var icons=[].slice.call(wrap.querySelectorAll('.opinion-icon'));
-      var order=[];
+      var order=[], shineTimer=null, shineVisible=false, currentIcon=null, previousIcon=null;
+      var shineMedia=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      function shuffle(){
+        order=icons.slice();
+        for(var i=order.length-1;i>0;i--){
+          var j=Math.floor(Math.random()*(i+1));
+          var t=order[i]; order[i]=order[j]; order[j]=t;
+        }
+        if(order.length>1 && order[0]===previousIcon){
+          var k=1+Math.floor(Math.random()*(order.length-1));
+          var first=order[0];order[0]=order[k];order[k]=first;
+        }
+      }
+      function clearShine(){
+        clearTimeout(shineTimer);shineTimer=null;
+        if(currentIcon){currentIcon.classList.remove('is-shine');order.unshift(currentIcon);currentIcon=null;}
+      }
+      function shineAllowed(){return shineVisible && !document.hidden && !(shineMedia&&shineMedia.matches);}
       function nextIcon(){
-        if(!order.length){
-          order=icons.slice();
-          for(var i=order.length-1;i>0;i--){
-            var j=Math.floor(Math.random()*(i+1));
-            var t=order[i]; order[i]=order[j]; order[j]=t;
+        shineTimer=null;
+        if(!shineAllowed()) return;
+        if(!order.length) shuffle();
+        var icon=order.shift();
+        currentIcon=icon;previousIcon=icon;
+        icon.classList.add('is-shine');
+        shineTimer=setTimeout(function(){
+          icon.classList.remove('is-shine');
+          currentIcon=null;
+          shineTimer=setTimeout(nextIcon,order.length?120:450);
+        },500);
+      }
+      function syncShine(){
+        clearShine();
+        if(shineAllowed()) shineTimer=setTimeout(nextIcon,150+Math.random()*350);
+      }
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          var now=entries[0].isIntersecting;
+          if(now!==shineVisible){shineVisible=now;syncShine();}
+        },{threshold:0}).observe(strip);
+      }
+      document.addEventListener('visibilitychange',syncShine);
+      if(shineMedia){
+        if(shineMedia.addEventListener)shineMedia.addEventListener('change',syncShine);
+        else if(shineMedia.addListener)shineMedia.addListener(syncShine);
+      }
+    });
+  })();
+  </script>
+  <script>
+  (function(){
+    var surfaces=[].slice.call(document.querySelectorAll('.ac-page .opinion-strip, .ac-page .consciousness-pair, .ac-page .prompt-card')).filter(function(el){
+      return !(el.classList.contains('opinion-strip') && el.closest('.consciousness-pair'));
+    });
+    var media=window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var mobile=window.matchMedia ? window.matchMedia('(max-width:640px)').matches : false;
+    var controllers=[];
+
+    surfaces.forEach(function(el){
+      el.classList.add('motion-surface');
+      var layer=document.createElement('div');
+      layer.className='surface-bg';
+      layer.setAttribute('aria-hidden','true');
+      var tech=document.createElement('div'); tech.className='surface-tech';
+      var canvas=document.createElement('canvas');
+      var sweep=document.createElement('div'); sweep.className='surface-sweep';
+      var veil=document.createElement('div'); veil.className='surface-veil';
+      layer.appendChild(tech); layer.appendChild(canvas); layer.appendChild(sweep); layer.appendChild(veil);
+      el.insertBefore(layer,el.firstChild);
+      var ctx=canvas.getContext('2d'); if(!ctx) return;
+      var w=0,h=0,columns=[],raf=0,last=0,visible=false,elapsed=0;
+      var previous=0;
+
+      function resize(){
+        var r=el.getBoundingClientRect();
+        if(!r.width || !r.height) return;
+        var dpr=mobile?1:Math.min(window.devicePixelRatio||1,1.5);
+        w=Math.round(r.width); h=Math.round(r.height);
+        canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        var gap=mobile?36:28;
+        var count=Math.max(1,Math.ceil(w/gap));
+        columns=[];
+        for(var i=0;i<count;i++){
+          var digits=[];
+          for(var j=0;j<7;j++) digits.push(Math.random()<.5?'0':'1');
+          columns.push({x:10+i*gap,y:Math.random()*(h+120)-120,speed:18+Math.random()*24,digits:digits});
+        }
+        draw();
+      }
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        /* Faint network lines between selected dots. */
+        ctx.strokeStyle='rgba(126,88,49,.13)';
+        ctx.lineWidth=1;
+        ctx.beginPath();
+        for(var y=9;y<h;y+=48){
+          for(var x=9;x<w;x+=48){
+            var n=Math.round(x/48)+Math.round(y/48);
+            if(n%3===0){
+              ctx.moveTo(x,y);ctx.lineTo(x+48,y);
+              ctx.lineTo(x+96,y+48);
+            }
           }
         }
-        var icon=order.pop();
-        icon.classList.remove('is-shine');
-        void icon.offsetWidth;
-        icon.classList.add('is-shine');
-        setTimeout(nextIcon, 2200+Math.random()*2800);
+        ctx.stroke();
+        ctx.font='13px monospace';
+        ctx.textBaseline='top';
+        for(var i=0;i<columns.length;i++){
+          var c=columns[i];
+          for(var j=0;j<c.digits.length;j++){
+            var py=c.y-j*16;
+            if(py<-16 || py>h) continue;
+            ctx.fillStyle='rgba(122,82,45,'+(0.52-j*.06).toFixed(2)+')';
+            ctx.fillText(c.digits[j],c.x,py);
+          }
+        }
       }
-      setTimeout(nextIcon, 1200+Math.random()*1600);
+      function frame(now){
+        raf=0;
+        if(!shouldRun()){el.classList.remove('is-running');last=0;return;}
+        var interval=mobile?50:33;
+        if(!last || now-last>=interval){
+          var dt=last?Math.min((now-last)/1000,.1):0;
+          last=now; elapsed+=dt;
+          for(var i=0;i<columns.length;i++){
+            var c=columns[i];
+            c.y+=c.speed*dt;
+            if(c.y-112>h){
+              c.y=-Math.random()*60;
+              for(var j=0;j<c.digits.length;j++) c.digits[j]=Math.random()<.5?'0':'1';
+            }
+          }
+          draw();
+        }
+        raf=requestAnimationFrame(frame);
+      }
+      function shouldRun(){return visible && !document.hidden && !(media&&media.matches);}
+      function sync(){
+        if(shouldRun()){
+          el.classList.add('is-running');
+          if(!raf){last=0;raf=requestAnimationFrame(frame);}
+        }else{
+          el.classList.remove('is-running');
+          if(raf) cancelAnimationFrame(raf);
+          raf=0;last=0;
+        }
+      }
+      resize();
+      if('ResizeObserver' in window){
+        new ResizeObserver(function(){
+          var r=el.getBoundingClientRect();
+          if(Math.round(r.width)!==w || Math.round(r.height)!==h) resize();
+        }).observe(el);
+      }else{window.addEventListener('resize',resize);}
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){
+          visible=entries[0].isIntersecting;sync();
+        },{threshold:0}).observe(el);
+      }
+      controllers.push(sync);
     });
+    function syncAll(){controllers.forEach(function(fn){fn();});}
+    document.addEventListener('visibilitychange',syncAll);
+    if(media){
+      if(media.addEventListener) media.addEventListener('change',syncAll);
+      else if(media.addListener) media.addListener(syncAll);
+    }
   })();
   </script>
 </body>
