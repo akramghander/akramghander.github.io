@@ -181,7 +181,7 @@
   </url>
   <url>
     <loc>https://akramghander.com/ar/daily/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/daily/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/daily/"/>
@@ -889,5 +889,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://akramghander.com/research/nwm/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://akramghander.com/ar/research/nwm/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akramghander.com/research/nwm/"/>
+  </url>
+  <url>
+    <loc>https://akramghander.com/ar/daily/2027-01-02/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
   </url>
 </urlset>

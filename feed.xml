@@ -6,7 +6,18 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Fri, 01 Jan 2027 12:17:01 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:25:19 +0200</lastBuildDate>
+    <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل وكلاء OpenAI حلّوا فرضية ريمان لوحدهم؟ .. المصدر: سجل أبحاث OpenAI بتاريخ 12 ديسمبر 2026</title>
+      <link>https://akramghander.com/ar/daily/2027-01-02/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/daily/2027-01-02/</guid>
+      <pubDate>Sat, 02 Jan 2027 12:25:19 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>اليومي</category>
+      <category>تكنولوجيا</category>
+      <description>منشورات على X أعادت الكلام عن برهان OpenAI لفرضية ريمان، وبعضها وصف الوكلاء بأنهم يتحركون بحرية على الإنترنت، بينما فحص باحث من MIT برهان OpenAI بنجاح مع بقاء سؤال عن مطابقته للورقة.</description>
+    </item>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
     <item>
       <title>هل سقط نيزك على بركان فويغو مع بداية 2027؟ .. المصدر: خبر صحيفة La Hora عن صور Afar TV يوم 30 ديسمبر 2026</title>
