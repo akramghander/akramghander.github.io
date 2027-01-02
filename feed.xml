@@ -6,8 +6,17 @@
     <atom:link href="https://akramghander.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>النشرة اليومية والأسبوعية لأكرم غندر (مهندس الوعي): مقالات قصيرة من أرشيف NWM، وعدد أسبوعي بخريطة المراحل.</description>
     <language>ar</language>
-    <lastBuildDate>Sat, 02 Jan 2027 12:25:19 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 13:03:39 +0200</lastBuildDate>
     <!-- ITEMS: add each new <item> directly below this line, newest first. Update lastBuildDate. -->
+    <item>
+      <title>هل نقدر نثق في الوكيل الذكي لما يتصرف لوحده؟ .. الوكلاء بقوا بينفّذوا، والتحقق بقى أهم</title>
+      <link>https://akramghander.com/ar/weekly/2026-W53/</link>
+      <guid isPermaLink="true">https://akramghander.com/ar/weekly/2026-W53/</guid>
+      <pubDate>Sat, 02 Jan 2027 13:03:39 +0200</pubDate>
+      <dc:creator>أكرم غندر</dc:creator>
+      <category>الأسبوعي</category>
+      <description>قراءتي لأسبوع نهاية 2026 إن مركز الثقل قرب من الوكلاء اللي بيشتروا وينفّذوا، بينما دراسات وأخبار الأسبوع بتأكد أهمية المحتوى المفيد ودقة القياس والتحقق من تصرفات الوكلاء.</description>
+    </item>
     <item>
       <title>هل وكلاء OpenAI حلّوا فرضية ريمان لوحدهم؟ .. المصدر: سجل أبحاث OpenAI بتاريخ 12 ديسمبر 2026</title>
       <link>https://akramghander.com/ar/daily/2027-01-02/</link>
